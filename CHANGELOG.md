@@ -8,15 +8,17 @@ User-visible changes to NestJS Skills are recorded here. The collection uses sem
 
 - A BullMQ worker reference in Features and Performance for projects that already use `@nestjs/bullmq`: package-correct `WorkerHost` processors, at-least-once redelivery and stalled jobs, why a custom `jobId` stops deduplicating once retention removes the earlier job, `UnrecoverableError` for terminal failures, retention and Redis requirements, producer versus worker connection behavior, and shutdown hooks with the termination grace period. One written evaluation scenario covers it.
 - A weekly topic candidates table in the research backlog, seeded from a topic search on 2026-11-13.
+- Lifecycle hook order guidance in Features and Performance: the module-by-module order the official docs define, that no order is defined between providers of one module, how to make a startup dependency explicit, and the NestJS 12 change to hook order by component hierarchy level with an upgrade check. One written evaluation scenario covers it.
 
 ### Changed
 
-- Updated Features and Performance to `1.5.0`; the other skill versions are unchanged.
+- Updated Features and Performance to `1.5.1`; the other skill versions are unchanged.
 
 ### Verification limits
 
 - The BullMQ guidance comes from the official NestJS and BullMQ documentation and the `@nestjs/bullmq` source as read on 2026-11-13. This repository has no BullMQ or Redis dependency, so no example executes it; retry, stall recovery and shutdown behavior are not proven here. The evaluation scenario is a written prompt, not a completed evaluation.
 - The reference does not compare or select a queue product. The decision matrix and executable evidence planned in the research backlog remain open.
+- The lifecycle hook order guidance comes from the NestJS 12 migration guide and lifecycle events page as read on 2026-11-28. The guide does not define "component hierarchy level" in detail, so the guidance does not say which direction the order changes. The examples still run NestJS 11.2.7, so neither the v11 nor the v12 order between providers is executed here. The evaluation scenario is a written prompt, not a completed evaluation. Node.js floors, ESM and `nest upgrade` from the same guide are not covered by this change.
 
 ## [2.5.0] - 2026-10-16
 

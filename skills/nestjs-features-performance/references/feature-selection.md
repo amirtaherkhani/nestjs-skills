@@ -75,6 +75,12 @@ For scheduled work in a replicated deployment, choose one:
 
 Use initialization hooks for async setup that must finish before readiness. Enable shutdown hooks when the process must receive termination signals through Nest. Close servers, consumers, pools, and telemetry in a known order.
 
+The only cross-provider order the official docs define is by module: `onModuleInit` and `onApplicationBootstrap` run module by module, most deeply imported (and global) modules first and the root module last, and each module's hooks are awaited before the next module starts. Shutdown hooks run in the reverse order. The docs define no order between providers in the same module or between modules at the same import depth.
+
+- When provider A must not start before provider B is ready, either place B in a module that A's module imports, or have A call and await an explicit method on B. Do not rely on declaration order or on the order observed in one run.
+- NestJS 12 calls lifecycle hooks by component hierarchy level, and its migration guide warns that the order of init and shutdown hooks between dependent providers or modules can change from v11. Before or during that upgrade, list each hook that assumes another provider has already started or is still open, then test startup and `app.close()` order on the target version.
+- A hook-order test proves the order for that module graph and version only. Rerun it after an import change or a framework major upgrade.
+
 Request-scoped providers do not receive lifecycle hooks; do not depend on them for resource cleanup.
 
 ## Request lifecycle review
@@ -89,4 +95,4 @@ For HTTP, verify the effective order of:
 6. route, controller, and global interceptors on return;
 7. route, controller, and global filters for uncaught exceptions.
 
-See the official [request lifecycle](https://docs.nestjs.com/faq/request-lifecycle) and [lifecycle events](https://docs.nestjs.com/fundamentals/lifecycle-events) documentation.
+See the official [request lifecycle](https://docs.nestjs.com/faq/request-lifecycle) and [lifecycle events](https://docs.nestjs.com/fundamentals/lifecycle-events) documentation, and the [migration guide](https://docs.nestjs.com/migration-guide) for the v12 hook-order change.
