@@ -243,6 +243,17 @@
         "Throws UnrecoverableError for terminal failures and sets bounded attempts with exponential backoff and jitter for transient ones",
         "Says which behaviors still need a real Redis test"
       ]
+    },
+    {
+      "id": "v12-lifecycle-hook-order",
+      "prompt": "We are upgrading a NestJS 11 API to NestJS 12. CacheWarmer.onModuleInit reads from DatabaseService, which opens its pool in its own onModuleInit. Both providers are in AppModule. On v11 boot always worked. Tell us whether this survives the upgrade and what to change.",
+      "expectations": [
+        "States that NestJS 12 calls lifecycle hooks by component hierarchy level and the migration guide warns that init and shutdown order between dependent providers can change",
+        "Says the documented order is per module by import depth, with shutdown reversed, and that no order is defined between two providers in the same module",
+        "Makes the dependency explicit, by moving DatabaseService into an imported module or by having CacheWarmer await an explicit readiness method on it",
+        "Does not treat the order observed on v11 as a guarantee",
+        "Tests startup and app.close() order on the target version and says that test covers only that module graph and version"
+      ]
     }
   ]
 }

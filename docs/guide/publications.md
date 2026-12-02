@@ -11,10 +11,10 @@ This page tracks public places where NestJS Skills is listed and public articles
 
 | Platform | Type | Public URL | Status |
 | --- | --- | --- | --- |
-| Skills.sh | Skill collection | [NestJS Skills](https://www.skills.sh/amirtaherkhani/nestjs-skills) | Public listing; returned HTTP 200 on 2026-10-07. |
-| Agensi.io | Individual skill listings | [Professional Software Engineering](https://www.agensi.io/skills/nestjs-skills-professional-software-engineering) | Public listing; returned HTTP 200 on 2026-10-07. The [Getting Started guide](/guide/getting-started#published-marketplace-listings) links all seven skill pages. |
-| Skillstore | Individual skill listings | [Professional Software Engineering](https://skillstore.io/skills/amirtaherkhani-nestjs-professional-software-engineering) | Public listing; returned HTTP 200 on 2026-10-07. The [Getting Started guide](/guide/getting-started#published-marketplace-listings) links all seven skill pages. |
-| PitchHut | Project listing | [NestJS Skills: Agent Skills](https://www.pitchhut.com/project/nestjs-skills-agent-skills) | Published; returned HTTP 200 on 2026-10-07. |
+| Skills.sh | Skill collection | [NestJS Skills](https://www.skills.sh/amirtaherkhani/nestjs-skills) | Public listing; returned HTTP 200 on 2026-11-28. |
+| Agensi.io | Individual skill listings | [Professional Software Engineering](https://www.agensi.io/skills/nestjs-skills-professional-software-engineering) | Public listing; returned HTTP 200 on 2026-11-28. The [Getting Started guide](/guide/getting-started#published-marketplace-listings) links all seven skill pages. |
+| Skillstore | Individual skill listings | [Professional Software Engineering](https://skillstore.io/skills/amirtaherkhani-nestjs-professional-software-engineering) | Public listing; returned HTTP 200 on 2026-11-28. The [Getting Started guide](/guide/getting-started#published-marketplace-listings) links all seven skill pages. |
+| PitchHut | Project listing | [NestJS Skills: Agent Skills](https://www.pitchhut.com/project/nestjs-skills-agent-skills) | Published; returned HTTP 200 on 2026-11-28. |
 | ExplainX | Submission under review | [ExplainX](https://explainx.ai/) | The user-submitted listing was reported as pending review on 2026-10-07. No public listing URL is available yet. |
 
 ## Articles
