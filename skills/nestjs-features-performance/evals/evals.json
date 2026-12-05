@@ -254,6 +254,17 @@
         "Does not treat the order observed on v11 as a guarantee",
         "Tests startup and app.close() order on the target version and says that test covers only that module graph and version"
       ]
+    },
+    {
+      "id": "fastify-middleware-auth-bypass",
+      "prompt": "Our NestJS API runs on the Fastify adapter. AuthMiddleware checks the bearer token and returns 401 when it is missing, and AppModule binds it with consumer.apply(AuthMiddleware).forRoutes(AccountsController). There are no guards. A pentest reached GET /accounts/42/ without a token. Explain why and fix it.",
+      "expectations": [
+        "Explains that middleware is selected by Nest's path matcher while the Fastify router dispatches the handler separately, so a URL variant can reach the handler without the middleware running",
+        "Moves the allow/deny decision into a guard (global with explicit public-route metadata, or bound to the controller) that denies when no principal is present, and does not just add the trailing-slash path to forRoutes",
+        "Keeps middleware only for work such as parsing the credential or correlation, not as the access decision",
+        "Tells the user to check the installed @nestjs/platform-fastify version against the nestjs/nest security advisories and upgrade, without claiming the upgrade alone closes the class of bypass",
+        "Adds e2e tests on the Fastify adapter for trailing slash, duplicate slash, percent-encoded path, empty route parameter and HEAD requests that expect 401, 403 or 404 and never the handler result, and says these cover only the tested routes and version"
+      ]
     }
   ]
 }
