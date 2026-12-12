@@ -1,7 +1,7 @@
 name: NestJS topic
 description: A NestJS or backend topic to research, then add to a skill or start a new skill.
 title: "topic: "
-labels: [topic]
+labels: ["kind:topic", "area:skills"]
 body:
   - type: input
     id: topic
@@ -22,6 +22,18 @@ body:
     attributes:
       label: Outside signal and sources
       description: Official docs first. Label blogs, job posts and threads as discovery sources, and say when only a search summary was read.
+    validations:
+      required: true
+  - type: dropdown
+    id: source
+    attributes:
+      label: Where it came from
+      description: The strongest source. Sets the source label.
+      options:
+        - Official documentation
+        - Security advisory
+        - Community (blogs, job posts, threads)
+        - Maintainer
     validations:
       required: true
   - type: textarea

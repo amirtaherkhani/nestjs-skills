@@ -1,7 +1,11 @@
 // Keeps issue status and skill labels in step with issues and pull requests.
 // Used by .github/workflows/issue-sync.yml; tested by scripts/test-issue-sync.mjs.
 
-export const STATUS = ['ready', 'in-progress', 'blocked'];
+export const STATUS = ['status:ready', 'status:in-progress', 'status:blocked'];
+const SOURCES = new Map([
+  ['Official documentation', 'source:official-docs'], ['Security advisory', 'source:advisory'],
+  ['Community (blogs, job posts, threads)', 'source:community'], ['Maintainer', 'source:maintainer'],
+]);
 const SKILLS = new Set([
   'architecture-principles', 'code-audit', 'feature-audit', 'features-performance',
   'git-commit-pr-message', 'oop-design-patterns', 'professional-software-engineering',
@@ -15,9 +19,17 @@ export function linkedIssues(body = '') {
   return [...new Set(numbers)];
 }
 
-// The topic issue form writes "### Owning skill" followed by the chosen option.
+// An issue form writes "### <field label>" followed by the chosen option.
+function formValue(body, field) {
+  return (body ?? '').match(new RegExp(`^### ${field}[ \\t]*\\r?\\n\\s*([^\\r\\n]+)`, 'm'))?.[1]?.trim();
+}
+
+export function sourceLabel(body = '') {
+  return SOURCES.get(formValue(body, 'Where it came from')) ?? null;
+}
+
 export function skillLabel(body = '') {
-  const value = (body ?? '').match(/^### Owning skill[ \t]*\r?\n\s*([^\r\n]+)/m)?.[1]?.trim();
+  const value = formValue(body, 'Owning skill');
   if (value === 'New skill') return 'skill:new';
   const name = value?.replace(/^nestjs-/, '');
   return name && value.startsWith('nestjs-') && SKILLS.has(name) ? `skill:${name}` : null;
@@ -28,11 +40,11 @@ export function plan(eventName, action, payload) {
   if (eventName === 'issues') {
     const { number, body } = payload.issue;
     if (action === 'opened' || action === 'edited') {
-      const skill = skillLabel(body);
-      return skill ? [{ issue: number, add: [skill], remove: [] }] : [];
+      const add = [skillLabel(body), sourceLabel(body)].filter(Boolean);
+      return add.length ? [{ issue: number, add, remove: [] }] : [];
     }
     if (action === 'closed') return [{ issue: number, add: [], remove: STATUS }];
-    if (action === 'reopened') return [{ issue: number, add: [], remove: ['in-progress'] }];
+    if (action === 'reopened') return [{ issue: number, add: [], remove: ['status:in-progress'] }];
     return [];
   }
 
@@ -41,12 +53,12 @@ export function plan(eventName, action, payload) {
     if (!TRUSTED.has(pr.author_association)) return [];
     const issues = linkedIssues(pr.body);
     if (['opened', 'reopened', 'edited'].includes(action) && pr.state === 'open') {
-      return issues.map((issue) => ({ issue, add: ['in-progress'], remove: ['ready', 'blocked'], onlyOpen: true }));
+      return issues.map((issue) => ({ issue, add: ['status:in-progress'], remove: ['status:ready', 'status:blocked'], onlyOpen: true }));
     }
     if (action === 'closed' && !pr.merged) {
       return issues.map((issue) => ({
-        issue, add: ['blocked'], remove: ['in-progress'], onlyOpen: true,
-        comment: `Pull request #${pr.number} was closed without merging. Add \`ready\` to start this issue again.`,
+        issue, add: ['status:blocked'], remove: ['status:in-progress'], onlyOpen: true,
+        comment: `Pull request #${pr.number} was closed without merging. Add \`status:ready\` to start this issue again.`,
       }));
     }
   }

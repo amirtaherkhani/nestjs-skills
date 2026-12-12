@@ -1,6 +1,6 @@
 ---
 name: skill-improver
-description: Makes one production-relevant improvement to one NestJS skill per run, with an evaluation case and passing checks. Used by /task for `topic` issues.
+description: Makes one production-relevant improvement to one NestJS skill per run, with an evaluation case and passing checks. Used by /task for `kind:topic` issues.
 model: opus
 effort: high
 ---

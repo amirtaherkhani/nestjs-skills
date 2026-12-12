@@ -14,6 +14,7 @@ User-visible changes to NestJS Skills are recorded here. The collection uses sem
 
 ### Changed
 
+- Issue labels are grouped by prefix (`kind:`, `status:`, `priority:`, `area:`, `source:`, `skill:`, `resolution:`, `pr:`) and defined in `.github/labels.json`, which a `Labels` workflow applies on merge (#28). A style guide in `.claude/rules/task-style.md` sets the format of issues, status comments, commits and rules files, and `/task` now picks the highest-priority ready issue first.
 - An `Issue sync` workflow keeps issue status and skill labels in step with pull requests and the topic form (#26). It runs only for owners, members and collaborators, and `npm test` now checks its logic.
 - GitHub issues replace the weekly routine as the task manager (#12): kind, status and skill labels, a topic issue form, a pull request template, a check that every pull request closes an issue, and the `/task` and `/scout` commands. The weekly topic table in the research backlog moved to issues #13 to #24, and the `/weekend` command was removed.
 - Updated Features and Performance to `1.5.3`; the other skill versions are unchanged.
