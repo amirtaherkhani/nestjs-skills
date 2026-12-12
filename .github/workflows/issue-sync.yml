@@ -1,0 +1,30 @@
+name: Issue sync
+
+# Keeps issue status and skill labels in step. Logic and tests:
+# .github/scripts/issue-sync.mjs and scripts/test-issue-sync.mjs.
+on:
+  issues:
+    types: [opened, edited, closed, reopened]
+  # pull_request_target can label issues for pull requests from forks. It runs the
+  # base branch's code and never checks out the pull request, and the script only
+  # acts for owners, members and collaborators.
+  pull_request_target:
+    types: [opened, reopened, edited, closed]
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout: .github/scripts
+          persist-credentials: false
+      - uses: actions/github-script@v8
+        with:
+          script: |
+            const { run } = await import(`${process.env.GITHUB_WORKSPACE}/.github/scripts/issue-sync.mjs`);
+            await run({ github, context, core });
