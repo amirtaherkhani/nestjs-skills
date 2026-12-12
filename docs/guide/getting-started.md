@@ -90,7 +90,7 @@ Skillstore listings provide **Ask an Agent**, **CLI**, and **Manual** install ch
 See [public listings and posts](/guide/publications) for publication links and their current verification status.
 
 ::: tip Current release
-[`v2.5.0`](https://github.com/amirtaherkhani/nestjs-skills/releases/tag/v2.5.0) adds 15 collection checks and 17 operations, DI and performance checks, with a research record mapping 13 selected upstream rules to the seven existing skills. The collection also includes the 19 executable pattern examples, focused four-axis boundary checks, and documentation entry pages in five languages. See [examples and evaluation](/guide/examples-and-evaluation) for scope and verification limits.
+[`v2.6.0`](https://github.com/amirtaherkhani/nestjs-skills/releases/tag/v2.6.0) adds BullMQ worker, lifecycle hook order, guard-instead-of-middleware and NestJS 12 Standard Schema guidance to Features and Performance, and fixes the Code Audit collector command so it works as written. The collection also includes the 19 executable pattern examples, focused four-axis boundary checks, and documentation entry pages in five languages. See [examples and evaluation](/guide/examples-and-evaluation) for scope and verification limits.
 :::
 
 ::: warning Version 2 migration

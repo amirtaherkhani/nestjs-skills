@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync, realpathSync } from 'node:fs';
 import { chmod, mkdir, mkdtemp, rm, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
@@ -84,6 +84,25 @@ try {
   assert(linkedEscape.status === 2, 'A symlink scope outside the repository was not rejected.');
   assert(linkedEscape.stderr.includes('resolves outside repository root'), 'Symlink rejection was not explained.');
   await rm(external, { recursive: true, force: true });
+
+  // Regression (#30): run the collector command exactly as the docs write it, from the target repository.
+  const skillDirectory = join(repositoryRoot, 'skills', 'nestjs-code-audit');
+  const documented = [
+    ['SKILL.md', readFileSync(join(skillDirectory, 'SKILL.md'), 'utf8').match(/```bash\n(node [^\n]*collect-quality-evidence\.mjs[^\n]*)\n```/)?.[1]],
+    ['examples/README.md', readFileSync(join(repositoryRoot, 'examples', 'README.md'), 'utf8').match(/`(node [^`]*collect-quality-evidence\.mjs[^`]*)`/)?.[1]],
+  ];
+  for (const [source, command] of documented) {
+    assert(command, `${source} has no collector command.`);
+    assert(command.includes('<skill-dir>'), `${source} must locate the script from the skill folder: ${command}`);
+    const result = spawnSync('/bin/sh', ['-c', command.replaceAll('<skill-dir>', skillDirectory)], {
+      cwd: fixture, encoding: 'utf8', timeout: 10_000,
+    });
+    assert(result.status === 0, `${source} command failed from the target repository: ${result.stderr}`);
+    const evidence = JSON.parse(result.stdout);
+    assert(evidence.root === realpathSync(fixture), `${source} command audited ${evidence.root}, not the target repository.`);
+    assert(evidence.readOnlyContract === true, `${source} command lost the read-only contract.`);
+  }
+  assert(!existsSync(join(fixture, 'unsafe-hook-ran')), 'A documented command executed a package lifecycle hook.');
 
   process.stdout.write('NestJS code-audit collector tests passed.\n');
 } finally {

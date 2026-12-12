@@ -5,7 +5,7 @@ license: Apache-2.0
 compatibility: 'Requires Node.js 20+ and a NestJS repository. Sibling skills are optional.'
 metadata:
   author: amirtaherkhani
-  version: '1.0.3'
+  version: '1.0.4'
 ---
 
 # NestJS Code Audit
@@ -83,10 +83,10 @@ An optional repository-relative scope follows the action. If the first argument 
 
 ### 2. Collect deterministic evidence
 
-Use the bundled collector from this skill's directory:
+Run the bundled collector from the root of the repository being audited. Replace `<skill-dir>` with the absolute path of the folder that holds this `SKILL.md`, for example `.agents/skills/nestjs-code-audit` inside the project:
 
 ```bash
-node scripts/collect-quality-evidence.mjs --root "$PWD" --run
+node "<skill-dir>/scripts/collect-quality-evidence.mjs" --root "$PWD" --run
 ```
 
 Add `--scope <relative-path>` when the user requested a narrower audit. The collector:
