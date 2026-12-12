@@ -28,11 +28,11 @@ const pr = (extra) => ({ pull_request: { number: 30, body: 'Closes #7', state: '
   author_association: 'OWNER', ...extra } });
 
 // Pull request status flow.
-assert.deepEqual(plan('pull_request_target', 'opened', pr()),
+assert.deepEqual(plan('pull_request', 'opened', pr()),
   [{ issue: 7, add: ['status:in-progress'], remove: ['status:ready', 'status:blocked'], onlyOpen: true }]);
-assert.deepEqual(plan('pull_request_target', 'opened', pr({ author_association: 'NONE' })), []);
-assert.deepEqual(plan('pull_request_target', 'closed', pr({ state: 'closed', merged: true })), []);
-const closed = plan('pull_request_target', 'closed', pr({ state: 'closed' }));
+assert.deepEqual(plan('pull_request', 'opened', pr({ author_association: 'NONE' })), []);
+assert.deepEqual(plan('pull_request', 'closed', pr({ state: 'closed', merged: true })), []);
+const closed = plan('pull_request', 'closed', pr({ state: 'closed' }));
 assert.deepEqual(closed[0].add, ['status:blocked']);
 assert.match(closed[0].comment, /#30 was closed without merging/);
 
@@ -48,7 +48,7 @@ function fakeGithub(issue, files = []) {
   return { calls, paginate: async () => files, rest: { pulls: { listFiles: {} }, issues: { get: async () => ({ data: issue }),
     addLabels: record('add'), removeLabel: record('remove'), createComment: record('comment') } } };
 }
-const context = (payload, eventName = 'pull_request_target') =>
+const context = (payload, eventName = 'pull_request') =>
   ({ repo: { owner: 'o', repo: 'r' }, eventName, payload });
 const core = { info() {} };
 

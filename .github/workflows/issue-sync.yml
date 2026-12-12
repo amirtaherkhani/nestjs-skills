@@ -5,10 +5,11 @@ name: Issue sync
 on:
   issues:
     types: [opened, edited, closed, reopened]
-  # pull_request_target can label issues for pull requests from forks. It runs the
-  # base branch's code and never checks out the pull request, and the script only
-  # acts for owners, members and collaborators.
-  pull_request_target:
+  # GitHub blocks pull_request_target on public repositories by default (#45), so
+  # pull requests use pull_request. Fork pull requests get a read-only token and
+  # are skipped below; the script only moves issue status for owners, members and
+  # collaborators.
+  pull_request:
     types: [opened, reopened, edited, synchronize, labeled, closed]
 
 permissions:
@@ -18,6 +19,7 @@ permissions:
 
 jobs:
   sync:
+    if: github.event_name == 'issues' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
