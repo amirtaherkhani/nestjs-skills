@@ -11,12 +11,15 @@ description: Route implementation, Git publication, three NestJS domain skills, 
 
 For a whole-codebase quality review, start with `nestjs-code-audit`. For one feature measured against a documented roadmap on a named branch, start with `nestjs-feature-audit`.
 
+Start with the one skill that owns the request, and add another only when the work crosses into its decisions. A review that only reports stays read-only; a request that also says to fix confirmed problems hands the fixes to Professional Software Engineering.
+
 ## Routing matrix
 
 | Decision level | Lead skill | Typical questions |
 | --- | --- | --- |
 | Git and GitHub publication | Git Commit and Pull Request | What belongs in the commit? Is staged content safe? Should this push create a PR or trigger Pages? |
 | Implementation workflow and syntax | Professional Software Engineering | What syntax does this project and version support? Is syntactic sugar clearer and safe? How should the change be tested? |
+| Whole-repository code quality | Code Audit | What is wrong across this repository or folder? Which findings matter most? What evidence supports each one? |
 | Feature roadmap status | Feature Audit | Which roadmap items are implemented, missing, legacy, broken, or blocked on this branch? |
 | System shape and ownership | Architecture & Principles | Which module owns this write? Is a port justified? Does this capability need its own deployment boundary? |
 | Object responsibilities and collaboration | OOP & Design Patterns | Where should this invariant live? Is Strategy warranted? How do we refactor this god provider safely? |

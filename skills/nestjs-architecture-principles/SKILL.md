@@ -1,10 +1,10 @@
 ---
 name: nestjs-architecture-principles
-description: 'Designs and reviews NestJS application architecture using cohesive feature modules, modular monoliths, layered or hexagonal boundaries, dependency inversion, and pragmatic engineering principles. Use when planning a NestJS project, changing module boundaries, evaluating Clean Architecture or DDD, resolving circular dependencies, defining ports and adapters, reviewing coupling, or deciding whether CQRS or microservices are justified. Do not use for pure frontend work or non-NestJS backends. When other skills also apply, reconcile ownership before mutation.'
+description: 'Designs and reviews NestJS application architecture using cohesive feature modules, modular monoliths, layered or hexagonal boundaries, dependency inversion, and pragmatic engineering principles. Use when planning a NestJS project, changing module boundaries, evaluating Clean Architecture or DDD, resolving circular dependencies, defining ports and adapters, reviewing coupling, or deciding whether CQRS or microservices are justified. Do not use for pure frontend work or non-NestJS backends. Runtime mechanics such as latency, queues, scaling and deployment belong to nestjs-features-performance; a whole-repository quality report belongs to nestjs-code-audit. When other skills also apply, reconcile ownership before mutation.'
 license: Apache-2.0
 metadata:
   author: amirtaherkhani
-  version: '1.2.1'
+  version: '1.2.2'
 ---
 
 # NestJS Architecture and Principles

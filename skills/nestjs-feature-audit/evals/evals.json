@@ -90,6 +90,16 @@
         "Does not fabricate remembered requirements",
         "Continues when the repository roadmap is independently clear"
       ]
+    },
+    {
+      "id": "plain-feature-against-plan",
+      "prompt": "Is the refund feature finished? docs/roadmaps/refunds.md lists what it should do; check it on the release/refunds branch.",
+      "expectations": [
+        "Starts with nestjs-feature-audit as the lead skill, because a named feature is checked against a named roadmap on a named branch",
+        "Does not run a whole-repository nestjs-code-audit; uses it only, if at all, for quality evidence inside the feature's scope",
+        "Stays read-only and does not implement missing roadmap items",
+        "Reports implemented, missing, legacy, bug and blocker items traced to the roadmap"
+      ]
     }
   ]
 }
