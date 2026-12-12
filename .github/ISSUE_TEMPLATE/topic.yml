@@ -1,0 +1,52 @@
+name: NestJS topic
+description: A NestJS or backend topic to research, then add to a skill or start a new skill.
+title: "topic: "
+labels: [topic]
+body:
+  - type: input
+    id: topic
+    attributes:
+      label: Topic
+      description: One line, for example "Graceful shutdown in containers".
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Production problem
+      description: What goes wrong in a real NestJS project when this is missing or wrong.
+    validations:
+      required: true
+  - type: textarea
+    id: signal
+    attributes:
+      label: Outside signal and sources
+      description: Official docs first. Label blogs, job posts and threads as discovery sources, and say when only a search summary was read.
+    validations:
+      required: true
+  - type: textarea
+    id: coverage
+    attributes:
+      label: Current coverage
+      description: Skill files that cover it today, or "none".
+  - type: dropdown
+    id: skill
+    attributes:
+      label: Owning skill
+      options:
+        - nestjs-architecture-principles
+        - nestjs-code-audit
+        - nestjs-feature-audit
+        - nestjs-features-performance
+        - nestjs-git-commit-pr-message
+        - nestjs-oop-design-patterns
+        - nestjs-professional-software-engineering
+        - New skill
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: limits
+    attributes:
+      label: Limits and notes
+      description: What must be checked first, and what this issue does not approve (a package choice, a new skill).

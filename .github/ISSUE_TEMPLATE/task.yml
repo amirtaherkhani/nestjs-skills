@@ -1,0 +1,16 @@
+name: Repository task
+description: Docs, tooling, an article draft or a marketplace check.
+labels: [chore]
+body:
+  - type: textarea
+    id: task
+    attributes:
+      label: Task
+      description: What should be true when this is done.
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Links, limits, files involved.

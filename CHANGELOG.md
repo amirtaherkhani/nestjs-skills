@@ -14,6 +14,7 @@ User-visible changes to NestJS Skills are recorded here. The collection uses sem
 
 ### Changed
 
+- GitHub issues replace the weekly routine as the task manager (#12): kind, status and skill labels, a topic issue form, a pull request template, a check that every pull request closes an issue, and the `/task` and `/scout` commands. The weekly topic table in the research backlog moved to issues #13 to #24, and the `/weekend` command was removed.
 - Updated Features and Performance to `1.5.3`; the other skill versions are unchanged.
 
 ### Verification limits
