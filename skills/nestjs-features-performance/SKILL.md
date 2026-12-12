@@ -4,7 +4,7 @@ description: 'Selects and implements NestJS runtime features, error and API cont
 license: Apache-2.0
 metadata:
   author: amirtaherkhani
-  version: '1.5.1'
+  version: '1.5.2'
 ---
 
 # NestJS Features, Scaling, and Performance

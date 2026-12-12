@@ -23,6 +23,20 @@ Nest's `ValidationPipe` is one framework mechanism. Verify global and route-spec
 - Default sensitive routes to denied when policy metadata or identity is missing.
 - Test cross-tenant and horizontal privilege escalation, not only anonymous access.
 
+### Enforce access in guards, not path-matched middleware
+
+Signal: authentication or authorization is decided in middleware bound with `MiddlewareConsumer.forRoutes()` or `exclude()`, especially on `@nestjs/platform-fastify`.
+
+Middleware runs only when Nest's own path matcher selects it, and the router then picks the handler separately. When the two read a URL differently (encoded characters, a trailing or duplicate slash, an empty route parameter, `HEAD` served by a `GET` route, an absolute-form request target), the handler runs and the check never does. The official middleware docs already state that a plain string path matches subpaths on Express but not on Fastify. The `nestjs/nest` security advisories record several such Fastify bypasses, each fixed separately, so treat this as a class of failure rather than one patched bug.
+
+- Make the allow/deny decision in a guard. Guards run after all middleware as part of the matched handler, with its `ExecutionContext`, so they apply to whichever URL variant reached that handler.
+- Middleware may still parse a credential and attach `request.user`; the guard must then deny when that principal is missing instead of trusting that middleware ran.
+- Prefer a global guard (`APP_GUARD`) that denies by default, with explicit public-route metadata, over a list of protected paths.
+- Upgrade the adapter to a release that fixes the advisories listed for the installed version; that does not remove the need for the guard.
+- Test the bypass shapes against the real adapter: trailing slash, duplicate slash, percent-encoded path, empty parameter, `HEAD`, and the global prefix. Expect 401/403 or 404, never a handler result.
+
+Trade-off: middleware stays the right place for transport setup, correlation IDs, and body handling that must happen for every request. Moving the decision to a guard adds one enhancer per request, which is not a measured cost here.
+
 JWT is one credential format, not a universal authentication architecture. When used, verify signature and allowed algorithm, issuer, audience, expiry/not-before, key selection, rotation, storage, and revocation/session policy. Do not accept algorithm choice from an untrusted token or build custom cryptography.
 
 ## Protect secrets and sessions
@@ -63,5 +77,7 @@ Use structured audit events for privileged actions without placing secrets or un
 - Perform focused manual or automated security testing for uploads, webhooks, outbound URLs, rich content, and privileged flows.
 
 This reference owns disclosure and redaction requirements. [Error handling](error-handling.md) owns failure taxonomy and transport mapping; a mapper must satisfy these security rules rather than creating a separate disclosure policy.
+
+For the middleware and guard boundary, read the official [middleware](https://docs.nestjs.com/middleware) and [guards](https://docs.nestjs.com/guards) pages and the [`nestjs/nest` security advisories](https://github.com/nestjs/nest/security/advisories); check the installed adapter version against that list instead of a version copied into this file.
 
 Use current official guidance for [NestJS authentication](https://docs.nestjs.com/security/authentication), [authorization](https://docs.nestjs.com/security/authorization), [rate limiting](https://docs.nestjs.com/security/rate-limiting), [validation](https://docs.nestjs.com/techniques/validation), and [serialization](https://docs.nestjs.com/techniques/serialization), plus the OWASP [REST Security](https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html) and [Input Validation](https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html) cheat sheets.

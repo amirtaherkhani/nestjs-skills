@@ -94,6 +94,8 @@ The error-handling rules separate stable application meaning from protocol repre
 
 - [OWASP REST Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html)
 - [OWASP Input Validation Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html)
+- [NestJS middleware](https://docs.nestjs.com/middleware) and [guards](https://docs.nestjs.com/guards): middleware does not know the handler that follows; guards run after all middleware with the `ExecutionContext`; a plain string `forRoutes()` path matches subpaths on Express but not on Fastify (source read 2026-12-05)
+- [`nestjs/nest` security advisories](https://github.com/nestjs/nest/security/advisories), read through the GitHub API on 2026-12-05: Fastify-adapter middleware bypasses via URL encoding (GHSA-8wpr-639p-ccrj, CVE-2025-69211; GHSA-r4wm-x892-vjmx, CVE-2026-2293), `HEAD` requests (GHSA-wf42-42fg-fg84, CVE-2026-33011), trailing slash (GHSA-6v32-fjc9-9qf6, CVE-2026-54281), absolute-form request targets (GHSA-9c5c-9qcx-q35q, GHSA-fvjq-6m4v-mw3m) and an empty route parameter (GHSA-c987-fv5x-hmpg, whose stated workaround is to enforce authentication and authorization in guards). Fixed versions are in each advisory and are not copied into the skill
 - [TypeORM migrations](https://typeorm.io/docs/advanced-topics/migrations/)
 - [TypeORM transactions](https://typeorm.io/docs/advanced-topics/transactions/)
 - [Prisma Migrate](https://www.prisma.io/docs/orm/prisma-migrate)

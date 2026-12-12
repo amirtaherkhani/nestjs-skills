@@ -9,16 +9,18 @@ User-visible changes to NestJS Skills are recorded here. The collection uses sem
 - A BullMQ worker reference in Features and Performance for projects that already use `@nestjs/bullmq`: package-correct `WorkerHost` processors, at-least-once redelivery and stalled jobs, why a custom `jobId` stops deduplicating once retention removes the earlier job, `UnrecoverableError` for terminal failures, retention and Redis requirements, producer versus worker connection behavior, and shutdown hooks with the termination grace period. One written evaluation scenario covers it.
 - A weekly topic candidates table in the research backlog, seeded from a topic search on 2026-11-13.
 - Lifecycle hook order guidance in Features and Performance: the module-by-module order the official docs define, that no order is defined between providers of one module, how to make a startup dependency explicit, and the NestJS 12 change to hook order by component hierarchy level with an upgrade check. One written evaluation scenario covers it.
+- Guard-versus-middleware guidance in the Features and Performance security reference: authentication and authorization decided in path-matched middleware can be skipped when Nest's middleware matcher and the HTTP router read a URL differently, as the Fastify adapter advisories show. The reference moves the decision to a deny-by-default guard, keeps middleware for credential parsing and correlation, and lists the bypass shapes to test. One written evaluation scenario covers it.
 
 ### Changed
 
-- Updated Features and Performance to `1.5.1`; the other skill versions are unchanged.
+- Updated Features and Performance to `1.5.2`; the other skill versions are unchanged.
 
 ### Verification limits
 
 - The BullMQ guidance comes from the official NestJS and BullMQ documentation and the `@nestjs/bullmq` source as read on 2026-11-13. This repository has no BullMQ or Redis dependency, so no example executes it; retry, stall recovery and shutdown behavior are not proven here. The evaluation scenario is a written prompt, not a completed evaluation.
 - The reference does not compare or select a queue product. The decision matrix and executable evidence planned in the research backlog remain open.
 - The lifecycle hook order guidance comes from the NestJS 12 migration guide and lifecycle events page as read on 2026-11-28. The guide does not define "component hierarchy level" in detail, so the guidance does not say which direction the order changes. The examples still run NestJS 11.2.7, so neither the v11 nor the v12 order between providers is executed here. The evaluation scenario is a written prompt, not a completed evaluation. Node.js floors, ESM and `nest upgrade` from the same guide are not covered by this change.
+- The middleware bypass guidance comes from the official middleware and guards pages (docs source read 2026-12-05) and the `nestjs/nest` GitHub security advisories read through the GitHub API on 2026-12-05. NVD pages were not opened. No example in this repository runs the Fastify adapter or middleware, so neither the bypasses nor the claim that a guard covers every URL variant the router accepts is executed here; that claim rests on the documented guard order and the advisory workaround. Fixed versions are kept out of the skill on purpose and are not checked against the installed version of any project. The evaluation scenario is a written prompt, not a completed evaluation.
 
 ## [2.5.0] - 2026-10-16
 
