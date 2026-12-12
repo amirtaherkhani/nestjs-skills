@@ -4,6 +4,8 @@ User-visible changes to NestJS Skills are recorded here. The collection uses sem
 
 ## [Unreleased]
 
+## [2.6.0] - 2026-12-12
+
 ### Added
 
 - A BullMQ worker reference in Features and Performance for projects that already use `@nestjs/bullmq`: package-correct `WorkerHost` processors, at-least-once redelivery and stalled jobs, why a custom `jobId` stops deduplicating once retention removes the earlier job, `UnrecoverableError` for terminal failures, retention and Redis requirements, producer versus worker connection behavior, and shutdown hooks with the termination grace period. One written evaluation scenario covers it.
@@ -12,12 +14,16 @@ User-visible changes to NestJS Skills are recorded here. The collection uses sem
 - Guard-versus-middleware guidance in the Features and Performance security reference: authentication and authorization decided in path-matched middleware can be skipped when Nest's middleware matcher and the HTTP router read a URL differently, as the Fastify adapter advisories show. The reference moves the decision to a deny-by-default guard, keeps middleware for credential parsing and correlation, and lists the bypass shapes to test. One written evaluation scenario covers it.
 - Standard Schema parameter guidance in the Features and Performance API design reference for NestJS 12: the `schema` option on parameter decorators does nothing until `StandardSchemaValidationPipe` is bound, `ValidationPipe` ignores the schema and still validates a decorated class type, the schema decides unknown fields, path and query values need coercing schemas, custom decorators are skipped by default, and the 400 messages differ from class-validator's. One written evaluation scenario covers it.
 
+### Fixed
+
+- The Code Audit collector command now works when copied as written: run it from the audited repository with the script's full path, `node "<skill-dir>/scripts/collect-quality-evidence.mjs" --root "$PWD" --run`. Both earlier forms failed, one with "No package.json" and one with "Cannot find module". A regression test runs the documented command from `SKILL.md` and `examples/README.md` on a local fixture (#30).
+
 ### Changed
 
 - Issue labels are grouped by prefix (`kind:`, `status:`, `priority:`, `area:`, `source:`, `skill:`, `resolution:`, `pr:`) and defined in `.github/labels.json`, which a `Labels` workflow applies on merge (#28). A style guide in `.claude/rules/task-style.md` sets the format of issues, status comments, commits and rules files, and `/task` now picks the highest-priority ready issue first.
 - An `Issue sync` workflow keeps issue status and skill labels in step with pull requests and the topic form (#26). It runs only for owners, members and collaborators, and `npm test` now checks its logic.
 - GitHub issues replace the weekly routine as the task manager (#12): kind, status and skill labels, a topic issue form, a pull request template, a check that every pull request closes an issue, and the `/task` and `/scout` commands. The weekly topic table in the research backlog moved to issues #13 to #24, and the `/weekend` command was removed.
-- Updated Features and Performance to `1.5.3`; the other skill versions are unchanged.
+- Updated Features and Performance to `1.5.3` and Code Audit to `1.0.4`; the other skill versions are unchanged.
 
 ### Verification limits
 
