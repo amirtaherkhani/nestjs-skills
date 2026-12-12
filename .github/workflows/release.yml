@@ -1,0 +1,36 @@
+name: Release
+
+# Publishes the GitHub release and tag for the version in package.json when it
+# changes on main. Notes come from that version's CHANGELOG.md section.
+# Never tag or create a release by hand; see .claude/rules/versioning.md.
+on:
+  push:
+    branches: [main]
+    paths: [package.json]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Publish the release if it does not exist yet
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(node -p "require('./package.json').version")
+          if gh release view "v$version" >/dev/null 2>&1; then
+            echo "v$version is already released."
+            exit 0
+          fi
+          node .github/scripts/release.mjs notes "$version" > notes.md
+          gh release create "v$version" --target "$GITHUB_SHA" --title "NestJS Skills v$version" --notes-file notes.md

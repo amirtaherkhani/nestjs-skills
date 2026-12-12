@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { STATUS, linkedIssues, plan, run, skillLabel, sourceLabel } from '../.github/scripts/issue-sync.mjs';
+import { STATUS, linkedIssues, plan, reviewReasons, run, skillLabel, sourceLabel } from '../.github/scripts/issue-sync.mjs';
 import { labelPlan } from '../.github/scripts/sync-labels.mjs';
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
@@ -42,11 +42,11 @@ assert.deepEqual(plan('issues', 'opened', { issue: { number: 7, body: form('nest
   [{ issue: 7, add: ['skill:code-audit'], remove: [] }]);
 
 // run() only changes labels that differ, and skips closed issues for pull request events.
-function fakeGithub(issue) {
+function fakeGithub(issue, files = []) {
   const calls = [];
   const record = (name) => async (args) => { calls.push([name, args.labels ?? args.name ?? args.body]); };
-  return { calls, rest: { issues: { get: async () => ({ data: issue }), addLabels: record('add'),
-    removeLabel: record('remove'), createComment: record('comment') } } };
+  return { calls, paginate: async () => files, rest: { pulls: { listFiles: {} }, issues: { get: async () => ({ data: issue }),
+    addLabels: record('add'), removeLabel: record('remove'), createComment: record('comment') } } };
 }
 const context = (payload, eventName = 'pull_request_target') =>
   ({ repo: { owner: 'o', repo: 'r' }, eventName, payload });
@@ -68,6 +68,19 @@ github = fakeGithub({ number: 7, state: 'open', labels: [{ name: 'status:blocked
 await run({ github, core, context: context({ action: 'closed', ...pr({ state: 'closed' }) }) });
 assert.deepEqual(github.calls, []);
 
+// Review detection for automatic merge.
+const file = (filename, status = 'modified', previous) => ({ filename, status, previous_filename: previous });
+assert.deepEqual(reviewReasons([file('skills/nestjs-code-audit/references/x.md'), file('CHANGELOG.md')]), []);
+assert.deepEqual(reviewReasons([file('README.md')], ['version:major']), ['major version']);
+assert.deepEqual(reviewReasons([file('skills/nestjs-new/SKILL.md', 'added')]), ['new skill']);
+assert.deepEqual(reviewReasons([file('skills/nestjs-code-audit/SKILL.md')]), []);
+assert.match(reviewReasons([file('.claude/rules/merge-policy.md')])[0], /^safety rules/);
+assert.match(reviewReasons([file('docs/x.md', 'renamed', '.github/workflows/old.yml')])[0], /^safety rules/);
+for (const path of ['AGENTS.md', 'LICENSE', '.github/labels.json', '.github/scripts/release.mjs', '.claude/skills/update-docs/SKILL.md']) {
+  assert.equal(reviewReasons([file(path)]).length, 1, path);
+}
+assert.deepEqual(reviewReasons([file('.github/ISSUE_TEMPLATE/topic.yml'), file('docs/guide/getting-started.md')]), []);
+
 // Label file: unique names, valid colors, and every label the code and forms use is defined.
 const labels = JSON.parse(read('.github/labels.json'));
 const names = new Set(labels.map((label) => label.name.toLowerCase()));
@@ -81,8 +94,9 @@ const used = new Set([...STATUS, 'skill:new', 'pr:no-issue']);
 for (const text of [read('.github/scripts/issue-sync.mjs'), read('.github/workflows/issue-link.yml'),
   read('.github/ISSUE_TEMPLATE/topic.yml'), read('.github/ISSUE_TEMPLATE/task.yml'),
   read('.claude/commands/task.md'), read('.claude/commands/scout.md'), read('.claude/rules/issue-workflow.md'),
-  read('.claude/rules/task-style.md'), read('AGENTS.md')]) {
-  for (const [name] of text.matchAll(/\b(?:kind|status|priority|area|source|resolution|pr):[a-z-]+/g)) used.add(name);
+  read('.claude/rules/task-style.md'), read('AGENTS.md'),
+  read('.claude/rules/versioning.md'), read('.claude/rules/merge-policy.md'), read('.claude/skills/update-docs/SKILL.md')]) {
+  for (const [name] of text.matchAll(/\b(?:kind|status|priority|area|source|resolution|pr|version):[a-z-]+/g)) used.add(name);
 }
 for (const name of used) assert.ok(names.has(name), `label used but not defined: ${name}`);
 for (const skill of readFileSync(new URL('../.github/scripts/issue-sync.mjs', import.meta.url), 'utf8')
@@ -100,5 +114,17 @@ assert.deepEqual(labelPlan(
   [{ op: 'update', name: 'ready', new_name: 'status:ready', color: '0E8A16', description: 'new' },
     { op: 'update', name: 'Kind:Chore', new_name: 'kind:chore', color: '1D76DB', description: 'x' },
     { op: 'create', name: 'priority:high', color: 'D93F0B', description: 'p' }]);
+
+// A pull request that touches safety rules gets pr:needs-review and one comment, once.
+github = fakeGithub(null, [file('.claude/rules/merge-policy.md')]);
+await run({ github, core, context: context({ action: 'synchronize', ...pr({ body: '' }) }) });
+assert.deepEqual(github.calls.map(([name]) => name), ['add', 'comment']);
+assert.deepEqual(github.calls[0][1], ['pr:needs-review']);
+github = fakeGithub(null, [file('.claude/rules/merge-policy.md')]);
+await run({ github, core, context: context({ action: 'synchronize', ...pr({ body: '', labels: [{ name: 'pr:needs-review' }] }) }) });
+assert.deepEqual(github.calls, []);
+github = fakeGithub(null, [file('skills/nestjs-code-audit/SKILL.md')]);
+await run({ github, core, context: context({ action: 'synchronize', ...pr({ body: '' }) }) });
+assert.deepEqual(github.calls, []);
 
 console.log('Verified issue automation: closing keywords, form labels, trusted pull request status, label diffs, and the label file.');

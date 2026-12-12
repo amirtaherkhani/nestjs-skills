@@ -15,7 +15,8 @@ Every label is `<group>:<value>`. `.github/labels.json` defines them all, and th
 | `source:` | `official-docs`, `advisory`, `community`, `maintainer` | One, on `kind:topic` issues: the strongest source. |
 | `skill:` | one per skill without `nestjs-`, and `new` | The skills it changes. |
 | `resolution:` | `duplicate`, `invalid`, `wontfix` | Only on an issue closed without a pull request. |
-| `pr:` | `no-issue` | A pull request that closes no issue, such as a release. |
+| `pr:` | `no-issue`, `needs-review` | `no-issue`: a pull request that closes no issue. `needs-review`: waits for the maintainer (`.claude/rules/merge-policy.md`). |
+| `version:` | `major`, `minor`, `patch`, `none` | Exactly one on each pull request: its release level (`.claude/rules/versioning.md`). |
 
 `good first issue` and `help wanted` keep GitHub's own names, because GitHub shows them to new contributors.
 
@@ -27,8 +28,8 @@ The repository is public, so anyone can open an issue. Only the maintainer and p
 
 - Start an issue with `/task <number>`. Without a number, `/task` takes the open `status:ready` issue with the highest priority, oldest first.
 - One issue gets one worktree `.claude/worktrees/issue-<number>`, one branch `issue/<number>-<slug>` from `origin/main`, and one pull request whose description says `Closes #<number>`.
-- On start, swap `status:ready` for `status:in-progress` and post the "Started" comment. When the pull request is open, post the "Pull request" comment. If the work stops, swap `status:in-progress` for `status:blocked` and post the "Blocked" comment.
-- The issue closes when the maintainer merges the pull request. Never merge, and never close an issue by hand unless the maintainer says so; then add a `resolution:` label and comment why.
+- On start, swap `status:ready` for `status:in-progress`, send the maintainer a short plan, post it as the "Plan" comment, and wait for approval in the session before any work. Then post the "Started" comment. When the pull request is open, post the "Pull request" comment. If the work stops, swap `status:in-progress` for `status:blocked` and post the "Blocked" comment.
+- The issue closes when its pull request merges: by the session, or by the maintainer when it needs review (`.claude/rules/merge-policy.md`). Never close an issue by hand unless the maintainer says so; then add a `resolution:` label and comment why.
 - A `CHANGELOG.md` entry users would notice ends with `(#<number>)`.
 - Work found along the way becomes a new issue, not part of this change.
 
@@ -49,4 +50,4 @@ New topics become issues, never rows in a docs table. `/scout` researches candid
 
 ## Limits
 
-`AGENTS.md` applies in full. Never merge, tag, release, change the collection version in `package.json`, publish an article, post anywhere, sign in to a marketplace or submit a form.
+`AGENTS.md` applies in full. Merge and version only as `.claude/rules/merge-policy.md` and `.claude/rules/versioning.md` say. Never publish an article, post anywhere, sign in to a marketplace or submit a form.

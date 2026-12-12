@@ -179,6 +179,31 @@
     "from": "no-issue"
   },
   {
+    "name": "pr:needs-review",
+    "color": "B60205",
+    "description": "Waits for the maintainer: do not merge automatically"
+  },
+  {
+    "name": "version:major",
+    "color": "5319E7",
+    "description": "Breaking change: major release"
+  },
+  {
+    "name": "version:minor",
+    "color": "5319E7",
+    "description": "New guidance, skill or example: minor release"
+  },
+  {
+    "name": "version:patch",
+    "color": "5319E7",
+    "description": "Fix or small update: patch release"
+  },
+  {
+    "name": "version:none",
+    "color": "EDEDED",
+    "description": "Repository-only change: no release"
+  },
+  {
     "name": "good first issue",
     "color": "7057FF",
     "description": "Good for newcomers"

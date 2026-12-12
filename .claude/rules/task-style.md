@@ -42,11 +42,14 @@ A session posts exactly these, with nothing before the bold word, so the status 
 
 | When | Comment |
 | --- | --- |
+| Before work | `**Plan**:` then three to six short lines: what will be added or changed (skills and files), why it matters, the version level, whether review is needed and why, what is left out. |
 | Work starts | `**Started** on branch issue/<n>-<slug>.` |
 | Pull request opens | `**Pull request** #<pr>: <what changed, one line>.` |
 | Work stops | `**Blocked**: <reason, one sentence>.`, then the last lines of the failing output in a code block, then `Add status:ready to try again after <what must change>.` |
+| Waits for review | `**Needs review**: <reasons>.` and the pull request link. |
+| After a release | `**Released** v<x.y.z>: <link to the GitHub release>.` |
 
-The merge closes the issue; no comment is needed.
+The merge closes the issue; no other comment is needed.
 
 ## Commit and pull request
 
