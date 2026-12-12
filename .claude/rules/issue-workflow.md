@@ -24,6 +24,17 @@ The repository is public, so anyone can open an issue. Only the maintainer and p
 - A `CHANGELOG.md` entry users would notice ends with `(#<number>)`.
 - Work found along the way becomes a new issue, not part of this change.
 
+## What GitHub does for you
+
+`.github/workflows/issue-sync.yml` keeps status labels in step, so a missed step does not leave the list wrong:
+
+- A pull request from an owner, member or collaborator that says `Closes #<number>` marks the open issue `in-progress` and removes `ready` and `blocked`.
+- A pull request closed without merging marks its issue `blocked` and comments why. Add `ready` to start it again.
+- A closed issue loses every status label. A reopened one loses `in-progress`.
+- The topic form's "Owning skill" field adds the matching `skill:*` label.
+
+`.github/workflows/issue-link.yml` fails a pull request whose description closes no issue, unless it has the `no-issue` label. Sessions still set labels and comment themselves; the workflows are a safety net.
+
 ## New topics
 
 New topics become issues, never rows in a docs table. `/scout` researches candidates, searches open and closed issues for duplicates, and opens at most three `topic` issues without `ready`. The maintainer adds `ready` to approve one.
