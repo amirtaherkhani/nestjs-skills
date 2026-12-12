@@ -61,7 +61,7 @@ export function plan(eventName, action, payload) {
     return [];
   }
 
-  if (eventName === 'pull_request_target') {
+  if (eventName === 'pull_request') {
     const pr = payload.pull_request;
     if (!TRUSTED.has(pr.author_association)) return [];
     const issues = linkedIssues(pr.body);
@@ -81,9 +81,11 @@ export function plan(eventName, action, payload) {
 export async function run({ github, context, core }) {
   const { owner, repo } = context.repo;
   const pr = context.payload.pull_request;
-  if (context.eventName === 'pull_request_target' && pr.state === 'open'
+  if (context.eventName === 'pull_request' && pr.state === 'open'
     && ['opened', 'reopened', 'synchronize', 'labeled'].includes(context.payload.action)) {
-    const labels = (pr.labels ?? []).map((label) => label.name);
+    // Read labels now, not from the event: another run may have added pr:needs-review since.
+    const { data: current } = await github.rest.issues.listLabelsOnIssue({ owner, repo, issue_number: pr.number, per_page: 100 });
+    const labels = current.map((label) => label.name);
     const files = await github.paginate(github.rest.pulls.listFiles, { owner, repo, pull_number: pr.number, per_page: 100 });
     const reasons = reviewReasons(files, labels);
     if (reasons.length && !labels.includes('pr:needs-review')) {
