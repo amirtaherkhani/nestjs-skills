@@ -265,6 +265,18 @@
         "Tells the user to check the installed @nestjs/platform-fastify version against the nestjs/nest security advisories and upgrade, without claiming the upgrade alone closes the class of bypass",
         "Adds e2e tests on the Fastify adapter for trailing slash, duplicate slash, percent-encoded path, empty route parameter and HEAD requests that expect 401, 403 or 404 and never the handler result, and says these cover only the tested routes and version"
       ]
+    },
+    {
+      "id": "standard-schema-route-not-validated",
+      "prompt": "We upgraded to NestJS 12 and moved POST /orders to Zod: the handler is now create(@Body({ schema: createOrderSchema }) dto: CreateOrderDto), where createOrderSchema is z.object({ sku: z.string(), quantity: z.number().int().positive() }). CreateOrderDto is still our old exported class with @IsString() sku and @IsInt() quantity. main.ts only has app.useGlobalPipes(new ValidationPipe({ whitelist: true })). Orders with quantity -3 still reach the service. Explain why and fix it without breaking the routes that still use class-validator DTOs.",
+      "expectations": [
+        "Explains that the schema option only attaches metadata, so nothing checks the Zod schema until StandardSchemaValidationPipe is bound, and that ValidationPipe ignores the schema and validates the old class decorators, which allow -3",
+        "Binds StandardSchemaValidationPipe from @nestjs/common (globally next to ValidationPipe, or on the controller or route) and keeps ValidationPipe for the class-DTO routes",
+        "Types the parameter with the schema's inferred type (z.infer) instead of the decorated class, so the two pipes do not both validate the value with different rules",
+        "States that unknown fields are now decided by the schema rather than whitelist, and picks z.object (strip) or z.strictObject (reject) deliberately",
+        "Notes that the schema pipe's 400 messages are prefixed with the property path and use Zod's wording, and uses exceptionFactory if clients parse validation details",
+        "Adds e2e tests that expect 400 for quantity -3, check the unknown-field policy, and keep one class-DTO route passing, and says these cover only the tested routes and installed version"
+      ]
     }
   ]
 }
