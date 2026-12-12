@@ -10,10 +10,11 @@ User-visible changes to NestJS Skills are recorded here. The collection uses sem
 - A weekly topic candidates table in the research backlog, seeded from a topic search on 2026-11-13.
 - Lifecycle hook order guidance in Features and Performance: the module-by-module order the official docs define, that no order is defined between providers of one module, how to make a startup dependency explicit, and the NestJS 12 change to hook order by component hierarchy level with an upgrade check. One written evaluation scenario covers it.
 - Guard-versus-middleware guidance in the Features and Performance security reference: authentication and authorization decided in path-matched middleware can be skipped when Nest's middleware matcher and the HTTP router read a URL differently, as the Fastify adapter advisories show. The reference moves the decision to a deny-by-default guard, keeps middleware for credential parsing and correlation, and lists the bypass shapes to test. One written evaluation scenario covers it.
+- Standard Schema parameter guidance in the Features and Performance API design reference for NestJS 12: the `schema` option on parameter decorators does nothing until `StandardSchemaValidationPipe` is bound, `ValidationPipe` ignores the schema and still validates a decorated class type, the schema decides unknown fields, path and query values need coercing schemas, custom decorators are skipped by default, and the 400 messages differ from class-validator's. One written evaluation scenario covers it.
 
 ### Changed
 
-- Updated Features and Performance to `1.5.2`; the other skill versions are unchanged.
+- Updated Features and Performance to `1.5.3`; the other skill versions are unchanged.
 
 ### Verification limits
 
@@ -21,6 +22,7 @@ User-visible changes to NestJS Skills are recorded here. The collection uses sem
 - The reference does not compare or select a queue product. The decision matrix and executable evidence planned in the research backlog remain open.
 - The lifecycle hook order guidance comes from the NestJS 12 migration guide and lifecycle events page as read on 2026-11-28. The guide does not define "component hierarchy level" in detail, so the guidance does not say which direction the order changes. The examples still run NestJS 11.2.7, so neither the v11 nor the v12 order between providers is executed here. The evaluation scenario is a written prompt, not a completed evaluation. Node.js floors, ESM and `nest upgrade` from the same guide are not covered by this change.
 - The middleware bypass guidance comes from the official middleware and guards pages (docs source read 2026-12-05) and the `nestjs/nest` GitHub security advisories read through the GitHub API on 2026-12-05. NVD pages were not opened. No example in this repository runs the Fastify adapter or middleware, so neither the bypasses nor the claim that a guard covers every URL variant the router accepts is executed here; that claim rests on the documented guard order and the advisory workaround. Fixed versions are kept out of the skill on purpose and are not checked against the installed version of any project. The evaluation scenario is a written prompt, not a completed evaluation.
+- The Standard Schema guidance comes from the official validation and pipes chapters and the NestJS 12 migration guide, read from the `master` branch of the docs repository on 2026-12-12 because the rendered pages did not return text, and from the `ValidationPipe` and `StandardSchemaValidationPipe` source on the `nestjs/nest` `master` branch the same day; the latest release tag then was v12.6.3, and no tag was compared. The examples still run NestJS 11.2.7 and the repository has no Zod dependency, so no example executes either pipe, the combined global registration, the error message format or the `z.infer` skip. Zod's unknown-key behavior is taken from the NestJS chapter, not from the Zod documentation. The configuration module's Standard Schema `validationSchema` and `StandardSchemaSerializerInterceptor` are not covered. The evaluation scenario is a written prompt, not a completed evaluation.
 
 ## [2.5.0] - 2026-10-16
 

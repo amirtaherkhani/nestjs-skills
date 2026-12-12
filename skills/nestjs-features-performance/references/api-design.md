@@ -32,6 +32,20 @@ list(
 
 Test the missing parameter, both accepted values, and an invalid value through the actual HTTP route. See the official NestJS [pipes documentation](https://docs.nestjs.com/pipes#providing-defaults) and the pinned [NestJS 11.2.7 `ParseBoolPipe` implementation](https://github.com/nestjs/nest/blob/v11.2.7/packages/common/pipes/parse-bool.pipe.ts). The comparison began with the pinned upstream [API pipes rule](https://github.com/Kadajett/agent-nestjs-skills/blob/3986e0cede33958e000f959031cbee0cd83c2941/skills/nestjs-best-practices/rules/api-use-pipes.md); this guidance and example are original.
 
+### Standard Schema parameters (NestJS 12)
+
+NestJS 12 lets `@Body()`, `@Query()`, `@Param()`, `@MessageBody()`, `@Payload()` and decorators made with `createParamDecorator()` carry a `schema` option for any Standard Schema library, such as Zod, Valibot or ArkType. Confirm the installed `@nestjs/common` major first. The common failure is a route that looks validated and is not:
+
+- The `schema` option only attaches metadata. Nothing checks it until `StandardSchemaValidationPipe` from `@nestjs/common` is bound globally, on the controller or on the route. Without it, the handler's inferred type describes data that was never checked.
+- `ValidationPipe` ignores the `schema` option and validates by the parameter's class. If a schema parameter is still typed with a class DTO that has class-validator decorators, `ValidationPipe` still applies the old decorators: without the schema pipe the new rules never run, and with it two rule sets check one value. Type the parameter with the schema's inferred type (`z.infer` in Zod). TypeScript emits no class for it, so `ValidationPipe` does not validate it.
+- `StandardSchemaValidationPipe` validates only parameters that carry a schema and passes the rest through unchanged. Registering it globally next to `ValidationPipe` lets class DTOs migrate one route at a time.
+- The schema, not `whitelist` or `forbidNonWhitelisted`, decides unknown fields. In Zod, `z.object()` strips them, `z.strictObject()` rejects them and `z.looseObject()` keeps them. Choose deliberately for writes.
+- Path and query values arrive as strings. Use coercing schemas such as `z.coerce.number()`. The handler receives the schema's output, including coercions and defaults, unless the pipe has `transform: false`.
+- Custom parameter decorators are skipped unless the pipe has `validateCustomDecorators: true`.
+- Failures throw `400 Bad Request` by default (`errorHttpStatusCode` changes it). Each message is the property path followed by the library's own wording, so the messages differ from class-validator's during a mixed migration. If clients parse validation details, map the issues to the existing contract with `exceptionFactory` (see [error-taxonomy-contracts.md](error-taxonomy-contracts.md)). For gateways and microservices, return a `WsException` or `RpcException` from it. In a hybrid application, `useGlobalPipes()` does not bind pipes to connected microservices by default.
+
+Prove the binding through the real transport: send a body that only the schema rejects and expect `400`, send an unknown field and check the chosen policy, and keep one class-DTO route in the same test run. This covers only the routes tested on the installed version. Sources: the official [validation chapter](https://docs.nestjs.com/application/validation#schema-based-validation), the [pipes chapter](https://docs.nestjs.com/pipes) and the [migration guide](https://docs.nestjs.com/migration-guide), read from the docs repository on 2026-12-12, plus the `ValidationPipe` and `StandardSchemaValidationPipe` source on the `nestjs/nest` `master` branch the same day.
+
 ## Transport, internal and domain types
 
 | Boundary or role | Suitable representation | What proves safety |
