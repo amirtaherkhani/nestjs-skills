@@ -42,10 +42,10 @@ assert.deepEqual(plan('issues', 'opened', { issue: { number: 7, body: form('nest
   [{ issue: 7, add: ['skill:code-audit'], remove: [] }]);
 
 // run() only changes labels that differ, and skips closed issues for pull request events.
-function fakeGithub(issue, files = []) {
+function fakeGithub(issue, files = [], prLabels = []) {
   const calls = [];
   const record = (name) => async (args) => { calls.push([name, args.labels ?? args.name ?? args.body]); };
-  return { calls, paginate: async () => files, rest: { pulls: { listFiles: {} }, issues: { get: async () => ({ data: issue }),
+  return { calls, paginate: async () => files, rest: { pulls: { listFiles: {} }, issues: { get: async () => ({ data: issue }), listLabelsOnIssue: async () => ({ data: prLabels }),
     addLabels: record('add'), removeLabel: record('remove'), createComment: record('comment') } } };
 }
 const context = (payload, eventName = 'pull_request') =>
@@ -120,8 +120,9 @@ github = fakeGithub(null, [file('.claude/rules/merge-policy.md')]);
 await run({ github, core, context: context({ action: 'synchronize', ...pr({ body: '' }) }) });
 assert.deepEqual(github.calls.map(([name]) => name), ['add', 'comment']);
 assert.deepEqual(github.calls[0][1], ['pr:needs-review']);
-github = fakeGithub(null, [file('.claude/rules/merge-policy.md')]);
-await run({ github, core, context: context({ action: 'synchronize', ...pr({ body: '', labels: [{ name: 'pr:needs-review' }] }) }) });
+// The event payload is stale; the label already on GitHub wins, so a second run stays quiet.
+github = fakeGithub(null, [file('.claude/rules/merge-policy.md')], [{ name: 'pr:needs-review' }]);
+await run({ github, core, context: context({ action: 'labeled', ...pr({ body: '', labels: [] }) }) });
 assert.deepEqual(github.calls, []);
 github = fakeGithub(null, [file('skills/nestjs-code-audit/SKILL.md')]);
 await run({ github, core, context: context({ action: 'synchronize', ...pr({ body: '' }) }) });

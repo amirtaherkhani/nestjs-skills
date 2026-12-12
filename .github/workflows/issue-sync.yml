@@ -12,6 +12,11 @@ on:
   pull_request:
     types: [opened, reopened, edited, synchronize, labeled, closed]
 
+# One run at a time per issue or pull request, so two events cannot both add a label or comment.
+concurrency:
+  group: issue-sync-${{ github.event.pull_request.number || github.event.issue.number }}
+  cancel-in-progress: false
+
 permissions:
   contents: read
   issues: write
