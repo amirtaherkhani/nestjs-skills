@@ -35,6 +35,19 @@ export function skillLabel(body = '') {
   return name && value.startsWith('nestjs-') && SKILLS.has(name) ? `skill:${name}` : null;
 }
 
+// Files that decide what sessions may do. A pull request that changes one waits for the maintainer.
+const SAFETY = /^(\.claude\/(rules|agents|commands|skills)\/|\.github\/(workflows|scripts)\/|\.github\/labels\.json$|AGENTS\.md$|LICENSE$)/;
+
+// Why a pull request must wait for the maintainer (.claude/rules/merge-policy.md). Empty: may merge itself.
+export function reviewReasons(files, labels = []) {
+  const reasons = [];
+  if (labels.includes('version:major')) reasons.push('major version');
+  if (files.some((file) => file.status === 'added' && /^skills\/[^/]+\/SKILL\.md$/.test(file.filename))) reasons.push('new skill');
+  const safety = files.filter((file) => SAFETY.test(file.filename) || SAFETY.test(file.previous_filename ?? ''));
+  if (safety.length) reasons.push(`safety rules (${safety.map((file) => file.filename).join(', ')})`);
+  return reasons;
+}
+
 // Returns the wanted changes: [{ issue, add, remove, comment, onlyOpen }].
 export function plan(eventName, action, payload) {
   if (eventName === 'issues') {
@@ -67,6 +80,19 @@ export function plan(eventName, action, payload) {
 
 export async function run({ github, context, core }) {
   const { owner, repo } = context.repo;
+  const pr = context.payload.pull_request;
+  if (context.eventName === 'pull_request_target' && pr.state === 'open'
+    && ['opened', 'reopened', 'synchronize', 'labeled'].includes(context.payload.action)) {
+    const labels = (pr.labels ?? []).map((label) => label.name);
+    const files = await github.paginate(github.rest.pulls.listFiles, { owner, repo, pull_number: pr.number, per_page: 100 });
+    const reasons = reviewReasons(files, labels);
+    if (reasons.length && !labels.includes('pr:needs-review')) {
+      await github.rest.issues.addLabels({ owner, repo, issue_number: pr.number, labels: ['pr:needs-review'] });
+      await github.rest.issues.createComment({ owner, repo, issue_number: pr.number,
+        body: `**Needs review**: ${reasons.join('; ')}. This pull request waits for the maintainer and is not merged automatically.` });
+      core.info(`#${pr.number}: needs review (${reasons.join('; ')})`);
+    }
+  }
   for (const change of plan(context.eventName, context.payload.action, context.payload)) {
     const { data: issue } = await github.rest.issues.get({ owner, repo, issue_number: change.issue })
       .catch(() => ({ data: null }));

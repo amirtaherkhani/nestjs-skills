@@ -9,11 +9,12 @@ on:
   # base branch's code and never checks out the pull request, and the script only
   # acts for owners, members and collaborators.
   pull_request_target:
-    types: [opened, reopened, edited, closed]
+    types: [opened, reopened, edited, synchronize, labeled, closed]
 
 permissions:
   contents: read
   issues: write
+  pull-requests: write
 
 jobs:
   sync:
