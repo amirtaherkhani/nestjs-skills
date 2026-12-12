@@ -9,7 +9,7 @@ permissions:
 
 jobs:
   linked-issue:
-    if: ${{ !contains(github.event.pull_request.labels.*.name, 'no-issue') && github.event.pull_request.user.login != 'dependabot[bot]' }}
+    if: ${{ !contains(github.event.pull_request.labels.*.name, 'pr:no-issue') && github.event.pull_request.user.login != 'dependabot[bot]' }}
     runs-on: ubuntu-latest
     steps:
       - name: Require a closing keyword for an issue
@@ -19,6 +19,6 @@ jobs:
           if printf '%s' "$BODY" | grep -qiE '(close[sd]?|fix(e[sd])?|resolve[sd]?) +#[0-9]+'; then
             echo "Linked issue found."
           else
-            echo "::error::Add 'Closes #<issue>' to the pull request description, or the 'no-issue' label."
+            echo "::error::Add 'Closes #<issue>' to the pull request description, or the 'pr:no-issue' label."
             exit 1
           fi

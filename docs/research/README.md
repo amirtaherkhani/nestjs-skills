@@ -14,7 +14,7 @@ The [BullMQ worker reference](https://github.com/amirtaherkhani/nestjs-skills/bl
 
 ## Topic issues
 
-Open topics are [GitHub issues labelled `topic`](https://github.com/amirtaherkhani/nestjs-skills/issues?q=is%3Aissue+label%3Atopic). An issue is a lead, not a conclusion; the limits written in the topics below still apply. Closed issues, with the pull requests that closed them and `CHANGELOG.md`, record what was researched and changed. The weekly table that lived here until 2026-12-12 moved to issues #13 to #24; its finished rows stay in `CHANGELOG.md` and git history.
+Open topics are [GitHub issues labelled `kind:topic`](https://github.com/amirtaherkhani/nestjs-skills/issues?q=is%3Aissue+label%3Akind%3Atopic). An issue is a lead, not a conclusion; the limits written in the topics below still apply. Closed issues, with the pull requests that closed them and `CHANGELOG.md`, record what was researched and changed. The weekly table that lived here until 2026-12-12 moved to issues #13 to #24; its finished rows stay in `CHANGELOG.md` and git history.
 
 ## 1. Software Testing Strategy
 

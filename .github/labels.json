@@ -1,0 +1,191 @@
+[
+  {
+    "name": "kind:topic",
+    "color": "1D76DB",
+    "description": "Research a NestJS or backend topic and improve or add a skill",
+    "from": "topic"
+  },
+  {
+    "name": "kind:article",
+    "color": "1D76DB",
+    "description": "Write an unpublished article draft and X thread",
+    "from": "article"
+  },
+  {
+    "name": "kind:marketplace",
+    "color": "1D76DB",
+    "description": "Check marketplace listings against the latest release",
+    "from": "marketplace"
+  },
+  {
+    "name": "kind:chore",
+    "color": "1D76DB",
+    "description": "Repository, docs or tooling work",
+    "from": "chore"
+  },
+  {
+    "name": "kind:bug",
+    "color": "1D76DB",
+    "description": "Something in a skill, example or tool is wrong",
+    "from": "bug"
+  },
+  {
+    "name": "kind:question",
+    "color": "1D76DB",
+    "description": "A question to answer, not a change",
+    "from": "question"
+  },
+  {
+    "name": "status:ready",
+    "color": "0E8A16",
+    "description": "Approved by the maintainer: a session may start it",
+    "from": "ready"
+  },
+  {
+    "name": "status:in-progress",
+    "color": "FBCA04",
+    "description": "A session is working on it",
+    "from": "in-progress"
+  },
+  {
+    "name": "status:blocked",
+    "color": "B60205",
+    "description": "Stopped; the last comment says why",
+    "from": "blocked"
+  },
+  {
+    "name": "priority:high",
+    "color": "D93F0B",
+    "description": "Start before anything else"
+  },
+  {
+    "name": "priority:medium",
+    "color": "FEF2C0",
+    "description": "Start when no high issue is ready"
+  },
+  {
+    "name": "priority:low",
+    "color": "EDEDED",
+    "description": "Start when nothing else is ready"
+  },
+  {
+    "name": "area:skills",
+    "color": "5319E7",
+    "description": "Skill guidance, references or evaluations under skills/"
+  },
+  {
+    "name": "area:docs",
+    "color": "5319E7",
+    "description": "The documentation site or repository docs",
+    "from": "documentation"
+  },
+  {
+    "name": "area:examples",
+    "color": "5319E7",
+    "description": "Runnable examples under examples/"
+  },
+  {
+    "name": "area:evals",
+    "color": "5319E7",
+    "description": "The evaluation runner under evals/"
+  },
+  {
+    "name": "area:ci",
+    "color": "5319E7",
+    "description": "GitHub Actions, scripts and repository tooling"
+  },
+  {
+    "name": "source:official-docs",
+    "color": "006B75",
+    "description": "Found in official NestJS, Node.js or library documentation"
+  },
+  {
+    "name": "source:advisory",
+    "color": "006B75",
+    "description": "Found in a security advisory"
+  },
+  {
+    "name": "source:community",
+    "color": "006B75",
+    "description": "Found in blogs, job posts, threads or talks"
+  },
+  {
+    "name": "source:maintainer",
+    "color": "006B75",
+    "description": "Raised by the maintainer"
+  },
+  {
+    "name": "skill:architecture-principles",
+    "color": "BFDADC",
+    "description": "nestjs-architecture-principles"
+  },
+  {
+    "name": "skill:code-audit",
+    "color": "BFDADC",
+    "description": "nestjs-code-audit"
+  },
+  {
+    "name": "skill:feature-audit",
+    "color": "BFDADC",
+    "description": "nestjs-feature-audit"
+  },
+  {
+    "name": "skill:features-performance",
+    "color": "BFDADC",
+    "description": "nestjs-features-performance"
+  },
+  {
+    "name": "skill:git-commit-pr-message",
+    "color": "BFDADC",
+    "description": "nestjs-git-commit-pr-message"
+  },
+  {
+    "name": "skill:oop-design-patterns",
+    "color": "BFDADC",
+    "description": "nestjs-oop-design-patterns"
+  },
+  {
+    "name": "skill:professional-software-engineering",
+    "color": "BFDADC",
+    "description": "nestjs-professional-software-engineering"
+  },
+  {
+    "name": "skill:new",
+    "color": "BFDADC",
+    "description": "Needs a new skill"
+  },
+  {
+    "name": "resolution:duplicate",
+    "color": "CCCCCC",
+    "description": "Closed: another issue covers it",
+    "from": "duplicate"
+  },
+  {
+    "name": "resolution:invalid",
+    "color": "CCCCCC",
+    "description": "Closed: not a real problem",
+    "from": "invalid"
+  },
+  {
+    "name": "resolution:wontfix",
+    "color": "CCCCCC",
+    "description": "Closed: will not be done",
+    "from": "wontfix"
+  },
+  {
+    "name": "pr:no-issue",
+    "color": "EDEDED",
+    "description": "Pull request that closes no issue (releases, bots)",
+    "from": "no-issue"
+  },
+  {
+    "name": "good first issue",
+    "color": "7057FF",
+    "description": "Good for newcomers"
+  },
+  {
+    "name": "help wanted",
+    "color": "008672",
+    "description": "Extra attention is needed"
+  }
+]

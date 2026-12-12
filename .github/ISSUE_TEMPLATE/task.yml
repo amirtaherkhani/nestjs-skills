@@ -1,6 +1,6 @@
 name: Repository task
 description: Docs, tooling, an article draft or a marketplace check.
-labels: [chore]
+labels: ["kind:chore"]
 body:
   - type: textarea
     id: task
@@ -9,6 +9,12 @@ body:
       description: What should be true when this is done.
     validations:
       required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: Done when
+      description: A short checklist a reviewer can tick, one check per line.
+      value: "- [ ] "
   - type: textarea
     id: notes
     attributes:

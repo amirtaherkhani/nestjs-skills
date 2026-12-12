@@ -1,6 +1,6 @@
 ---
 name: marketplace-manager
-description: Compares the latest released version of NestJS Skills with saved copies of each public marketplace listing and produces an update checklist. Has no shell and no network access. Used by /task for `marketplace` issues.
+description: Compares the latest released version of NestJS Skills with saved copies of each public marketplace listing and produces an update checklist. Has no shell and no network access. Used by /task for `kind:marketplace` issues.
 tools: Read, Edit, Grep, Glob
 model: haiku
 effort: low

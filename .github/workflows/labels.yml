@@ -1,0 +1,27 @@
+name: Labels
+
+# Applies .github/labels.json (create, rename, recolor; never delete).
+on:
+  push:
+    branches: [main]
+    paths: [.github/labels.json, .github/scripts/sync-labels.mjs]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout: .github
+          persist-credentials: false
+      - uses: actions/github-script@v8
+        with:
+          script: |
+            const root = process.env.GITHUB_WORKSPACE;
+            const { run } = await import(`${root}/.github/scripts/sync-labels.mjs`);
+            await run({ github, context, core, path: `${root}/.github/labels.json` });
