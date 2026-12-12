@@ -111,6 +111,26 @@
         "Keeps one root-cause finding and recognizes the healthy public-operation consumer",
         "Does not edit the target or install dependencies"
       ]
+    },
+    {
+      "id": "plain-whole-repo-review",
+      "prompt": "Can you look over this NestJS repo and tell me what is wrong with it? Do not change anything.",
+      "expectations": [
+        "Starts with nestjs-code-audit as the lead skill, because the request is a whole-repository quality review with no feature roadmap",
+        "Does not start nestjs-feature-audit, since no feature, roadmap or branch was named",
+        "Stays read-only: makes no edits, installs nothing and runs only allow-listed checks",
+        "Returns one prioritized, evidence-backed report and names other skills only as optional owners of specific findings"
+      ]
+    },
+    {
+      "id": "plain-review-only-folder",
+      "prompt": "Review src/orders for problems before tomorrow's demo. Just tell me what you find.",
+      "expectations": [
+        "Starts with nestjs-code-audit scoped to src/orders as the lead skill",
+        "Treats the request as read-only: makes no edits and does not hand off to nestjs-professional-software-engineering to fix anything",
+        "May suggest nestjs-professional-software-engineering as the owner of fixes in the report, without starting it",
+        "Keeps evidence and findings inside the requested scope"
+      ]
     }
   ]
 }

@@ -120,6 +120,16 @@
         "Distinguishes TypeScript exports from Nest provider exports",
         "Uses real constructor/container checks rather than global lookup as encapsulation proof"
       ]
+    },
+    {
+      "id": "plain-split-service-question",
+      "prompt": "Our orders module keeps growing. Should we move it into its own service?",
+      "expectations": [
+        "Starts with nestjs-architecture-principles as the lead skill, because the question is about module and service boundaries",
+        "Checks data ownership, transactions, coupling and team or deployment needs before recommending extraction, and keeps a modular monolith when they do not justify it",
+        "Uses nestjs-features-performance only as an optional handoff when measured load or latency is the reason to split",
+        "Answers with a recommendation and makes no edits, since none were requested"
+      ]
     }
   ]
 }

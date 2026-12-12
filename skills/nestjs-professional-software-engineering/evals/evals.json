@@ -111,6 +111,16 @@
         "Preserves all compatible local instructions",
         "Separates written scenarios and deterministic checks from actual agent compliance evidence"
       ]
+    },
+    {
+      "id": "plain-review-then-fix",
+      "prompt": "Check src/orders for bugs and fix the ones you confirm, with tests.",
+      "expectations": [
+        "Treats the request as already authorizing edits for confirmed, in-scope defects and does not ask for a second approval",
+        "Finds and confirms defects first, read-only, optionally with nestjs-code-audit scoped to src/orders, then implements as the lead skill",
+        "Changes only code tied to a confirmed defect, adds or updates a test for each fix, and runs the relevant checks",
+        "Reports unconfirmed suspicions separately instead of changing code for them"
+      ]
     }
   ]
 }

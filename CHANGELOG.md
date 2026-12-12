@@ -4,6 +4,22 @@ User-visible changes to NestJS Skills are recorded here. The collection uses sem
 
 ## [Unreleased]
 
+## [2.7.0] - 2026-12-12
+
+### Added
+
+- Six skill-selection evaluation cases with plain prompts that name no skill: whole-repository code audit versus roadmap feature audit, review only versus review and fix, and architecture versus runtime performance. Each states the lead skill, the optional handoff and whether edits are allowed (#31).
+
+### Changed
+
+- The descriptions of Code Audit, Feature Audit, Architecture, Features and Performance, and Professional Software Engineering now name the sibling skill to use for the nearest request they do not own, and Professional Software Engineering reviews changes rather than whole repositories (#31).
+- The skill selection guide lists Code Audit in its routing matrix and says to start with the one skill that owns the request (#31).
+- Updated Code Audit to `1.0.5`, Feature Audit to `1.0.3`, Architecture to `1.2.2`, Features and Performance to `1.5.4`, and Professional Software Engineering to `2.1.2`; the other skill versions are unchanged.
+
+### Verification limits
+
+- The new cases are written scenarios. They have not been run through the evaluation runner, so they do not show that agents now pick skills more accurately.
+
 ## [2.6.0] - 2026-12-12
 
 ### Added

@@ -277,6 +277,16 @@
         "Notes that the schema pipe's 400 messages are prefixed with the property path and use Zod's wording, and uses exceptionFactory if clients parse validation details",
         "Adds e2e tests that expect 400 for quantity -3, check the unknown-field policy, and keep one class-DTO route passing, and says these cover only the tested routes and installed version"
       ]
+    },
+    {
+      "id": "plain-slow-endpoint-question",
+      "prompt": "GET /orders got slow after last week's release. What should we do?",
+      "expectations": [
+        "Starts with nestjs-features-performance as the lead skill, because the problem is runtime latency",
+        "Measures and compares against the previous release before proposing a fix, and does not propose splitting a service first",
+        "Hands off to nestjs-architecture-principles only if the evidence shows a boundary or data-ownership problem",
+        "Recommends next steps without editing code, since no change was authorized"
+      ]
     }
   ]
 }
