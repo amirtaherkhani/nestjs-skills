@@ -4,6 +4,21 @@ User-visible changes to NestJS Skills are recorded here. The collection uses sem
 
 ## [Unreleased]
 
+## [2.8.0] - 2026-12-18
+
+### Added
+
+- HTTP adapter guidance in Features and Performance now compares `ExpressAdapter`, `NodeAdapter` and `FastifyAdapter`, with the behavior differences to check before a migration. The official docs recommend `NodeAdapter` from NestJS 12.3. One written evaluation scenario covers it (#13).
+
+### Changed
+
+- Links to ten NestJS documentation pages that moved out of `/techniques/` and `/recipes/terminus` now use their current addresses in the skills, research notes and example READMEs (#13).
+- Updated Features and Performance to `1.6.0`, Architecture to `1.2.3`, and OOP and Design Patterns to `1.2.1`; the other skill versions are unchanged.
+
+### Verification limits
+
+- The adapter differences come from the official documentation source. They were not reproduced in a running application, and the new scenario has not been run through the evaluation runner.
+
 ## [2.7.0] - 2026-12-12
 
 ### Added

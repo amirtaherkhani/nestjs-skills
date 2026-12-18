@@ -104,8 +104,8 @@ All entries below were opened on 2026-10-06 UTC. “Opened” means reviewed for
 | S11 | [Testcontainers PostgreSQL](https://node.testcontainers.org/modules/postgresql/) | Living guide; container lifecycle and connection APIs; package version not yet pinned |
 | S12 | [Testcontainers wait strategies](https://node.testcontainers.org/features/wait-strategies/) | Living guide; readiness conditions and bounded startup |
 | S13 | [Testcontainers global setup](https://node.testcontainers.org/quickstart/global-setup/) | Living guide; lifecycle-sharing tradeoffs and serializable setup data |
-| S14 | [Nest events](https://docs.nestjs.com/techniques/events) | Current guide; registration/readiness issue verified; installed package still to check |
-| S15 | [Nest queues](https://docs.nestjs.com/techniques/queues) | Current guide opened; transport-specific details pending |
+| S14 | [Nest events](https://docs.nestjs.com/application/events) | Current guide; registration/readiness issue verified; installed package still to check |
+| S15 | [Nest queues](https://docs.nestjs.com/application/queues) | Current guide opened; transport-specific details pending |
 | S16 | [BullMQ failing-job retries](https://docs.bullmq.io/guide/retrying-failing-jobs) | Living guide opened; exact version and failure examples pending |
 | S17 | [Jest mock API](https://jestjs.io/docs/mock-function-api) | Current guide opened; reset/restore details to compare with selected version |
 | S18 | [Vitest module mocking](https://vitest.dev/guide/mocking/modules) | Current guide opened; exact module-mode examples pending |

@@ -69,4 +69,4 @@ Use contract tests for producer/consumer compatibility, integration tests with t
 
 This reference owns whether a service boundary should exist, who owns data, and how contracts cross it. The Features, Scaling, and Performance skill owns Nest transporter configuration, queue implementation, observability mechanics, backpressure, load measurement, and shutdown implementation. The OOP and Design Patterns skill owns collaborations inside one service.
 
-See the official NestJS [microservices](https://docs.nestjs.com/microservices/basics), [queues](https://docs.nestjs.com/techniques/queues), and [health checks](https://docs.nestjs.com/recipes/terminus) guidance. Verify transporter-specific behavior against the installed package version.
+See the official NestJS [microservices](https://docs.nestjs.com/microservices/basics), [queues](https://docs.nestjs.com/application/queues), and [health checks](https://docs.nestjs.com/reliability/terminus) guidance. Verify transporter-specific behavior against the installed package version.

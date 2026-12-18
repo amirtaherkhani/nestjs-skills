@@ -90,7 +90,7 @@ Skillstore listings provide **Ask an Agent**, **CLI**, and **Manual** install ch
 See [public listings and posts](/guide/publications) for publication links and their current verification status.
 
 ::: tip Current release
-[`v2.7.0`](https://github.com/amirtaherkhani/nestjs-skills/releases/tag/v2.7.0) makes each skill name the sibling to use for requests it does not own, and adds six skill-selection evaluation cases with plain prompts. The collection also includes the 19 executable pattern examples, focused four-axis boundary checks, and documentation entry pages in five languages. See [examples and evaluation](/guide/examples-and-evaluation) for scope and verification limits.
+[`v2.8.0`](https://github.com/amirtaherkhani/nestjs-skills/releases/tag/v2.8.0) adds `NodeAdapter` to the HTTP adapter guidance and updates the NestJS documentation links that moved. The collection also includes the 19 executable pattern examples, focused four-axis boundary checks, and documentation entry pages in five languages. See [examples and evaluation](/guide/examples-and-evaluation) for scope and verification limits.
 :::
 
 ::: warning Version 2 migration

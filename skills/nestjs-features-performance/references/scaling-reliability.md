@@ -122,4 +122,4 @@ Recommended sequence:
 
 Test shutdown during active HTTP, stream, WebSocket, and job workloads. Nest lifecycle hooks help coordinate resources but do not design the drain policy for you.
 
-See the official NestJS [queues](https://docs.nestjs.com/techniques/queues), [microservices](https://docs.nestjs.com/microservices/basics), and [lifecycle](https://docs.nestjs.com/fundamentals/lifecycle-events) documentation.
+See the official NestJS [queues](https://docs.nestjs.com/application/queues), [microservices](https://docs.nestjs.com/microservices/basics), and [lifecycle](https://docs.nestjs.com/fundamentals/lifecycle-events) documentation.

@@ -122,7 +122,7 @@ All links below were opened or returned with primary-source content on 2026-10-0
 | S13 | [Grafana: API load testing](https://grafana.com/docs/k6/latest/testing-guides/api-load-testing/) | Iteration rate versus requests per iteration |
 | S14 | [Node: perf_hooks](https://nodejs.org/api/perf_hooks.html) | Event-loop measurement APIs; page displayed Node v26.9.0 |
 | S15 | [Node: do not block the event loop](https://nodejs.org/learn/asynchronous-work/dont-block-the-event-loop) | Event-loop and worker-pool reasoning |
-| S16 | [NestJS: Performance/Fastify](https://docs.nestjs.com/techniques/performance) | Adapter and middleware compatibility; generic speed claims are not application evidence |
+| S16 | [NestJS: Performance/Fastify](https://docs.nestjs.com/http/performance) | Adapter and middleware compatibility; generic speed claims are not application evidence |
 | S17 | [Grafana: OpenTelemetry output](https://grafana.com/docs/k6/latest/results-output/real-time/opentelemetry/) | Current metric/attribute mapping and output configuration |
 | S18 | [Grafana: Prometheus remote write](https://grafana.com/docs/k6/latest/results-output/real-time/prometheus-remote-write/) | Gauge versus histogram representation and aggregation caveat |
 | S19 | [grafana/k6 releases](https://github.com/grafana/k6/releases) | Release page displayed v2.3.0 as latest |

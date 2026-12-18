@@ -136,7 +136,7 @@ Open topics are [GitHub issues labelled `kind:topic`](https://github.com/amirtah
 **Scope and questions**
 
 - Compare scheduled, deferred, recurring, and event-triggered tasks, and distinguish CPU-bound work from I/O-bound work when considering execution boundaries.
-- Evaluate Nest-compatible queue options using explicit criteria, including maintenance and compatibility, durability, deployment needs, operational complexity, and fit for the workload. Use the official [NestJS queues guide](https://docs.nestjs.com/techniques/queues) and [BullMQ documentation](https://docs.bullmq.io/) as initial source seeds; inspect existing queue guidance in the repository before proposing an owner or new skill.
+- Evaluate Nest-compatible queue options using explicit criteria, including maintenance and compatibility, durability, deployment needs, operational complexity, and fit for the workload. Use the official [NestJS queues guide](https://docs.nestjs.com/application/queues) and [BullMQ documentation](https://docs.bullmq.io/) as initial source seeds; inspect existing queue guidance in the repository before proposing an owner or new skill.
 - For BullMQ where relevant, examine jobs, queues, workers, and flows, including retry and backoff, idempotency, concurrency, rate limits, timeouts, cancellation, failure handling, recovery, and observability.
 - Define when a queue job is enough and when a durable multi-step workflow with state, coordination, and recovery semantics is warranted; compare using workload requirements rather than product labels.
 

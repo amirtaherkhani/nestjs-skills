@@ -46,7 +46,7 @@ This repository contains **seven focused Agent Skills** for Claude Code, Codex, 
 Each skill owns a distinct engineering decision. Together they help an agent inspect the actual repository, choose the smallest safe design, resolve conflicting instructions before mutation, and verify outcomes with evidence.
 
 > [!TIP]
-> **Latest release:** [`v2.7.0`](https://github.com/amirtaherkhani/nestjs-skills/releases/tag/v2.7.0) makes each skill name the sibling to use for requests it does not own, and adds six skill-selection evaluation cases with plain prompts. See the [changelog](CHANGELOG.md) for changes and verification limits.
+> **Latest release:** [`v2.8.0`](https://github.com/amirtaherkhani/nestjs-skills/releases/tag/v2.8.0) adds `NodeAdapter` to the HTTP adapter guidance and updates the NestJS documentation links that moved. See the [changelog](CHANGELOG.md) for changes and verification limits.
 
 > [!IMPORTANT]
 > **Version 2 migration:** `professional-software-engineering` is now `nestjs-professional-software-engineering`, and `git-commit-pr-message` is now `nestjs-git-commit-pr-message`. Reinstall the renamed skills and update explicit commands so every skill in this NestJS collection uses the `nestjs-` prefix.

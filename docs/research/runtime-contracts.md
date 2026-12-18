@@ -24,14 +24,14 @@ Categories 10 (operations), 2 (DI), and 5 (performance) are completed at the sta
 
 ## Verified sources and corrections
 
-- [Nest configuration](https://docs.nestjs.com/techniques/configuration) supports central validation; a typed getter alone cannot establish runtime validity.
+- [Nest configuration](https://docs.nestjs.com/application/configuration) supports central validation; a typed getter alone cannot establish runtime validity.
 - [Custom providers](https://docs.nestjs.com/fundamentals/custom-providers) and [scopes](https://docs.nestjs.com/fundamentals/injection-scopes) ground tokens, aliases and context behavior. Tests run those APIs locally.
 - [Lifecycle](https://docs.nestjs.com/fundamentals/lifecycle-events) distinguishes explicit close from enabled signal listeners. Request-scoped classes do not receive application lifecycle hooks.
 - [Lazy loading](https://docs.nestjs.com/fundamentals/lazy-loading-modules) documents reuse and lifecycle limitations. The fixture tests both; it does not infer a speedup.
-- [Logger](https://docs.nestjs.com/techniques/logger) distinguishes application logging from Nest bootstrap integration. Current online APIs can differ from the pinned major; the fixture avoids adopting newer logging features without installed-version proof.
-- [Caching](https://docs.nestjs.com/techniques/caching) describes package/store semantics. The dependency-free fixture makes its own cache policy explicit rather than pretending to test CacheModule.
+- [Logger](https://docs.nestjs.com/application/logger) distinguishes application logging from Nest bootstrap integration. Current online APIs can differ from the pinned major; the fixture avoids adopting newer logging features without installed-version proof.
+- [Caching](https://docs.nestjs.com/data/caching) describes package/store semantics. The dependency-free fixture makes its own cache policy explicit rather than pretending to test CacheModule.
 - [Node event-loop guidance](https://nodejs.org/en/learn/asynchronous-work/dont-block-the-event-loop) explains why an asynchronous declaration does not make synchronous CPU work nonblocking.
-- [Queues](https://docs.nestjs.com/techniques/queues) explicitly distinguishes Bull's named `@Process` handlers from BullMQ's `WorkerHost.process`. Do not copy a mixed-package worker example. Queue implementation belongs to category 9 backlog, not this scope; no Redis behavior is claimed.
+- [Queues](https://docs.nestjs.com/application/queues) explicitly distinguishes Bull's named `@Process` handlers from BullMQ's `WorkerHost.process`. Do not copy a mixed-package worker example. Queue implementation belongs to category 9 backlog, not this scope; no Redis behavior is claimed.
 
 ## Ownership across the existing seven skills
 
