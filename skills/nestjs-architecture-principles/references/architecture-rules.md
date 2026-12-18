@@ -66,4 +66,4 @@ Construct and select implementations through Nest modules and providers. Busines
 - Service extraction and distributed ownership are detailed in [microservices.md](microservices.md).
 - Runtime middleware, guards, pipes, interceptors, filters, queues, and performance controls belong to the Features, Scaling, and Performance skill.
 
-See [module-boundaries.md](module-boundaries.md), [dependency-injection.md](dependency-injection.md), and the official NestJS guidance on [modules](https://docs.nestjs.com/modules), [providers](https://docs.nestjs.com/providers), [circular dependencies](https://docs.nestjs.com/fundamentals/circular-dependency), and [events](https://docs.nestjs.com/techniques/events).
+See [module-boundaries.md](module-boundaries.md), [dependency-injection.md](dependency-injection.md), and the official NestJS guidance on [modules](https://docs.nestjs.com/modules), [providers](https://docs.nestjs.com/providers), [circular dependencies](https://docs.nestjs.com/fundamentals/circular-dependency), and [events](https://docs.nestjs.com/application/events).

@@ -4,7 +4,7 @@ description: 'Applies pragmatic OOP, SOLID, object-design rules, and design patt
 license: Apache-2.0
 metadata:
   author: amirtaherkhani
-  version: '1.2.0'
+  version: '1.2.1'
 ---
 
 # NestJS OOP and Design Patterns

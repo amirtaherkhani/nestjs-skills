@@ -4,7 +4,7 @@ description: 'Selects and implements NestJS runtime features, error and API cont
 license: Apache-2.0
 metadata:
   author: amirtaherkhani
-  version: '1.5.4'
+  version: '1.6.0'
 ---
 
 # NestJS Features, Scaling, and Performance
@@ -95,7 +95,7 @@ Classify the primary constraint before selecting a remedy:
 | Serialization/logging | CPU or payload size grows with response | Select fields; paginate/stream; reduce hot-path logging |
 | Capacity | Stable per-instance performance but saturated replicas | Horizontal scale with stateless processes and safe dependencies |
 
-Do not switch to Fastify, add Redis, introduce worker threads, or split services before evidence identifies the bottleneck and compatibility cost is understood.
+Do not switch HTTP adapters, add Redis, introduce worker threads, or split services before evidence identifies the bottleneck and compatibility cost is understood.
 
 ## Scaling rules
 
@@ -178,7 +178,7 @@ For enhancer reach, lifetime, responsibility and tested execution paths, see [en
 | Review authentication, authorization, validation, secrets, output, or abuse controls | [security.md](references/security.md) |
 | Choose unit, module, integration, contract, E2E, or reliability tests | [testing.md](references/testing.md) |
 | Design DTOs, responses, errors, pagination, idempotency, or versioning | [api-design.md](references/api-design.md) |
-| Diagnose latency, CPU, event loop, database, memory, cache, or Fastify choices | [performance-diagnosis.md](references/performance-diagnosis.md) |
+| Diagnose latency, CPU, event loop, database, memory, cache, or HTTP adapter choices | [performance-diagnosis.md](references/performance-diagnosis.md) |
 | Add replicas, workers, queues, retries, idempotency, backpressure, or distributed coordination | [scaling-reliability.md](references/scaling-reliability.md) |
 | Write or review `@nestjs/bullmq` processors, job options, retention, stalled jobs, or worker shutdown | [queue-workers.md](references/queue-workers.md) |
 | Design build, configuration, migration, health, observability, rollout, or shutdown controls | [devops-deployment.md](references/devops-deployment.md) |

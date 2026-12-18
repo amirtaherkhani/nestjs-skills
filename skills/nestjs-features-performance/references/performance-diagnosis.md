@@ -98,15 +98,23 @@ Cache only after identifying repeated expensive work and acceptable staleness. M
 
 Protect against stampedes with single-flight/locking, early refresh, or jittered TTL where appropriate. Include tenant, locale, permissions, and representation in keys when they change the result.
 
-## Express versus Fastify
+## Choosing an HTTP adapter
 
-Fastify can improve HTTP-layer throughput, but application latency may be dominated by database or network work. Before migration:
+Changing the adapter can improve HTTP-layer throughput, but application latency may be dominated by database or network work. Read the installed `@nestjs/core` and platform package versions, then compare the candidates:
+
+| Adapter | Consider it when | Check first |
+| --- | --- | --- |
+| `ExpressAdapter` | The application relies on Express-only APIs or packages | The default when no adapter is passed |
+| `NodeAdapter` from `@nestjs/platform-node` | NestJS 12.3 or later; the official docs recommend it there and plan it as the NestJS 13 default | Case-sensitive paths, matching by specificity instead of registration order, strings sent as `text/plain`, no automatic `ETag`, and missing APIs such as `res.render()`, `res.download()` and `req.accepts()` |
+| `FastifyAdapter` | The application needs Fastify plugins or route constraints | Express middleware and response APIs need Fastify equivalents |
+
+The recommendation is not a reason to migrate a working service by itself. Before migration:
 
 1. profile and isolate HTTP adapter overhead;
-2. inventory Express-specific middleware and response APIs;
+2. inventory adapter-specific middleware, response APIs, route order and path casing;
 3. benchmark representative routes, validation, serialization, and logging;
-4. run all transport/e2e tests;
-5. verify deployment binding and proxy behavior.
+4. run all transport/e2e tests on the target adapter, passing it to `createNestApplication()`; without one the testing module uses Express;
+5. verify deployment binding, trusted proxy settings, body limits and keep-alive timeouts.
 
 Do not quote generic framework benchmarks as proof for this application.
 
@@ -125,7 +133,7 @@ Correctness: tests and failure behavior
 Capacity: new saturation point and next limiting dependency
 ```
 
-See Node.js guidance on [event-loop safety](https://nodejs.org/en/learn/asynchronous-work/dont-block-the-event-loop) and [worker threads](https://nodejs.org/api/worker_threads.html), plus NestJS guidance on [injection scope](https://docs.nestjs.com/fundamentals/injection-scopes) and [Fastify](https://docs.nestjs.com/techniques/performance).
+See Node.js guidance on [event-loop safety](https://nodejs.org/en/learn/asynchronous-work/dont-block-the-event-loop) and [worker threads](https://nodejs.org/api/worker_threads.html), plus NestJS guidance on [injection scope](https://docs.nestjs.com/fundamentals/injection-scopes) and [HTTP adapters](https://docs.nestjs.com/http/performance).
 
 ## Runnable runtime contracts
 

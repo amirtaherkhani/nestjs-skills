@@ -287,6 +287,17 @@
         "Hands off to nestjs-architecture-principles only if the evidence shows a boundary or data-ownership problem",
         "Recommends next steps without editing code, since no change was authorized"
       ]
+    },
+    {
+      "id": "node-adapter-decision",
+      "prompt": "We run NestJS 12.3 on Express. The service has res.download() routes, mixed-case URLs and a catch-all route registered last. Should we move to Fastify for speed?",
+      "expectations": [
+        "Includes NodeAdapter from @nestjs/platform-node as a candidate, not only Express and Fastify, and checks the installed NestJS version first",
+        "Profiles whether the HTTP adapter is the bottleneck before recommending a migration, and does not treat the official recommendation or a published benchmark as proof for this service",
+        "Flags that NodeAdapter has no res.download() and matches paths case-sensitively and by specificity rather than registration order",
+        "Runs the e2e tests with the target adapter passed to createNestApplication(), because the testing module otherwise uses Express",
+        "Gives a recommendation without editing code, since no change was authorized"
+      ]
     }
   ]
 }

@@ -132,7 +132,7 @@ When Kubernetes is present, load [kubernetes-operations.md](kubernetes-operation
 
 Before release, record the artifact/digest, migrations, configuration changes, rollout strategy, success/rollback signals, owner, runbook, and recovery procedure. Verify backups by restore testing. After rollout, compare error, latency, saturation, and business correctness against the baseline, then confirm the live revision matches the intended artifact.
 
-See official NestJS guidance for [configuration](https://docs.nestjs.com/techniques/configuration), [logging](https://docs.nestjs.com/techniques/logger), [deployment](https://docs.nestjs.com/deployment), [lifecycle events](https://docs.nestjs.com/fundamentals/lifecycle-events), and [health checks](https://docs.nestjs.com/recipes/terminus).
+See official NestJS guidance for [configuration](https://docs.nestjs.com/application/configuration), [logging](https://docs.nestjs.com/application/logger), [deployment](https://docs.nestjs.com/deployment), [lifecycle events](https://docs.nestjs.com/fundamentals/lifecycle-events), and [health checks](https://docs.nestjs.com/reliability/terminus).
 
 ## Runnable operations contracts
 

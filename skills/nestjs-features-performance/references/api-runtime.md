@@ -103,4 +103,4 @@ Never use a cache as the sole authority for authorization, quota, balance, billi
 | Message/job reliability | Duplicate, retry, timeout, and poison-message tests |
 | Shutdown/readiness | Runtime integration test |
 
-The official NestJS documentation index covers [validation](https://docs.nestjs.com/techniques/validation), [caching](https://docs.nestjs.com/techniques/caching), [queues](https://docs.nestjs.com/techniques/queues), [microservices](https://docs.nestjs.com/microservices/basics), [OpenAPI](https://docs.nestjs.com/openapi/introduction), and [testing](https://docs.nestjs.com/fundamentals/testing).
+The official NestJS documentation index covers [validation](https://docs.nestjs.com/application/validation), [caching](https://docs.nestjs.com/data/caching), [queues](https://docs.nestjs.com/application/queues), [microservices](https://docs.nestjs.com/microservices/basics), [OpenAPI](https://docs.nestjs.com/openapi/introduction), and [testing](https://docs.nestjs.com/fundamentals/testing).

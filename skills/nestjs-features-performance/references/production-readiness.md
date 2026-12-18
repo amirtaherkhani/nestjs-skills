@@ -90,4 +90,4 @@ Rollback metrics and procedure
 New capacity limit/next bottleneck
 ```
 
-Use the official NestJS [health check](https://docs.nestjs.com/recipes/terminus), [testing](https://docs.nestjs.com/fundamentals/testing), and [lifecycle](https://docs.nestjs.com/fundamentals/lifecycle-events) guidance for framework behavior.
+Use the official NestJS [health check](https://docs.nestjs.com/reliability/terminus), [testing](https://docs.nestjs.com/fundamentals/testing), and [lifecycle](https://docs.nestjs.com/fundamentals/lifecycle-events) guidance for framework behavior.
