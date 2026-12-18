@@ -25,14 +25,14 @@ When nothing above applies:
 
 1. Wait for every check: `gh pr checks <pr> --watch`. If one fails, fix it inside this issue's scope and push again; otherwise label the issue `status:blocked`, post the "Blocked" comment and stop.
 2. Confirm the pull request is still open, mergeable and not labelled `pr:needs-review`.
-3. Merge with a merge commit: `gh pr merge <pr> --merge`. Never use `--admin`, `--squash`, `--rebase` or a force push. GitHub deletes the remote branch.
+3. Merge with a merge commit: `gh pr merge <pr> --merge`. Never use `--admin`, `--squash`, `--rebase` or a force push. GitHub normally deletes the remote branch.
 
 ## After the merge
 
-1. If the version changed, wait for the `Release` workflow and confirm the release `v<x.y.z>` exists.
-2. Run the `update-docs` skill's after-release check.
-3. Clean up as `AGENTS.md` says: from the main checkout, `git worktree remove .claude/worktrees/issue-<n>`, then `git branch -d issue/<n>-<slug>`. If `-d` refuses only because the local `main` is behind, point the branch at `origin/main` with `git branch -u origin/main <branch>` and run `-d` again. Never force.
-4. Post the "Released" comment on the closed issue when a release was made, and report to the maintainer.
+1. Clean up right away, under the conditions in `AGENTS.md`, also when the maintainer merged. From the main checkout, run `git fetch --prune origin`, `git worktree remove .claude/worktrees/issue-<n>`, then `git branch -d issue/<n>-<slug>`. If `-d` refuses only because the local `main` is behind, point the branch at `origin/main` with `git branch -u origin/main <branch>` and run `-d` again. If the remote branch still exists, run `git push origin --delete <branch>`. Never force.
+2. If the version changed, wait for the `Release` workflow and confirm the release `v<x.y.z>` exists.
+3. Run the `update-docs` skill's after-release check.
+4. Post the "Released" comment on the closed issue when a release was made, and report to the maintainer, including what the cleanup removed and what it left and why.
 
 ## Limits
 
