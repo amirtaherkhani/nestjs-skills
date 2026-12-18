@@ -14,6 +14,11 @@
 
 ## Clean up completed worktrees and branches
 
-- After a branch is confirmed merged into the agreed base, remove its linked worktree and local branch when the worktree is clean, has no untracked files, and is not in use by an active task. Use normal `git worktree remove` and `git branch -d`; never force cleanup.
-- Remove a remote branch only when cleanup is authorized, it is confirmed merged, it has no unique commits or open pull request, and no active task needs it. Use a normal remote delete. If any state is uncertain, preserve the branch and report why.
-- Preserve base branches, unfinished work, unique commits, user changes, and private or generated files.
+- As soon as a pull request is confirmed merged, whoever merged it, remove its worktree, its local branch and its remote branch. The merge authorizes this cleanup; do not wait for another request.
+- Remove each one only when all of these are true:
+  - the branch is fully merged into the agreed base and has no unique commits, locally or on the remote;
+  - the worktree is clean, with no untracked work. `git worktree remove` also deletes ignored files, so check them with `git status --ignored` and keep the worktree if any is not generated output;
+  - no other session or active task is using it, and no open pull request needs the branch.
+- Use normal `git worktree remove`, `git branch -d` and `git push origin --delete <branch>`. Never force.
+- Keep `main` and other base branches, unfinished or unrelated work, unique commits, user changes, and private files. If any state is uncertain, keep the item.
+- Report what was removed, and what was left and why.
