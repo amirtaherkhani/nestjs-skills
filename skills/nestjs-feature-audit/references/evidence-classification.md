@@ -43,6 +43,22 @@ Use for verified incorrect behavior, broken wiring, contradictory contracts, fai
 
 Include the smallest reproduction or observation and explicit exit evidence.
 
+## NestJS 12 roadmap items
+
+An "upgrade to NestJS 12" item is several claims. Split it, and judge only what the roadmap asks for:
+
+| Sub-item | Evidence that it is done |
+| --- | --- |
+| Packages | Lockfile resolves the `@nestjs/*` packages to v12-compatible releases; a range in `package.json` is not enough |
+| Runtime | Image, CI and deployment use Node.js 20.19+ or 22.12+; the running version is separate rollout evidence |
+| Manual migration | The items the `nest upgrade` report left open are resolved in source, such as `tsconfig`, Terminus indicators and Fastify plugins |
+| Behavior | Tests on v12 cover the hooks, uploads, errors and transports the feature uses |
+
+- Opt-in features count only when wired. A `schema` option needs `StandardSchemaValidationPipe`, `@nestjs/observe` needs the `instrument` option and real keys (`nest new` generates placeholders), and CSRF protection needs the `enableCsrfProtection()` call. An installed package or a decorator alone is **partial**.
+- CommonJS, Jest, ESLint and `class-validator` are still supported on NestJS 12. Classify them as **Legacy Code** only when the roadmap or project standard requires replacing them.
+
+Source: the official [migration guide](https://docs.nestjs.com/migration-guide), read 2026-12-22.
+
 ## Avoid double-counting
 
 - Assign one primary category per normalized item.

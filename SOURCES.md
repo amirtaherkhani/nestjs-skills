@@ -63,6 +63,12 @@ Key decisions taken from this research:
 - [Microservices](https://docs.nestjs.com/microservices/basics)
 - [Health checks](https://docs.nestjs.com/recipes/terminus)
 - [Deployment](https://docs.nestjs.com/deployment)
+- [Migration guide, v11 to v12](https://docs.nestjs.com/migration-guide)
+- [`nestjs/nest` release notes](https://github.com/nestjs/nest/releases)
+- [`nest upgrade`](https://docs.nestjs.com/cli/usages#nest-upgrade)
+- [CSRF protection](https://docs.nestjs.com/security/csrf)
+- [Security headers](https://docs.nestjs.com/security/helmet)
+- [NestJS Observe](https://docs.nestjs.com/observability/overview)
 - [Node.js: Do not block the event loop](https://nodejs.org/en/learn/asynchronous-work/dont-block-the-event-loop)
 - [Node.js worker threads](https://nodejs.org/api/worker_threads.html)
 

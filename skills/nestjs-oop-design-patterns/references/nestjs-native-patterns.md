@@ -54,6 +54,28 @@ Avoid catch-and-rethrow filters that add no mapping, context, or observability.
 
 Use parameter decorators to extract already-established request context and metadata decorators to declare policies. A decorator should not perform hidden I/O or business mutations.
 
+## NestJS 12 and inheritance
+
+NestJS 12 reads `@Optional()` from the class that declares the constructor. A subclass that redeclares the constructor must repeat it:
+
+```typescript
+@Injectable()
+class AuditedStore extends BaseStore {
+  constructor(@Optional() options?: StoreOptions) {
+    super(options);
+  }
+}
+```
+
+Without the marker, a missing `StoreOptions` fails startup with `UnknownDependenciesException` instead of arriving as `undefined`. A subclass with no constructor of its own keeps the parent's markers from 12.1 on. Several subclasses that repeat constructor parameters only to pass them to `super()` are a signal to inject the shared collaborator instead of inheriting it.
+
+Two more NestJS 12 changes touch object design:
+
+- Terminus removed the `HealthIndicator` base class. Inject `HealthIndicatorService` and return `up()` or `down()`: composition replaces inheritance and exceptions used as results.
+- A Standard Schema on a parameter validates transport input. It does not replace an entity or value object that enforces an invariant for every caller, including jobs and message handlers.
+
+The `@Optional()` cases were reproduced on 12.7.6. Source: the official [migration guide](https://docs.nestjs.com/migration-guide), read 2026-12-22.
+
 ## Dynamic module
 
 Use for configurable reusable infrastructure. Prefer normal feature modules for business capabilities.

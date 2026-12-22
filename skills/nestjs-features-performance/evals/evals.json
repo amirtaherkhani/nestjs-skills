@@ -298,6 +298,28 @@
         "Runs the e2e tests with the target adapter passed to createNestApplication(), because the testing module otherwise uses Express",
         "Gives a recommendation without editing code, since no change was authorized"
       ]
+    },
+    {
+      "id": "nestjs-12-upgrade-plan",
+      "prompt": "We are on NestJS 11 with CommonJS, Jest and Express, running Node 20.11 in Docker, plus one TCP microservice in its own container. Plan the move to NestJS 12. Can we just run nest upgrade and ship it?",
+      "expectations": [
+        "Raises the runtime to Node.js 20.19+ or 22.12+ before the upgrade, and notes separately that the CLI generators and Jest need newer releases",
+        "Says the application can stay CommonJS and does not make ESM, Vitest or oxlint part of the upgrade",
+        "Runs nest upgrade --dry-run first and lists work the command leaves, including the TypeScript 6 tsconfig settings",
+        "Flags that a TCP microservice without a host listens on localhost since 12.5 and tests the container from outside",
+        "Checks the resolved 12.x version and its release notes instead of trusting the ^12.0.0 range, and does not stop at 12.7.0",
+        "Keeps opt-in features such as @nestjs/observe and NodeAdapter out of the upgrade change"
+      ]
+    },
+    {
+      "id": "nestjs-12-csrf-sibling-subdomain",
+      "prompt": "Our NestJS 12.4 API uses session cookies. I added app.enableCsrfProtection() and now admin.example.com gets 403 on POST to api.example.com, although CORS allows it. How do I fix it?",
+      "expectations": [
+        "Explains that the check rejects same-site requests and that CORS origins are not trusted automatically",
+        "Adds the exact origin to trustedOrigins, without a path or wildcard, instead of disabling the check or excluding the routes",
+        "States that GET, HEAD and OPTIONS requests and WebSocket upgrades are not checked",
+        "Tests the admin origin, a foreign origin and a request without browser headers"
+      ]
     }
   ]
 }

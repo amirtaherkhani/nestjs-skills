@@ -41,6 +41,26 @@ Use histograms for latency distributions and alert on percentiles or SLO-derived
 
 Use established semantic conventions when stable for the installed instrumentation. Verify current OpenTelemetry JavaScript package compatibility before adding or upgrading instrumentation.
 
+### NestJS 12 logging and Observe
+
+`ConsoleLogger` in NestJS 12 treats plain objects passed after the message as structured params of the same entry. In v11 each one was a separate record. This is on by default, so an upgrade changes log output without a code change.
+
+- In JSON mode the fields sit under `params`. `flattenParams: true` moves them to the root, but drops a param whose key the record already uses, such as `message` or `level`.
+- Update log queries, alerts and parsers before the rollout, or set `structuredParams: false` for a staged change.
+- Arrays, strings and class instances after the message are still separate records, and a trailing string is still the context.
+- `redact: ['password', 'authorization']` masks matching keys at any depth in params and logged objects. It does not touch string messages, error messages or stack traces, so never interpolate secrets into them.
+- A custom or third-party logger does not gain this behavior. Check its own handling of extra arguments.
+
+`@nestjs/observe` is the official SDK for the hosted NestJS Observe service. It attaches through the `instrument` option of `NestFactory.create()` and reports requests, jobs, errors and traces by controller, provider and consumer. Treat it as a vendor decision, not a step of the upgrade:
+
+- It sends telemetry to an external service. Review data location, retention, redaction, plan limits and cost first, and keep its keys in the secret mechanism.
+- It can run beside OpenTelemetry. Keep OpenTelemetry where traces must stay in your own backend or cross services in other languages.
+- `nest new` sets it up by default, including when it runs without a terminal or in CI; `nest upgrade` only offers it. Pass `--no-observe` when that decision has not been made.
+- A generated project holds placeholder keys and sends nothing until it is linked, so the module in the code does not prove that telemetry arrives.
+- Measure overhead on your own workload; published figures come from the vendor's benchmark.
+
+Sources: the official [logger](https://docs.nestjs.com/application/logger) and [Observe](https://docs.nestjs.com/observability/overview) pages, read 2026-12-22. The logger output was reproduced on 12.7.6; Observe was not run.
+
 ## Build dashboards for decisions
 
 The service landing dashboard should show:

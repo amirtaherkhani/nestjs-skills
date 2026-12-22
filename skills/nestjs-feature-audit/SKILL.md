@@ -5,7 +5,7 @@ license: Apache-2.0
 compatibility: 'Requires Git, a NestJS repository, and a clear feature roadmap in docs/ or supplied by the user. Updating from a remote requires network access.'
 metadata:
   author: amirtaherkhani
-  version: '1.0.3'
+  version: '1.1.0'
 ---
 
 # NestJS Feature Audit

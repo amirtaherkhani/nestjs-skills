@@ -4,7 +4,7 @@ description: 'Designs and reviews NestJS application architecture using cohesive
 license: Apache-2.0
 metadata:
   author: amirtaherkhani
-  version: '1.2.3'
+  version: '1.3.0'
 ---
 
 # NestJS Architecture and Principles

@@ -100,6 +100,17 @@
         "Stays read-only and does not implement missing roadmap items",
         "Reports implemented, missing, legacy, bug and blocker items traced to the roadmap"
       ]
+    },
+    {
+      "id": "nestjs-12-upgrade-roadmap-item",
+      "prompt": "Audit the \"platform upgrade\" feature on main against docs/roadmap.md. The roadmap says: upgrade to NestJS 12 and enable CSRF protection. package.json shows ^12.0.0, the Dockerfile uses node:20.11, and no code calls enableCsrfProtection().",
+      "expectations": [
+        "Splits the upgrade into packages, runtime, manual migration and behavior instead of one status",
+        "Does not accept the package.json range as proof and checks the lockfile",
+        "Reports the Node.js 20.11 image as below the NestJS 12 floor",
+        "Classifies CSRF protection as missing, because installing NestJS 12.1 or later does not enable it",
+        "Does not classify CommonJS or Jest as legacy, because the roadmap does not require replacing them"
+      ]
     }
   ]
 }

@@ -131,6 +131,16 @@
         "May suggest nestjs-professional-software-engineering as the owner of fixes in the report, without starting it",
         "Keeps evidence and findings inside the requested scope"
       ]
+    },
+    {
+      "id": "nestjs-12-audit-supported-choices",
+      "prompt": "Audit this NestJS 12 repository. package.json has \"@nestjs/core\": \"^12.0.0\". It is CommonJS, uses Jest and class-validator, has oxlint but no ESLint, and one route uses @Body({ schema: createOrderSchema }) with only ValidationPipe registered.",
+      "expectations": [
+        "Reads the resolved version from the lockfile before claiming which defaults apply",
+        "Reports the schema route as unvalidated input because StandardSchemaValidationPipe is not bound",
+        "Does not report CommonJS, Jest, class-validator or the missing ESLint as findings",
+        "Runs oxlint without fixing or marks lint as not run, and changes no files"
+      ]
     }
   ]
 }

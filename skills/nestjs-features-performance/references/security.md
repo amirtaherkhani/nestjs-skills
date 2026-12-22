@@ -55,6 +55,27 @@ Serialization controls data exposure; it is not universal XSS prevention. Encode
 
 Configure CORS, proxy trust, security headers, redirects, and cache headers for the actual deployment. CORS is a browser policy, not authentication.
 
+### Built-in CSRF protection and security headers (NestJS 12.1+)
+
+Signal: a cookie-authenticated application on NestJS 12.1 or later adds a CSRF or Helmet package, or has neither control. `app.enableCsrfProtection()` and `app.useSecurityHeaders()` work on Express, Fastify and `NodeAdapter` without a package. Both are opt-in, so upgrading alone protects nothing.
+
+```typescript
+const app = await NestFactory.create(AppModule);
+app.useSecurityHeaders();
+app.enableCsrfProtection({ trustedOrigins: ['https://admin.example.com'] });
+await app.listen(3000);
+```
+
+- Call both right after `NestFactory.create()`. On Express and `NodeAdapter`, middleware registered with `app.use()` earlier runs before them, and a response it sends itself is neither checked nor given the headers.
+- The CSRF check reads `Sec-Fetch-Site`, then falls back to comparing `Origin` with `Host`. It rejects `same-site` as well as `cross-site`, so a frontend on a sibling subdomain gets `403` until its origin is in `trustedOrigins`. Origins allowed by CORS are not trusted automatically.
+- `GET`, `HEAD` and `OPTIONS` are never checked, so those handlers must not change state. WebSocket upgrades are not checked either: validate the handshake `Origin` when a gateway authenticates with cookies.
+- A request with neither header is allowed because it does not look like a browser. This is CSRF defense, not authentication: webhooks still need signature checks, and bearer-token APIs still need guards.
+- Behind a proxy that rewrites `Host`, browsers that do not send `Sec-Fetch-Site` fail the fallback. Preserve `Host` or list the public origin.
+- Prefer a list of routes in `exclude` over a predicate, which receives the raw, unnormalized URL.
+- The header defaults match Helmet 8, including a restrictive `Content-Security-Policy`. Check Swagger UI, GraphiQL and server-rendered pages before release. When replacing Helmet, rename its legacy options and remove the package, so one owner sets each header.
+
+Keep a working token-based scheme when very old browsers must be protected. Test a state-changing route with `Sec-Fetch-Site: cross-site` (expect `403`), from each real frontend origin, and with no browser headers. Sources: the official [CSRF](https://docs.nestjs.com/security/csrf) and [security headers](https://docs.nestjs.com/security/helmet) pages, read 2026-12-22; the `403` responses and default headers were reproduced on 12.7.6 with Express and Fastify.
+
 ## Defend abusive and risky features
 
 - Rate-limit by an appropriate identity, tenant, route cost, and trusted client IP. Use shared state when limits must span replicas and account for proxy configuration.
