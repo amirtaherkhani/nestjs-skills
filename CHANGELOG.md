@@ -4,6 +4,24 @@ User-visible changes to NestJS Skills are recorded here. The collection uses sem
 
 ## [Unreleased]
 
+## [2.9.0] - 2026-12-22
+
+### Added
+
+- A NestJS 12 migration reference in Features and Performance: Node.js, TypeScript and Jest floors, ESM packages with CommonJS applications, what `nest upgrade` leaves to you, defaults that changed from 12.2 to 12.7, and how to verify the upgrade (#23).
+- Guidance for the built-in CSRF protection and security headers, `errorCode`, structured logging params and `@nestjs/observe` (#23).
+- NestJS 12 checks in Code Audit and Feature Audit, container changes in Architecture, constructor inheritance and Terminus indicators in OOP and Design Patterns, and project shapes (ESM or CommonJS, Vitest or Jest, oxlint, Rspack) in Professional Software Engineering (#23).
+- Seven written evaluation scenarios for this guidance (#23).
+
+### Changed
+
+- Updated Features and Performance to `1.7.0`, Architecture to `1.3.0`, OOP and Design Patterns to `1.3.0`, Professional Software Engineering to `2.2.0`, Code Audit to `1.1.0` and Feature Audit to `1.1.0`. Git Commit and PR Message is unchanged.
+
+### Verification limits
+
+- CSRF responses, default security headers, `errorCode`, schema validation, `validationError.target`, `@Optional()` inheritance and logger output were reproduced on NestJS 12.7.6. `nest new` and a `nest upgrade` dry run were reproduced with the CLI. The other statements come from the official documentation and release notes.
+- The repository's own examples still use NestJS 11.2.7, and the new scenarios have not been run through the evaluation runner.
+
 ## [2.8.0] - 2026-12-18
 
 ### Added

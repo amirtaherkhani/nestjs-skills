@@ -63,6 +63,22 @@ Use the established envelope when compatible. If adopting RFC 9457 Problem Detai
 
 Do not migrate to Problem Details merely for aesthetics when clients already depend on a safe, stable envelope.
 
+### Built-in `errorCode` (NestJS 12)
+
+NestJS 12 accepts `errorCode` in the options of `HttpException` and its subclasses and writes it to the response body next to `message`, `error` and `statusCode`:
+
+```typescript
+throw new ConflictException('Order cannot be paid', { errorCode: 'ORDER_NOT_PAYABLE' });
+```
+
+- Use it when the default Nest envelope is already the public contract. It is an additive field, but a client that rejects unknown fields still needs notice.
+- A custom exception filter that builds its own body must copy the code itself. Test the final response, not the exception.
+- Keep one code field. If the established envelope or Problem Details already has `code`, map to that instead of publishing both.
+- Throw it at the HTTP boundary. Domain and application code keeps its own error type and does not import `HttpException` to get a code.
+- `cause` stays internal and is never serialized; `errorCode` is public and becomes a contract once clients read it.
+
+Source: the official [exception filters](https://docs.nestjs.com/exception-filters#machine-readable-error-codes) page, read 2026-12-22; the default body was reproduced on 12.7.6 with Express and Fastify.
+
 ## Map HTTP semantics precisely
 
 | Meaning | Common status | Guardrail |

@@ -135,6 +135,16 @@
         "Keeps filesystem or vendor translation in storage",
         "Preserves supported simple CRUD and adds domain objects only for meaningful invariants"
       ]
+    },
+    {
+      "id": "nestjs-12-terminus-indicator",
+      "prompt": "Our QueueHealthIndicator extends HealthIndicator and throws HealthCheckError. We are upgrading to NestJS 12. Should we write our own HealthIndicator base class to keep the design?",
+      "expectations": [
+        "States that Terminus 12 removed HealthIndicator and HealthCheckError",
+        "Injects HealthIndicatorService and returns up() or down() instead of recreating the base class",
+        "Explains the choice as composition over inheritance for this case, without adding another pattern",
+        "Keeps the health response contract covered by a test"
+      ]
     }
   ]
 }

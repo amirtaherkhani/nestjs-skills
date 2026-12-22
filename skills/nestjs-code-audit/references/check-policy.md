@@ -11,6 +11,8 @@ The collector may invoke only local executables already present under `node_modu
 
 It does not invoke `npm run`, `pnpm run`, `yarn`, or `bun` scripts because lifecycle hooks and wrapper scripts can hide writes or external actions. It does not download a missing executable.
 
+New NestJS 12 projects lint with `oxlint`, which the collector does not run. When the repository declares it, run the local `node_modules/.bin/oxlint` with the paths and flags of the project's lint script and without any `--fix` option, or mark lint **not run**. A missing ESLint in such a project is not a finding.
+
 ## Agent-run checks
 
 An agent may run another project-native check only after reading the exact script and its pre/post lifecycle hooks. The command must not:

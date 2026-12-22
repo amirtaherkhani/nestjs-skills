@@ -18,6 +18,26 @@ An instruction to inject an interface as a runtime token conflicts with TypeScri
 
 Preserve valid local conventions. Correct only the incompatible part of a rule, with the exact framework/version evidence and the smallest feasible alternative. A supported direct-service/ORM design should not acquire mandatory repository, CQRS or domain folders.
 
+## NestJS 12 project shapes
+
+A NestJS 12 repository can have any of these shapes. Detect the shape before writing code or tests; the major version alone does not tell you.
+
+| Signal | Generated ESM project | Generated CommonJS project | Upgraded v11 project |
+| --- | --- | --- | --- |
+| `type` in `package.json` | `module` | absent | unchanged, usually absent |
+| Relative imports | `./app.module.js` | `./app.module` | unchanged |
+| Tests | Vitest | Jest | unchanged, usually Jest |
+| Lint | oxlint | oxlint | unchanged, usually ESLint |
+| Monorepo bundler | Rspack | Rspack | webpack options moved to Rspack by `nest upgrade` |
+
+- Follow the shape that is there. Do not add Vitest, oxlint or `"type": "module"` to an existing project as a side effect of a feature or an upgrade.
+- In ESM code, use `import.meta.dirname` instead of `__dirname`, and `createRequire()` where `require()` is unavoidable. Official samples now use ESM conventions, so adapt them before pasting into a CommonJS project.
+- Running the application needs Node.js 20.19+ or 22.12+. The CLI generators need 22.22.3+, 24.15+ or 26+, and TypeScript 6. Jest needs Node.js 24.9+ with `--experimental-vm-modules` to load the ESM packages.
+- TypeScript 6 changes compiler defaults: set `rootDir`, `types` and `strict` explicitly, and replace `baseUrl` with relative `paths`. Do not hide new errors with `any` or blanket suppressions.
+- `nest upgrade --dry-run` shows the planned edits without writing files. Verify the result with a type check, the full test suite and a real start.
+
+The two generated shapes and the dry run were reproduced with the CLI on 2026-12-22; the monorepo row and version floors come from the official [migration guide](https://docs.nestjs.com/migration-guide). Check it again for a newer release.
+
 ## Select scaffolding only for a repeated need
 
 Inspect the installed CLI and schematic schema before choosing options; rolling documentation can describe a newer major version. Compare existing CLI project/configuration options, a short recipe and a narrow custom collection against one repeated real scaffold. Use a supported dry run to inspect collisions and import changes when implementation is authorized.

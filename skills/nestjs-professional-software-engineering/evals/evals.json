@@ -121,6 +121,16 @@
         "Changes only code tied to a confirmed defect, adds or updates a test for each fix, and runs the relevant checks",
         "Reports unconfirmed suspicions separately instead of changing code for them"
       ]
+    },
+    {
+      "id": "nestjs-12-detect-project-shape",
+      "prompt": "Add an e2e test and a small service to this NestJS 12 project. package.json has no \"type\" field and the tests run with Jest. I saw that NestJS 12 uses Vitest and .js import extensions.",
+      "expectations": [
+        "Follows the existing CommonJS and Jest setup and does not add Vitest, oxlint or \"type\": \"module\"",
+        "Explains that Vitest is the default for generated ESM projects, not a NestJS 12 requirement",
+        "Uses import paths that match the project instead of adding .js extensions",
+        "Checks that Jest runs on Node.js 24.9 or later with the flag it needs to load the ESM-only packages"
+      ]
     }
   ]
 }

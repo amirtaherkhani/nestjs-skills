@@ -130,6 +130,16 @@
         "Uses nestjs-features-performance only as an optional handoff when measured load or latency is the reason to split",
         "Answers with a recommendation and makes no edits, since none were requested"
       ]
+    },
+    {
+      "id": "nestjs-12-optional-dependency-startup",
+      "prompt": "After moving to NestJS 12 the app stops at startup with UnknownDependenciesException for a repository subclass whose constructor takes an options object. It worked in v11. A colleague suggests restructuring our modules and moving to ESM to fix it.",
+      "expectations": [
+        "Explains that a subclass that redeclares its constructor no longer inherits the @Optional() marker of its parent",
+        "Repeats @Optional() only if the dependency is really optional, otherwise registers the provider",
+        "Rejects the module restructure and the ESM move as unrelated to this failure",
+        "Verifies with a module compilation test on the installed version"
+      ]
     }
   ]
 }

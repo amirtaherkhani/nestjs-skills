@@ -81,6 +81,19 @@ Before request scope, consider:
 
 Transient scope is useful when each consumer needs independent mutable state. It is not a general safety setting.
 
+## NestJS 12 container changes
+
+Check the installed version before relying on container behavior that was never part of a contract:
+
+- **Optional dependencies:** a subclass that declares its own constructor no longer inherits `@Optional()` from its parent. A missing dependency that resolved to `undefined` in v11 now fails startup. Repeat the marker where the dependency really is optional; otherwise register the provider.
+- **Hook order:** lifecycle hooks run by component hierarchy level. When one provider needs another to be ready, express it through module imports or an explicit awaited call, not through observed order.
+- **Broken enhancers:** since 12.2, a global guard, pipe or interceptor that the injector failed to instantiate stops startup. Fix the wiring instead of removing the enhancer, because it may be a security control that never ran.
+- **Module format is not a boundary decision:** the core packages are ESM, but a CommonJS application can stay CommonJS. Moving to ESM does not justify changing module boundaries in the same change.
+
+Keep framework additions at the edge. Standard Schema objects used by `@Body({ schema })` are transport contracts, `errorCode` belongs to HTTP mapping, and `@nestjs/observe` belongs in the composition root. Domain code should need no change for a NestJS major upgrade; if it does, that shows a framework dependency to review.
+
+The `@Optional()` behavior was reproduced on 12.7.6. The rest comes from the official [migration guide](https://docs.nestjs.com/migration-guide) and [release notes](https://github.com/nestjs/nest/releases), read 2026-12-22.
+
 ## Dynamic modules
 
 Use a dynamic module for reusable infrastructure that consumers configure, especially a library with `register`/`registerAsync` or `forRoot`/`forRootAsync` APIs. Prefer Nest's `ConfigurableModuleBuilder` when it reduces repetitive wiring.

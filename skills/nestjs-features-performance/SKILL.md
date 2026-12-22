@@ -1,10 +1,10 @@
 ---
 name: nestjs-features-performance
-description: 'Selects and implements NestJS runtime features, error and API contracts, security, testing, DevOps, performance, and safe scale. Use for middleware, guards, pipes, interceptors, exception filters, typed failures/results, Problem Details, validation errors, HTTP/GraphQL/RPC/gRPC/WebSocket error mapping, deadlines, cancellation, retry classification, fatal process errors, authentication, authorization, caching, queues, schedulers, CI/CD, containers, Kubernetes, configuration and secrets, migrations, supply-chain controls, health probes, logs/metrics/traces, SLOs and alerts, incident recovery, rollout and rollback, event-loop or database bottlenecks, load tests, horizontal scaling, idempotency, backpressure, and graceful shutdown. Do not use for frontend-only performance or non-NestJS services. Whether to split a service or change module boundaries belongs to nestjs-architecture-principles. When other skills also apply, reconcile ownership before mutation.'
+description: 'Selects and implements NestJS runtime features, error and API contracts, security, testing, DevOps, performance, and safe scale. Use for middleware, guards, pipes, interceptors, exception filters, typed failures/results, Problem Details, validation errors, HTTP/GraphQL/RPC/gRPC/WebSocket error mapping, deadlines, cancellation, retry classification, fatal process errors, authentication, authorization, caching, queues, schedulers, CI/CD, containers, Kubernetes, configuration and secrets, migrations, supply-chain controls, health probes, logs/metrics/traces, SLOs and alerts, incident recovery, rollout and rollback, event-loop or database bottlenecks, load tests, horizontal scaling, idempotency, backpressure, graceful shutdown, and NestJS major upgrades. Do not use for frontend-only performance or non-NestJS services. Whether to split a service or change module boundaries belongs to nestjs-architecture-principles. When other skills also apply, reconcile ownership before mutation.'
 license: Apache-2.0
 metadata:
   author: amirtaherkhani
-  version: '1.6.0'
+  version: '1.7.0'
 ---
 
 # NestJS Features, Scaling, and Performance
@@ -186,6 +186,7 @@ For enhancer reach, lifetime, responsibility and tested execution paths, see [en
 | Configure or diagnose Kubernetes workloads, probes, resources, HPA, rollout, or termination | [kubernetes-operations.md](references/kubernetes-operations.md) |
 | Define SLOs, logs/metrics/traces, alerts, dashboards, incidents, backups, or recovery | [observability-sre.md](references/observability-sre.md) |
 | Review operational readiness and rollout safety | [production-readiness.md](references/production-readiness.md) |
+| Upgrade from NestJS 11 to 12, run `nest upgrade`, or move between 12.x minors | [nestjs-12-migration.md](references/nestjs-12-migration.md) |
 
 ## Expected response
 
