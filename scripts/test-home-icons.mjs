@@ -16,7 +16,8 @@ const expectedIcons = [
   { name: 'fa-route', title: 'Feature Audit', viewBox: '0 0 512 512' },
   { name: 'fa-cubes', title: 'Architecture & Principles', viewBox: '0 0 512 512' },
   { name: 'fa-puzzle-piece', title: 'OOP & Design Patterns', viewBox: '0 0 512 512' },
-  { name: 'fa-gauge-high', title: 'Features & Performance', viewBox: '0 0 512 512' }
+  { name: 'fa-gauge-high', title: 'Features & Performance', viewBox: '0 0 512 512' },
+  { name: 'fa-stairs', title: 'Upgrade Roadmap', viewBox: '0 0 576 512' }
 ];
 
 const svgIcons = [...homePage.matchAll(/(<svg\b[^>]*class="([^"]*fa-icon[^"]*)"[^>]*>([\s\S]*?)<\/svg>)\s*title:\s*([^\n]+)/g)];

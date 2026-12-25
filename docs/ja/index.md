@@ -1,12 +1,12 @@
 ---
 title: NestJS Skills
-description: NestJS Skills は Claude Code と Codex 向けの 7 つのオープンソース Agent Skills をまとめたコレクションです。NestJS の開発、設計、コード監査、性能改善を支援します。
+description: NestJS Skills は Claude Code と Codex 向けの 8 つのオープンソース Agent Skills をまとめたコレクションです。NestJS の開発、設計、コード監査、性能改善を支援します。
 layout: home
 
 hero:
   name: NestJS Skills
   text: 明確な境界。より良い判断。
-  tagline: プロジェクトの理解、NestJS アーキテクチャの設計、コードの改善、安全な公開を支援する 7 つの実践的なスキルです。結果はテストや測定で確かめます。
+  tagline: プロジェクトの理解、NestJS アーキテクチャの設計、コードの改善、安全な公開を支援する 8 つの実践的なスキルです。結果はテストや測定で確かめます。
   image:
     light: /brand/nestjs-skills-mark-light.svg
     dark: /brand/nestjs-skills-mark-dark.svg
@@ -51,11 +51,15 @@ features:
     details: 実測結果をもとに、リクエストのライフサイクル、エラー契約、可観測性、拡張性を改善します。
     link: /reference/features-performance/
     linkText: 英語のガイドを読む
+  - title: アップグレード計画
+    details: NestJS のメジャーアップグレードを段階に分け、障害となるパッケージ、確認方法、ロールバックを明確にします。
+    link: /reference/upgrade-roadmap/
+    linkText: 英語のガイドを読む
 ---
 
 ## NestJS Skills とは？
 
-NestJS Skills は、Claude Code や Codex などのコーディングエージェント向けに 7 つの Agent Skills をまとめたオープンソースのコレクションです。NestJS のコードベースを理解し、的を絞った設計・実装を行い、コード品質と実行時の動作を確認するために使えます。
+NestJS Skills は、Claude Code や Codex などのコーディングエージェント向けに 8 つの Agent Skills をまとめたオープンソースのコレクションです。NestJS のコードベースを理解し、的を絞った設計・実装を行い、コード品質と実行時の動作を確認するために使えます。
 
 ## まず何をすればよいですか？
 

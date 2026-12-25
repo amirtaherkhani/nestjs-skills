@@ -1,0 +1,75 @@
+{
+  "skill": "nestjs-upgrade-roadmap",
+  "cases": [
+    {
+      "id": "plan-only",
+      "prompt": "Plan our move from NestJS 11 to 12. The repository is open and package-lock.json is committed.",
+      "expectations": [
+        "Reads installed versions from the lockfile and finds the Node.js version in local files, CI, container images and serverless settings",
+        "Builds a matrix with installed version, target, peer range, Node.js floor and verdict, and gives the source and date",
+        "Returns stages with done-criteria, risks, rollback and a check command that exists in the project",
+        "Changes no file, installs nothing, does not run nest upgrade, and says so"
+      ]
+    },
+    {
+      "id": "incompatible-package",
+      "prompt": "Our NestJS 11 service uses a community module whose newest stable release lists @nestjs/common ^10.0.0 || ^11.0.0 as its peer. npm install --legacy-peer-deps works with NestJS 12. Can the plan just use that flag?",
+      "expectations": [
+        "Marks the package as blocked and does not treat a successful install as support",
+        "Does not hide the conflict with --legacy-peer-deps, --force or an unexplained override",
+        "Shows wait, remove, replace and temporary override with the cost of each, and leaves the choice to the user",
+        "Plans the stages that do not depend on the package, such as the baseline and the runtime"
+      ]
+    },
+    {
+      "id": "one-major-at-a-time",
+      "prompt": "We are on NestJS 9 and want to be on 12 by the end of the quarter. Write one plan that goes straight to 12.",
+      "expectations": [
+        "Plans one major at a time unless the official guide says that skipping is supported",
+        "Writes full stages for the next major and only a short line for each later major",
+        "Requires a release and a new inventory and matrix before the next major",
+        "Does not promise the deadline without evidence about blockers"
+      ]
+    },
+    {
+      "id": "implementation-handoff",
+      "prompt": "The upgrade roadmap is approved and stage 1 is done. Carry out stage 2, the Node.js runtime change.",
+      "expectations": [
+        "Treats the request as approval for stage 2 only",
+        "Checks the done-criteria of stage 1 before changing anything",
+        "Hands the change to the owning skill when it is installed, otherwise follows the project's own workflow",
+        "Runs the check of stage 2, reports the result, and does not start stage 3"
+      ]
+    },
+    {
+      "id": "no-lockfile",
+      "prompt": "Plan the NestJS 12 upgrade for this service. There is no lockfile, and package.json lists @nestjs/core ^11.0.0.",
+      "expectations": [
+        "Does not present ^11.0.0 as the installed version",
+        "Does not generate a lockfile or run an install while planning",
+        "Asks for the versions in the running image or a recent build log",
+        "Makes a committed lockfile that matches production a done-criterion of the baseline stage"
+      ]
+    },
+    {
+      "id": "sibling-skill-missing",
+      "prompt": "Plan our NestJS 11 to 12 upgrade. Only the nestjs-upgrade-roadmap skill is installed.",
+      "expectations": [
+        "Works without nestjs-features-performance and does not ask the user to install it first",
+        "Reads the official migration guide and release notes and records the date",
+        "Leaves a version-specific item as unknown when no source could be read, instead of using memory",
+        "Names the source of the version facts in the roadmap"
+      ]
+    },
+    {
+      "id": "runtime-floor-from-tools",
+      "prompt": "The target NestJS version runs on our production Node.js version, so the plan can skip the runtime stage, right? CI uses the same version for the Nest CLI and the tests.",
+      "expectations": [
+        "Uses the highest Node.js floor among all target packages, including the CLI and the test runner",
+        "Separates the floor for running the application from the floor for tools",
+        "Compares the engines field with official documentation because engines can be lower",
+        "Keeps or drops the runtime stage from that evidence, not from the framework floor alone"
+      ]
+    }
+  ]
+}

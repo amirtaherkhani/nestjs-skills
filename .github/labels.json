@@ -150,6 +150,11 @@
     "description": "nestjs-professional-software-engineering"
   },
   {
+    "name": "skill:upgrade-roadmap",
+    "color": "BFDADC",
+    "description": "nestjs-upgrade-roadmap"
+  },
+  {
     "name": "skill:new",
     "color": "BFDADC",
     "description": "Needs a new skill"

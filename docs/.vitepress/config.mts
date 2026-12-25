@@ -2,7 +2,7 @@ import { defineConfig } from 'vitepress';
 
 const github = 'https://github.com/amirtaherkhani/nestjs-skills';
 const siteUrl = 'https://amirtaherkhani.github.io/nestjs-skills';
-const englishDescription = 'NestJS Skills offers seven open-source Agent Skills for Claude Code and Codex, covering NestJS engineering, architecture, code audits, performance, and delivery.';
+const englishDescription = 'NestJS Skills offers eight open-source Agent Skills for Claude Code and Codex, covering NestJS engineering, architecture, code audits, performance, and delivery.';
 const persianDescription = 'راهنمای فارسی برای نصب و شروع استفاده از NestJS Skills.';
 const frenchDescription = 'Documentation en français pour installer et utiliser NestJS Skills avec Claude Code et Codex.';
 const chineseDescription = 'NestJS Skills 中文指南：了解如何安装并使用 Claude Code 和 Codex 的 NestJS 技能。';
@@ -407,7 +407,8 @@ export default defineConfig({
           { text: 'Feature Audit', link: '/reference/feature-audit/' },
           { text: 'Architecture & Principles', link: '/reference/architecture/' },
           { text: 'OOP & Design Patterns', link: '/reference/oop-patterns/' },
-          { text: 'Features & Performance', link: '/reference/features-performance/' }
+          { text: 'Features & Performance', link: '/reference/features-performance/' },
+          { text: 'Upgrade Roadmap', link: '/reference/upgrade-roadmap/' }
         ]
       },
       { text: 'Install', link: '/guide/getting-started#install' }
@@ -490,6 +491,16 @@ export default defineConfig({
           { text: 'Roadmap discovery', link: '/reference/feature-audit/references/roadmap-discovery' },
           { text: 'Evidence classification', link: '/reference/feature-audit/references/evidence-classification' },
           { text: 'Report template', link: '/reference/feature-audit/references/report-template' }
+        ]
+      },
+      {
+        text: 'Upgrade Roadmap',
+        collapsed: true,
+        items: [
+          { text: 'Skill instructions', link: '/reference/upgrade-roadmap/' },
+          { text: 'Upgrade inventory', link: '/reference/upgrade-roadmap/references/inventory' },
+          { text: 'Version matrix', link: '/reference/upgrade-roadmap/references/version-matrix' },
+          { text: 'Roadmap template', link: '/reference/upgrade-roadmap/references/roadmap-template' }
         ]
       },
       {

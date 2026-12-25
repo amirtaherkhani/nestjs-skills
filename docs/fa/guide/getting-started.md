@@ -7,7 +7,7 @@ description: روش نصب و استفاده از NestJS Skills در Claude Code
 
 # شروع به کار
 
-<p class="doc-lede">هفت مهارت Agent Skills را برای پیاده‌سازی آگاه از پروژه، انتشار امن در Git، تصمیم‌های معماری NestJS و بازبینی کد یا قابلیت نصب کنید.</p>
+<p class="doc-lede">هشت مهارت Agent Skills را برای پیاده‌سازی آگاه از پروژه، انتشار امن در Git، تصمیم‌های معماری NestJS و بازبینی کد یا قابلیت نصب کنید.</p>
 
 ## پیش‌نیازها
 
@@ -51,6 +51,7 @@ npx skills add amirtaherkhani/nestjs-skills --list
 - `nestjs-architecture-principles`: مالکیت ماژول‌ها و مرزهای معماری.
 - `nestjs-oop-design-patterns`: مسئولیت اشیا، SOLID و الگوهای طراحی.
 - `nestjs-features-performance`: چرخهٔ درخواست، قراردادهای خطا، کارایی و مقیاس.
+- `nestjs-upgrade-roadmap`: برنامهٔ مرحله‌به‌مرحله برای ارتقای نسخهٔ اصلی NestJS، همراه با راه بازگشت.
 
 شرح کامل و مثال هر مهارت در حال حاضر به انگلیسی است. [راهنمای انتخاب مهارت](../../guide/choose-a-skill) و [فهرست قواعد](../../rules/) مسیر مناسب را نشان می‌دهند.
 

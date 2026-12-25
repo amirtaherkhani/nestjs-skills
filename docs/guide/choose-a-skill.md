@@ -1,6 +1,6 @@
 ---
 title: Choose a Skill
-description: Route implementation, Git publication, three NestJS domain skills, and feature or code audits without conflicting ownership.
+description: Route implementation, Git publication, three NestJS domain skills, upgrade planning, and feature or code audits without conflicting ownership.
 ---
 
 <p class="doc-kicker">Guide · Skill routing</p>
@@ -24,6 +24,7 @@ Start with the one skill that owns the request, and add another only when the wo
 | System shape and ownership | Architecture & Principles | Which module owns this write? Is a port justified? Does this capability need its own deployment boundary? |
 | Object responsibilities and collaboration | OOP & Design Patterns | Where should this invariant live? Is Strategy warranted? How do we refactor this god provider safely? |
 | Framework lifecycle and runtime behavior | Features & Performance | Is this a guard or interceptor? Why is the endpoint slow? How should jobs retry and drain? |
+| Major version upgrade | Upgrade Roadmap | Can we move to the next NestJS major? Which package blocks it? In what order, and how do we go back? |
 
 ## Git Commit and Pull Request
 
@@ -75,6 +76,14 @@ It measures before optimizing and compares repository intent with the built arti
 
 [Open the full skill →](/reference/features-performance/)
 
+## Upgrade Roadmap
+
+Lead with `nestjs-upgrade-roadmap` when the user asks to plan, scope or sequence a move to another NestJS major, or asks which package blocks it.
+
+It reads the project, builds a package version matrix, and returns stages with done-criteria, risks, rollback and a check command. It changes nothing unless the user asks for a stage to be carried out. Features & Performance keeps the version-specific facts and running `nest upgrade`.
+
+[Open the full skill →](/reference/upgrade-roadmap/)
+
 ## Intentional overlap
 
 Overlap is resolved by decision ownership, so the skills reinforce rather than override each other.
@@ -84,6 +93,7 @@ Overlap is resolved by decision ownership, so the skills reinforce rather than o
 | Git publication | Git Publication owns staging, commits, pushes, PRs, changelog/release text, CI, and Pages follow-up | Professional Engineering and domain skills determine whether implementation is ready |
 | Implementation and syntax | Professional Engineering coordinates inspection, syntax selection, coding, testing, and reporting | Domain skills own architecture, object design, and NestJS runtime decisions |
 | Feature roadmap status | Feature Audit owns target revision, roadmap gate, traceability, classification, and the feature report | Code Audit may supply quality findings; domain skills retain technical judgment; fixes require explicit authorization and a distinct implementation phase; authorization may be in the original request |
+| Major version upgrade | Upgrade Roadmap owns the inventory, version matrix, stage order, done-criteria, and rollback | Features supplies version facts and runs `nest upgrade`; Professional Engineering carries out and verifies a stage |
 | Dependency injection | Architecture defines boundaries and composition; OOP defines collaborator contracts | Features evaluates provider scope and runtime cost |
 | Interceptors and guards | Features owns lifecycle placement | OOP reviews cohesion; Architecture prevents business policy from leaking into transport adapters |
 | Events | Architecture owns capability and transaction boundaries | OOP models completed facts; Features owns delivery, retries, idempotency, and backpressure |

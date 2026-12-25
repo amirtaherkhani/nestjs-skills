@@ -213,3 +213,7 @@ Checked 2026-12-12. The Standard Schema guidance in [api-design.md](skills/nestj
 ## Processing and concurrency
 
 Checked 2026-12-25. The guidance in [processing-concurrency.md](skills/nestjs-features-performance/references/processing-concurrency.md) and the code in [examples/processing](examples/processing/README.md) are original. Statements about threads, `resourceLimits`, child processes and `pipeline()` were checked against the official Node.js 22 pages for [worker threads](https://nodejs.org/docs/latest-v22.x/api/worker_threads.html), [child processes](https://nodejs.org/docs/latest-v22.x/api/child_process.html) and [streams](https://nodejs.org/docs/latest-v22.x/api/stream.html). The shutdown-hook results were reproduced on NestJS 12.7.6 with Express, Fastify and `NodeAdapter`, and the `maxQueue` result with `piscina` 5.4.0, both on Node.js 26.15.1. Speed and memory limits were not measured.
+
+## NestJS upgrade roadmap
+
+Checked 2026-12-25. The [nestjs-upgrade-roadmap](skills/nestjs-upgrade-roadmap/SKILL.md) skill is original text. It holds no version facts; it points to the official [migration guide](https://docs.nestjs.com/migration-guide) and [release notes](https://github.com/nestjs/nest/releases). Its registry commands were run against npm. `@nestjs/typeorm` 12.0.4 accepted NestJS 10, 11 and 12, which supports moving such a package early. `@nestjs/cli` 12 declared a lower Node.js floor in `engines` than its documentation gives, which supports checking both.

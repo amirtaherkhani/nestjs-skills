@@ -7,7 +7,7 @@ description: Claude Code、Codex、および Agent Skills 対応ツールで Nes
 
 # はじめに
 
-<p class="doc-lede">プロジェクトを理解した実装、安全な Git 公開、NestJS の設計、コードや機能の監査を支援する 7 つの Agent Skills をインストールします。</p>
+<p class="doc-lede">プロジェクトを理解した実装、安全な Git 公開、NestJS の設計、コードや機能の監査を支援する 8 つの Agent Skills をインストールします。</p>
 
 ## 前提条件
 
@@ -51,6 +51,7 @@ npx skills add amirtaherkhani/nestjs-skills --list
 - `nestjs-architecture-principles`：モジュールの責務とアーキテクチャ境界。
 - `nestjs-oop-design-patterns`：オブジェクトの責務、SOLID、デザインパターン。
 - `nestjs-features-performance`：リクエスト処理、エラー契約、性能、拡張性。
+- `nestjs-upgrade-roadmap`：NestJS メジャーアップグレードの段階的な計画とロールバック。
 
 詳しい技術ガイド、NestJS の概念、ルールのリファレンスは現在英語です。[スキルの選び方](../../guide/choose-a-skill)と[ルール一覧](../../rules/)を参照してください。
 

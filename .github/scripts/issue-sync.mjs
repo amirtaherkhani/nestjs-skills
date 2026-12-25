@@ -8,7 +8,7 @@ const SOURCES = new Map([
 ]);
 const SKILLS = new Set([
   'architecture-principles', 'code-audit', 'feature-audit', 'features-performance',
-  'git-commit-pr-message', 'oop-design-patterns', 'professional-software-engineering',
+  'git-commit-pr-message', 'oop-design-patterns', 'professional-software-engineering', 'upgrade-roadmap',
 ]);
 // Anyone can open a pull request on a public repository; only these may move an issue's status.
 const TRUSTED = new Set(['OWNER', 'MEMBER', 'COLLABORATOR']);

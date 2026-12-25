@@ -41,12 +41,12 @@
 
 ## ✨ What is this?
 
-This repository contains **seven focused Agent Skills** for Claude Code, Codex, and other clients that support the [Agent Skills open standard](https://agentskills.io/specification).
+This repository contains **eight focused Agent Skills** for Claude Code, Codex, and other clients that support the [Agent Skills open standard](https://agentskills.io/specification).
 
 Each skill owns a distinct engineering decision. Together they help an agent inspect the actual repository, choose the smallest safe design, resolve conflicting instructions before mutation, and verify outcomes with evidence.
 
 > [!TIP]
-> **Latest release:** [`v2.11.0`](https://github.com/amirtaherkhani/nestjs-skills/releases/tag/v2.11.0) adds a guide and tested examples for choosing between bounded async calls, worker threads, child processes, streams and queues. See the [changelog](CHANGELOG.md) for changes and verification limits.
+> **Latest release:** [`v2.12.0`](https://github.com/amirtaherkhani/nestjs-skills/releases/tag/v2.12.0) adds the `nestjs-upgrade-roadmap` skill, which plans a NestJS major upgrade in stages with a package version matrix and rollback. See the [changelog](CHANGELOG.md) for changes and verification limits.
 
 > [!IMPORTANT]
 > **Version 2 migration:** `professional-software-engineering` is now `nestjs-professional-software-engineering`, and `git-commit-pr-message` is now `nestjs-git-commit-pr-message`. Reinstall the renamed skills and update explicit commands so every skill in this NestJS collection uses the `nestjs-` prefix.
@@ -64,6 +64,7 @@ Each skill owns a distinct engineering decision. Together they help an agent ins
 | ⚡ | [`nestjs-features-performance`](skills/nestjs-features-performance/SKILL.md) | Design errors, security, APIs, queues, caching, observability, delivery, performance, reliability, or scale |
 | 🔎 | [`nestjs-code-audit`](skills/nestjs-code-audit/SKILL.md) | Audit a whole NestJS repository for static and semantic problems without modifying it |
 | 🗺️ | [`nestjs-feature-audit`](skills/nestjs-feature-audit/SKILL.md) | Compare one feature on a named branch with its documented roadmap and classify implementation, gaps, legacy code, bugs, and blockers |
+| 🪜 | [`nestjs-upgrade-roadmap`](skills/nestjs-upgrade-roadmap/SKILL.md) | Plan a NestJS major upgrade: installed versions, package blockers, and stages with rollback, without changing the project |
 | 🚀 | [`nestjs-git-commit-pr-message`](skills/nestjs-git-commit-pr-message/SKILL.md) | Stage NestJS changes intentionally, scan for secrets, write commits and PRs, push safely, and follow CI or GitHub Pages |
 
 ### How they fit together

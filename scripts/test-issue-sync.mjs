@@ -13,6 +13,7 @@ assert.deepEqual(linkedIssues(null), []);
 // Topic form "Owning skill" field to label.
 const form = (value) => `### Topic\n\nX\n\n### Owning skill\n\n${value}\n\n### Limits and notes\n\n_No response_`;
 assert.equal(skillLabel(form('nestjs-features-performance')), 'skill:features-performance');
+assert.equal(skillLabel(form('nestjs-upgrade-roadmap')), 'skill:upgrade-roadmap');
 assert.equal(skillLabel(form('New skill')), 'skill:new');
 assert.equal(skillLabel(form('Not sure')), null);
 assert.equal(skillLabel(form('nestjs-made-up')), null);

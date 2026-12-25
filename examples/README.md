@@ -39,7 +39,7 @@ Run npm run test:boundaries for the [focused examples](four-axis/README.md): lib
 
 Both slow-API variants now validate successful external JSON at runtime and project only public fields. Fourteen checks per variant include malformed JSON, null/array/missing/wrong-typed values, invalid prices, mismatched identity, extra-field isolation and the existing performance/failure contracts. The before variant remains deliberately slow, with exactly its two expected performance failures.
 
-## Seven skill workflows
+## Eight skill workflows
 
 The three before/after fixtures cover HTTP contracts. The [pattern examples](design-patterns/README.md) add executable object collaboration, provider wiring, and application reliability contracts through `npm run test:patterns`. Audit workflows still require evidence from the target repository before reaching a finding.
 
@@ -51,6 +51,7 @@ The three before/after fixtures cover HTTP contracts. The [pattern examples](des
 | [Features and Performance](../skills/nestjs-features-performance/SKILL.md) | Reduce repeated catalog work on a quote endpoint without changing its response. | Measure a fixed local workload, retain order and failure behavior, and bound concurrency. The [slow API fixture](#slow-local-api) separates deterministic call-count checks from illustrative elapsed time. |
 | [Code Audit](../skills/nestjs-code-audit/SKILL.md) | Audit only `src/payments` and report verified issues. | Establish the repo root, scope, instructions, versions, and safe checks. Run `node "<skill-dir>/scripts/collect-quality-evidence.mjs" --root "$PWD" --scope src/payments --run` from the target repository, where `<skill-dir>` is the installed skill folder; report evidence and limitations without edits. |
 | [Feature Audit](../skills/nestjs-feature-audit/SKILL.md) | Compare refunds on `main` with its documented roadmap. | Confirm a concrete roadmap exists before evaluating it. Pin one branch revision, map every roadmap item to source/tests/runtime evidence, and report implemented items, gaps, legacy, bugs, and blockers without fixing them. |
+| [Upgrade Roadmap](../skills/nestjs-upgrade-roadmap/SKILL.md) | Plan the move of a payments API from NestJS 11 to 12. | Read the lockfile and every Node.js version, build the package matrix with its source and date, and settle blocked packages first. Stop after the staged roadmap; change no file until the user asks for a stage. |
 | [Git Commit and PR](../skills/nestjs-git-commit-pr-message/SKILL.md) | Commit only the verified docs change; do not push. | Inspect branch and complete diff; stage explicit paths; inspect the staged diff and scan it for secrets/generated output; run relevant checks; commit locally and confirm clean scoped status. Never infer push or deployment permission. |
 
 The Nest module behavior above follows the official [Modules](https://docs.nestjs.com/modules) and [Providers](https://docs.nestjs.com/providers) contracts. For an actual repository task, use that repository's installed version and instructions as the authority. The [Git documentation](https://git-scm.com/docs/git-add) describes explicit-path staging; inspect the staged patch with `git diff --cached` before committing.

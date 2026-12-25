@@ -5,7 +5,7 @@ license: Apache-2.0
 compatibility: 'Requires Node.js 20+ and a NestJS repository. Sibling skills are optional.'
 metadata:
   author: amirtaherkhani
-  version: '1.1.0'
+  version: '1.1.1'
 ---
 
 # NestJS Code Audit
@@ -30,6 +30,7 @@ This skill owns read-only quality evidence, finding deduplication, severity, and
 - `nestjs-professional-software-engineering`: implementation and verification.
 - `nestjs-feature-audit`: branch-specific roadmap gate and feature reporting.
 - `nestjs-git-commit-pr-message`: authorized Git publication and CI follow-up.
+- `nestjs-upgrade-roadmap`: staged upgrade plans, package version matrix, and stage rollback.
 
 These are decision boundaries, not required dependencies. Retain domain ownership when handing work to another workflow.
 

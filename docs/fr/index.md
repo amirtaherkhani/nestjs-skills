@@ -1,12 +1,12 @@
 ---
 title: NestJS Skills
-description: NestJS Skills réunit sept Agent Skills open source pour Claude Code et Codex. Elles accompagnent l’ingénierie NestJS, l’architecture, les audits de code et les performances.
+description: NestJS Skills réunit huit Agent Skills open source pour Claude Code et Codex. Elles accompagnent l’ingénierie NestJS, l’architecture, les audits de code et les performances.
 layout: home
 
 hero:
   name: NestJS Skills
   text: Des frontières claires. De meilleurs choix.
-  tagline: Sept compétences pratiques pour comprendre un projet, concevoir une architecture NestJS, améliorer le code et publier en toute sécurité, avec des vérifications fondées sur des preuves.
+  tagline: Huit compétences pratiques pour comprendre un projet, concevoir une architecture NestJS, améliorer le code et publier en toute sécurité, avec des vérifications fondées sur des preuves.
   image:
     light: /brand/nestjs-skills-mark-light.svg
     dark: /brand/nestjs-skills-mark-dark.svg
@@ -51,11 +51,15 @@ features:
     details: Améliorez le cycle des requêtes, les contrats d’erreur, l’observabilité et la montée en charge à partir de mesures.
     link: /reference/features-performance/
     linkText: Lire le guide en anglais
+  - title: Feuille de route de mise à niveau
+    details: Planifiez une mise à niveau majeure de NestJS par étapes, avec les paquets bloquants, une vérification et un retour arrière.
+    link: /reference/upgrade-roadmap/
+    linkText: Lire le guide en anglais
 ---
 
 ## Qu’est-ce que NestJS Skills ?
 
-NestJS Skills est une collection open source de sept Agent Skills pour les assistants de programmation comme Claude Code et Codex. Ces compétences les aident à comprendre un projet NestJS, à apporter des changements ciblés, à examiner la qualité du code et à vérifier le comportement à l’exécution.
+NestJS Skills est une collection open source de huit Agent Skills pour les assistants de programmation comme Claude Code et Codex. Ces compétences les aident à comprendre un projet NestJS, à apporter des changements ciblés, à examiner la qualité du code et à vérifier le comportement à l’exécution.
 
 ## Par où commencer ?
 

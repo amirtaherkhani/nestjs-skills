@@ -60,7 +60,7 @@ const skillDirectories = existsSync(skillsRoot)
       .sort()
   : [];
 
-record(skillDirectories.length === 7, `Expected 7 skills, found ${skillDirectories.length}.`);
+record(skillDirectories.length === 8, `Expected 8 skills, found ${skillDirectories.length}.`);
 
 for (const skillDirectory of skillDirectories) {
   const directoryName = relative(skillsRoot, skillDirectory);

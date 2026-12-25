@@ -1,10 +1,10 @@
 ---
 name: nestjs-features-performance
-description: 'Selects and implements NestJS runtime features, error and API contracts, security, testing, DevOps, performance, and safe scale. Use for middleware, guards, pipes, interceptors, exception filters, typed failures/results, Problem Details, validation errors, HTTP/GraphQL/RPC/gRPC/WebSocket error mapping, deadlines, cancellation, retry classification, fatal process errors, authentication, authorization, caching, queues, schedulers, CI/CD, containers, Kubernetes, configuration and secrets, migrations, supply-chain controls, health probes, logs/metrics/traces, SLOs and alerts, incident recovery, rollout and rollback, worker threads, event-loop or database bottlenecks, load tests, horizontal scaling, idempotency, backpressure, graceful shutdown, and NestJS major upgrades. Do not use for frontend-only performance or non-NestJS services. Whether to split a service or change module boundaries belongs to nestjs-architecture-principles. When other skills also apply, reconcile ownership before mutation.'
+description: 'Selects and implements NestJS runtime features, error and API contracts, security, testing, DevOps, performance, and safe scale. Use for middleware, guards, pipes, interceptors, exception filters, typed failures/results, Problem Details, validation errors, HTTP/GraphQL/RPC/gRPC/WebSocket error mapping, deadlines, cancellation, retry classification, fatal process errors, authentication, authorization, caching, queues, schedulers, CI/CD, containers, Kubernetes, configuration and secrets, migrations, supply-chain controls, health probes, logs/metrics/traces, SLOs and alerts, incident recovery, rollout and rollback, worker threads, event-loop or database bottlenecks, load tests, horizontal scaling, idempotency, backpressure, graceful shutdown, and NestJS major upgrades. Not for frontend-only performance or non-NestJS services. Service splits and module boundaries: nestjs-architecture-principles. Staged upgrade plans: nestjs-upgrade-roadmap. When other skills also apply, reconcile ownership before mutation.'
 license: Apache-2.0
 metadata:
   author: amirtaherkhani
-  version: '1.8.0'
+  version: '1.9.0'
 ---
 
 # NestJS Features, Scaling, and Performance
@@ -29,6 +29,7 @@ This skill owns Nest lifecycle, API/error/security contracts, test layers, perfo
 - `nestjs-code-audit`: read-only quality evidence and deduplicated reporting.
 - `nestjs-feature-audit`: branch-specific roadmap gate and feature reporting.
 - `nestjs-git-commit-pr-message`: authorized Git publication and CI follow-up.
+- `nestjs-upgrade-roadmap`: staged upgrade plans, package version matrix, and stage rollback.
 
 These are decision boundaries, not required dependencies. Retain domain ownership when handing work to another workflow.
 
@@ -188,6 +189,8 @@ For enhancer reach, lifetime, responsibility and tested execution paths, see [en
 | Define SLOs, logs/metrics/traces, alerts, dashboards, incidents, backups, or recovery | [observability-sre.md](references/observability-sre.md) |
 | Review operational readiness and rollout safety | [production-readiness.md](references/production-readiness.md) |
 | Upgrade from NestJS 11 to 12, run `nest upgrade`, or move between 12.x minors | [nestjs-12-migration.md](references/nestjs-12-migration.md) |
+
+For a staged plan with a package version matrix and rollback, let `nestjs-upgrade-roadmap` lead when it is installed. This skill keeps the version facts and carries out the upgrade.
 
 ## Expected response
 
