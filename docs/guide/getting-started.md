@@ -11,7 +11,7 @@ description: Install and use the NestJS Skills with Claude Code and Codex.
 
 ## Requirements
 
-- Node.js 20 or newer for repository validation and the documentation site.
+- Node.js 22.12 or newer for repository validation and the documentation site.
 - Claude Code, Codex, or another client that supports the open [Agent Skills specification](https://agentskills.io/specification).
 - A NestJS repository to inspect. Every skill in this collection is scoped to NestJS work.
 
@@ -90,7 +90,7 @@ Skillstore listings provide **Ask an Agent**, **CLI**, and **Manual** install ch
 See [public listings and posts](/guide/publications) for publication links and their current verification status.
 
 ::: tip Current release
-[`v2.9.0`](https://github.com/amirtaherkhani/nestjs-skills/releases/tag/v2.9.0) adds NestJS 12 migration guidance to six skills, including what `nest upgrade` leaves to you and the defaults that changed in 12.x. The collection also includes the 19 executable pattern examples, focused four-axis boundary checks, and documentation entry pages in five languages. See [examples and evaluation](/guide/examples-and-evaluation) for scope and verification limits.
+[`v2.10.0`](https://github.com/amirtaherkhani/nestjs-skills/releases/tag/v2.10.0) moves the runnable examples to NestJS 12.7.6 and TypeScript 6.0.3. The collection also includes NestJS 12 migration guidance in six skills, the 19 executable pattern examples, focused four-axis boundary checks, and documentation entry pages in five languages. See [examples and evaluation](/guide/examples-and-evaluation) for scope and verification limits.
 :::
 
 ::: warning Version 2 migration

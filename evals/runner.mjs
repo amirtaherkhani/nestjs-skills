@@ -63,8 +63,8 @@ export async function prepareRun({ task: id, variant, ref, output, model, reason
       test: 'npm run build && node --test test/smoke.test.mjs', 'test:smoke': 'node --test test/smoke.test.mjs',
       ...(id === 'slow-api' ? { benchmark: 'npm run build && node benchmark.mjs' } : {}) }, dependencies }, null, 2) + '\n');
   await writeFile(join(workspace, 'tsconfig.json'), JSON.stringify({ compilerOptions: {
-    target: 'ES2022', module: 'commonjs', moduleResolution: 'node', experimentalDecorators: true,
-    emitDecoratorMetadata: true, strict: true, esModuleInterop: true, skipLibCheck: true, outDir: 'build', types: ['node']
+    target: 'ES2022', module: 'nodenext', experimentalDecorators: true,
+    emitDecoratorMetadata: true, strict: true, esModuleInterop: true, skipLibCheck: true, rootDir: 'src', outDir: 'build', types: ['node']
   }, include: ['src/**/*.ts'] }, null, 2) + '\n');
   await symlink(join(repository, 'node_modules'), join(workspace, 'node_modules'), process.platform === 'win32' ? 'junction' : 'dir');
   await mkdir(join(workspace, 'test'));

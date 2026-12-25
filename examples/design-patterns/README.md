@@ -39,7 +39,7 @@ Nest application contexts verify provider construction and injection. The layere
 
 ## What the fixtures prove
 
-The package lock pins NestJS 11.2.7 and TypeScript 5.9.3. Local compilation and behavior checks use those versions; CI uses Node.js 22. During the 2026-10-07 source check, `npm view @nestjs/core version` returned 12.1.2. Current official documentation was consulted, but this change does not upgrade dependencies or claim a NestJS 12 test run. Refresh the registry and installed-version checks before adapting these examples to another project.
+The package lock pins NestJS 12.7.6 and TypeScript 6.0.3. Local compilation and behavior checks use those versions; CI uses Node.js 22. Refresh the registry and installed-version checks before adapting these examples to another project.
 
 CSV and PDF previews return teaching strings. The mail and SMS channels return local strings. The shipment URL uses a reserved example domain. These examples do not generate files, send messages, or contact a carrier.
 

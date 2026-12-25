@@ -1,6 +1,6 @@
 # Runtime contracts: operations, DI, and performance
 
-Run `npm run test:runtime` from the repository root after `npm ci`. The runner compiles the original TypeScript examples with the lockfile's NestJS 11.2.7 and TypeScript 5.9.3, then runs 17 deterministic behavior checks. It opens no listening ports and requires no credentials, database, broker, cache server, or extra dependency. `npm test` includes this suite.
+Run `npm run test:runtime` from the repository root after `npm ci`. The runner compiles the original TypeScript examples with the lockfile's NestJS 12.7.6 and TypeScript 6.0.3, then runs 17 deterministic behavior checks. It opens no listening ports and requires no credentials, database, broker, cache server, or extra dependency. `npm test` includes this suite.
 
 These examples address categories 10, 2, and 5 of the upstream research inventory. The [research record](../../docs/research/runtime-contracts.md) maps all selected rules and records the remaining seven categories as backlog. Existing examples and skills already cover parts of those categories; backlog means they were not expanded by this change.
 

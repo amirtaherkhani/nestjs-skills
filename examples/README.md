@@ -2,7 +2,7 @@
 
 The three before/after applications show a failing behavior and a minimal correction using real NestJS HTTP boundaries. A separate [executable pattern catalog](design-patterns/README.md) covers all 19 catalog entries. These are learning fixtures, not production templates or proof that an agent skill works better.
 
-From the repository root, with Node.js 20+:
+From the repository root, with Node.js 22.12+:
 
 ```bash
 npm ci
@@ -62,3 +62,12 @@ Run `npm run test:runtime` for [17 focused runtime checks](runtime-contracts/REA
 ## Bounded collection selection
 
 Run `npm run test:fixtures` for the [15 collection checks](collections/README.md): indexed joins, membership, first-match duplicates, request order, fresh output ownership, early output limits, runtime validation, parser byte limits and public response projection. Index construction has a cost; these tests establish behavior, not faster production latency.
+
+## NestJS 12 and TypeScript 6
+
+The examples run on NestJS 12.7.6 and TypeScript 6.0.3, and stay CommonJS.
+
+- `examples/tsconfig.json` uses `"module": "nodenext"`. TypeScript 6 rejects the former `"moduleResolution": "node"` as deprecated. The output is still CommonJS because `package.json` sets no `"type"`; it loads the ESM-only NestJS packages through `require(esm)`.
+- The move from 11.2.7 needed no change to an example or a test. The collection, boolean-query, module-boundary and slow-api applications returned the same status, headers and body on both versions for 44 valid, invalid, cross-site and unknown-route requests. For `slow-api` that comparison covers failed upstream calls only; its contract tests cover success.
+- CSRF protection, security headers and `errorCode` are opt-in in NestJS 12. These examples do not enable them, so do not read them as a secure default setup.
+- The repository needs Node.js 22.12 or later. NestJS 12 also runs on 20.19, but its `file-type` dependency declares Node.js 22 or later.

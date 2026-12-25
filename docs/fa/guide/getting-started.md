@@ -11,7 +11,7 @@ description: روش نصب و استفاده از NestJS Skills در Claude Code
 
 ## پیش‌نیازها
 
-- Node.js نسخهٔ ۲۰ یا جدیدتر برای اعتبارسنجی مخزن و ساخت وب‌سایت مستندات.
+- Node.js نسخهٔ ۲۲.۱۲ یا جدیدتر برای اعتبارسنجی مخزن و ساخت وب‌سایت مستندات.
 - Claude Code، Codex یا ابزار دیگری که از [مشخصات باز Agent Skills](https://agentskills.io/specification) پشتیبانی کند.
 - یک مخزن NestJS؛ مهارت‌های این مجموعه برای کارهای NestJS طراحی شده‌اند.
 

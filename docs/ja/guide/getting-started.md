@@ -11,7 +11,7 @@ description: Claude Code、Codex、および Agent Skills 対応ツールで Nes
 
 ## 前提条件
 
-- リポジトリの検証やドキュメントサイトのビルドを行う場合は、Node.js 20 以降。
+- リポジトリの検証やドキュメントサイトのビルドを行う場合は、Node.js 22.12 以降。
 - Claude Code、Codex、または公開されている [Agent Skills 仕様](https://agentskills.io/specification)に対応したクライアント。
 - 調査対象の NestJS リポジトリ。このコレクションは NestJS の作業向けです。
 

@@ -1,6 +1,6 @@
 {
   "name": "nestjs-skills",
-  "version": "2.9.0",
+  "version": "2.10.0",
   "private": true,
   "description": "Seven Agent Skills for NestJS implementation, architecture, OOP, code and feature audits, runtime performance, and safe Git publication.",
   "license": "Apache-2.0",
@@ -28,19 +28,19 @@
     "test:runtime": "node scripts/test-runtime.mjs"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=22.12.0"
   },
   "devDependencies": {
-    "@nestjs/common": "11.2.7",
-    "@nestjs/core": "11.2.7",
-    "@nestjs/platform-express": "11.2.7",
+    "@nestjs/common": "12.7.6",
+    "@nestjs/core": "12.7.6",
+    "@nestjs/platform-express": "12.7.6",
     "@types/node": "22.20.5",
     "@types/supertest": "6.0.3",
     "ajv": "8.20.0",
     "reflect-metadata": "0.2.2",
     "rxjs": "7.8.2",
     "supertest": "7.3.1",
-    "typescript": "5.9.3",
+    "typescript": "6.0.3",
     "vitepress": "1.6.4",
     "vue": "3.5.40"
   }
