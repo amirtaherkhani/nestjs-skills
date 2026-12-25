@@ -4,6 +4,23 @@ User-visible changes to NestJS Skills are recorded here. The collection uses sem
 
 ## [Unreleased]
 
+## [2.11.0] - 2026-12-25
+
+### Added
+
+- A processing and concurrency reference in Features and Performance. It starts from the work (waits on I/O, uses CPU, or must survive a restart) and gives the limit, cancellation and shutdown of async I/O, bounded concurrency, streams, worker thread pools, child processes and queues (#33).
+- Runnable NestJS 12 examples in `examples/processing`: bounded parallel calls, a fixed worker thread pool and a batched stream export, with 11 checks through `npm run test:processing` (#33).
+- Two written evaluation scenarios, an unbounded import and work lost on a restart, and stricter expectations for the CPU scenario (#33).
+
+### Changed
+
+- Updated Features and Performance to `1.8.0`. The other skills are unchanged.
+
+### Verification limits
+
+- The shutdown results were reproduced on NestJS 12.7.6 with Express, Fastify and `NodeAdapter`. Child process guidance comes from the official documentation and has no example.
+- Speed and memory limits were not measured, and the new scenarios have not been run through the evaluation runner.
+
 ## [2.10.0] - 2026-12-25
 
 ### Changed

@@ -1,6 +1,6 @@
 # BullMQ Workers
 
-Use this reference when the repository already processes jobs with `@nestjs/bullmq`. It applies the handler rules in [scaling and reliability](scaling-reliability.md) to that package; it does not choose a queue product. Read the installed `bullmq` and `@nestjs/bullmq` versions first, because option names and defaults change between major versions.
+Use this reference when the repository already processes jobs with `@nestjs/bullmq`. It applies the handler rules in [scaling and reliability](scaling-reliability.md) to that package; it does not choose a queue product. To decide whether the work needs a queue at all, start with [processing and concurrency](processing-concurrency.md). Read the installed `bullmq` and `@nestjs/bullmq` versions first, because option names and defaults change between major versions.
 
 ## Confirm the package before writing a processor
 

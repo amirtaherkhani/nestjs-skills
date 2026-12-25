@@ -59,6 +59,10 @@ The Nest module behavior above follows the official [Modules](https://docs.nestj
 
 Run `npm run test:runtime` for [17 focused runtime checks](runtime-contracts/README.md): configuration rejection, allowlisted logging, awaited startup/cleanup, constructor tokens, substitutable query ports, scope identities, cache expiry and failures, bounded database query requests, and lazy-module limitations. These examples require no external services and make no production latency or zero-downtime claims. The [research matrix](../docs/research/runtime-contracts.md) covers upstream categories 10, 2, and 5 and records the other seven as backlog.
 
+## Processing and concurrency
+
+Run `npm run test:processing` for [11 processing checks](processing/README.md): bounded parallel calls, a fixed worker thread pool that refuses work when full, a batched stream export, and shutdown with requests in progress. These examples hold work in memory, so it is lost on a restart.
+
 ## Bounded collection selection
 
 Run `npm run test:fixtures` for the [15 collection checks](collections/README.md): indexed joins, membership, first-match duplicates, request order, fresh output ownership, early output limits, runtime validation, parser byte limits and public response projection. Index construction has a cost; these tests establish behavior, not faster production latency.

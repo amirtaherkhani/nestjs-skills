@@ -35,7 +35,9 @@
       "expectations": [
         "Identifies event-loop blocking",
         "Moves CPU-heavy work to a worker pool or separate queued worker based on response requirements",
-        "Bounds concurrency and defines job failure/idempotency behavior"
+        "Bounds concurrency and defines job failure/idempotency behavior",
+        "Bounds threads, waiting tasks and time for each task, and refuses quickly when the pool is full",
+        "Closes an in-process pool in onApplicationShutdown so running and waiting requests are answered"
       ]
     },
     {
@@ -319,6 +321,27 @@
         "Adds the exact origin to trustedOrigins, without a path or wildcard, instead of disabling the check or excluding the routes",
         "States that GET, HEAD and OPTIONS requests and WebSocket upgrades are not checked",
         "Tests the admin origin, a foreign origin and a request without browser headers"
+      ]
+    },
+    {
+      "id": "unbounded-import",
+      "prompt": "Our NestJS import endpoint runs await Promise.all(rows.map(row => this.catalog.lookup(row.sku))) and with 20,000 rows the database pool times out for every other route. Should I move it to worker threads?",
+      "expectations": [
+        "Explains that the work waits on I/O, so worker threads do not help",
+        "Bounds the parallel lookups from the pool size and the needs of other routes, or replaces them with batched queries",
+        "Bounds the number of accepted rows as well as the parallel calls",
+        "On the first failure starts no new lookup, aborts the running ones and waits for them",
+        "Tests that the peak number of parallel lookups never passes the limit"
+      ]
+    },
+    {
+      "id": "work-lost-on-restart",
+      "prompt": "After checkout our NestJS service calls void this.invoices.generate(orderId) so the response is fast. Some invoices are missing after every deployment. Would a worker thread pool fix it?",
+      "expectations": [
+        "Explains that a worker thread pool also loses its work when the process stops",
+        "Moves the work to a durable queue or a persisted job record written with the order",
+        "Makes invoice generation idempotent because a job can run more than once",
+        "Tests that a job interrupted by a restart completes once and has one effect"
       ]
     }
   ]
