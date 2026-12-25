@@ -31,7 +31,7 @@ Watch concurrency and queueing, not only requests per second. Little increases i
 
 ## Queues and workers
 
-Use queues to smooth bursts, isolate slow/CPU-heavy work, and recover persisted jobs. Separate producer and consumer deployment when their capacity differs.
+Use queues to smooth bursts, isolate slow/CPU-heavy work, and recover persisted jobs. When the work need not survive a restart, first compare the in-process options in [processing and concurrency](processing-concurrency.md). Separate producer and consumer deployment when their capacity differs.
 
 Every handler defines:
 

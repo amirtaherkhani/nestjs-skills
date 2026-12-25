@@ -46,7 +46,7 @@ This repository contains **seven focused Agent Skills** for Claude Code, Codex, 
 Each skill owns a distinct engineering decision. Together they help an agent inspect the actual repository, choose the smallest safe design, resolve conflicting instructions before mutation, and verify outcomes with evidence.
 
 > [!TIP]
-> **Latest release:** [`v2.10.0`](https://github.com/amirtaherkhani/nestjs-skills/releases/tag/v2.10.0) moves the runnable examples to NestJS 12.7.6 and TypeScript 6.0.3. The collection also includes NestJS 12 migration guidance in six skills. See the [changelog](CHANGELOG.md) for changes and verification limits.
+> **Latest release:** [`v2.11.0`](https://github.com/amirtaherkhani/nestjs-skills/releases/tag/v2.11.0) adds a guide and tested examples for choosing between bounded async calls, worker threads, child processes, streams and queues. See the [changelog](CHANGELOG.md) for changes and verification limits.
 
 > [!IMPORTANT]
 > **Version 2 migration:** `professional-software-engineering` is now `nestjs-professional-software-engineering`, and `git-commit-pr-message` is now `nestjs-git-commit-pr-message`. Reinstall the renamed skills and update explicit commands so every skill in this NestJS collection uses the `nestjs-` prefix.
@@ -185,7 +185,7 @@ The optional Codex compatibility prompt accepts `/prompts:audit_feature payments
 
 ## 🧪 Runnable examples and evaluation
 
-The [collection examples](examples/collections/README.md) add 15 checks for collection semantics and bounded HTTP processing through `npm run test:fixtures`. The [operations, DI and performance examples](examples/runtime-contracts/README.md) add 17 checks through `npm run test:runtime`. Both are included in `npm test`; see the [research mapping](docs/research/runtime-contracts.md) for scope, provenance and limitations.
+The [collection examples](examples/collections/README.md) add 15 checks for collection semantics and bounded HTTP processing through `npm run test:fixtures`. The [operations, DI and performance examples](examples/runtime-contracts/README.md) add 17 checks through `npm run test:runtime`. The [processing and concurrency examples](examples/processing/README.md) add 11 checks through `npm run test:processing`. All are included in `npm test`; see the [research mapping](docs/research/runtime-contracts.md) for scope, provenance and limitations.
 
 [Three executable NestJS examples](examples/README.md) cover strict boolean query parsing, a module-boundary invariant bypass with a healthy control, and a measured local HTTP optimization. Run `npm run test:fixtures` to verify the intentionally failing inputs and corrected behavior.
 

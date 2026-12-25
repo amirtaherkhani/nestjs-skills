@@ -39,7 +39,7 @@ Remedies:
 - move CPU-heavy work to a pooled worker thread or separate worker process;
 - queue work when the result may be asynchronous and durable.
 
-Worker threads help CPU-intensive JavaScript; they usually do not improve ordinary asynchronous I/O. Use a pool instead of spawning one worker per request.
+Worker threads help CPU-intensive JavaScript; they usually do not improve ordinary asynchronous I/O. Use a pool instead of spawning one worker per request. [Processing and concurrency](processing-concurrency.md) owns the choice, the limits and the shutdown of that pool.
 
 ## Provider scope
 
@@ -84,7 +84,7 @@ Keep external network calls outside database transactions whenever correctness p
 - Bound concurrency to protect both systems.
 - Use circuit breaking or load shedding only with explicit recovery behavior.
 
-Parallelize independent calls only when it reduces latency without overwhelming downstream capacity.
+Parallelize independent calls only when it reduces latency without overwhelming downstream capacity. See [bound parallel I/O](processing-concurrency.md#bound-parallel-io).
 
 ## Memory and payloads
 

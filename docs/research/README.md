@@ -131,6 +131,8 @@ Open topics are [GitHub issues labelled `kind:topic`](https://github.com/amirtah
 
 ## Background Job Processing and Workflow Orchestration in NestJS
 
+**Status:** partly done on 2026-12-25 (#33). [Processing and concurrency](https://github.com/amirtaherkhani/nestjs-skills/blob/main/skills/nestjs-features-performance/references/processing-concurrency.md) covers the choice between the event loop, worker threads, child processes and a queue. Scheduling, the comparison of queue products and durable workflows are still open.
+
 **Planning priority:** a later focused research topic for workloads that need deferred, recurring, event-triggered, or long-running background execution. This entry sets research scope only; it does not select a package or establish that a specialized skill is needed.
 
 **Scope and questions**

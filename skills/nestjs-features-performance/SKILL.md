@@ -1,10 +1,10 @@
 ---
 name: nestjs-features-performance
-description: 'Selects and implements NestJS runtime features, error and API contracts, security, testing, DevOps, performance, and safe scale. Use for middleware, guards, pipes, interceptors, exception filters, typed failures/results, Problem Details, validation errors, HTTP/GraphQL/RPC/gRPC/WebSocket error mapping, deadlines, cancellation, retry classification, fatal process errors, authentication, authorization, caching, queues, schedulers, CI/CD, containers, Kubernetes, configuration and secrets, migrations, supply-chain controls, health probes, logs/metrics/traces, SLOs and alerts, incident recovery, rollout and rollback, event-loop or database bottlenecks, load tests, horizontal scaling, idempotency, backpressure, graceful shutdown, and NestJS major upgrades. Do not use for frontend-only performance or non-NestJS services. Whether to split a service or change module boundaries belongs to nestjs-architecture-principles. When other skills also apply, reconcile ownership before mutation.'
+description: 'Selects and implements NestJS runtime features, error and API contracts, security, testing, DevOps, performance, and safe scale. Use for middleware, guards, pipes, interceptors, exception filters, typed failures/results, Problem Details, validation errors, HTTP/GraphQL/RPC/gRPC/WebSocket error mapping, deadlines, cancellation, retry classification, fatal process errors, authentication, authorization, caching, queues, schedulers, CI/CD, containers, Kubernetes, configuration and secrets, migrations, supply-chain controls, health probes, logs/metrics/traces, SLOs and alerts, incident recovery, rollout and rollback, worker threads, event-loop or database bottlenecks, load tests, horizontal scaling, idempotency, backpressure, graceful shutdown, and NestJS major upgrades. Do not use for frontend-only performance or non-NestJS services. Whether to split a service or change module boundaries belongs to nestjs-architecture-principles. When other skills also apply, reconcile ownership before mutation.'
 license: Apache-2.0
 metadata:
   author: amirtaherkhani
-  version: '1.7.0'
+  version: '1.8.0'
 ---
 
 # NestJS Features, Scaling, and Performance
@@ -179,6 +179,7 @@ For enhancer reach, lifetime, responsibility and tested execution paths, see [en
 | Choose unit, module, integration, contract, E2E, or reliability tests | [testing.md](references/testing.md) |
 | Design DTOs, responses, errors, pagination, idempotency, or versioning | [api-design.md](references/api-design.md) |
 | Diagnose latency, CPU, event loop, database, memory, cache, or HTTP adapter choices | [performance-diagnosis.md](references/performance-diagnosis.md) |
+| Decide between async I/O, bounded concurrency, worker threads, child processes, streams, batches, or a queue | [processing-concurrency.md](references/processing-concurrency.md) |
 | Add replicas, workers, queues, retries, idempotency, backpressure, or distributed coordination | [scaling-reliability.md](references/scaling-reliability.md) |
 | Write or review `@nestjs/bullmq` processors, job options, retention, stalled jobs, or worker shutdown | [queue-workers.md](references/queue-workers.md) |
 | Design build, configuration, migration, health, observability, rollout, or shutdown controls | [devops-deployment.md](references/devops-deployment.md) |

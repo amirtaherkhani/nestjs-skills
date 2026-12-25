@@ -39,6 +39,8 @@ Run `npm run test:fixtures` for [15 collection checks](https://github.com/amirta
 
 Run `npm run test:runtime` for [17 runtime checks](https://github.com/amirtaherkhani/nestjs-skills/blob/main/examples/runtime-contracts/README.md) covering configuration rejection, allowlisted logging, awaited lifecycle work, constructor injection, scopes, cache expiry and failures, bounded query requests and lazy-module reuse. The [research record](/research/runtime-contracts) maps upstream categories 10, 2 and 5 to the seven existing skills and keeps the other categories as expansion backlog. Fake adapters and explicit application close do not prove database plans, broker behavior, OS signal handling or live request draining.
 
+Run `npm run test:processing` for [11 processing checks](https://github.com/amirtaherkhani/nestjs-skills/blob/main/examples/processing/README.md) covering bounded parallel calls, a fixed worker thread pool and a batched stream export, each with a limit and a failure or cancellation case. They also check that requests using the pool are answered when the application closes. They do not measure speed or memory.
+
 Both suites run as part of `npm test` with the repository's pinned dependencies.
 
 ## Seven skill workflows
