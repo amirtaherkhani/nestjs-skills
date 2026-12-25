@@ -11,7 +11,7 @@ description: 在 Claude Code、Codex 及兼容 Agent Skills 的工具中安装�
 
 ## 前提条件
 
-- Node.js 20 或更高版本，用于验证代码库和构建文档网站。
+- Node.js 22.12 或更高版本，用于验证代码库和构建文档网站。
 - Claude Code、Codex 或支持[开放的 Agent Skills 规范](https://agentskills.io/specification)的其他客户端。
 - 一个需要检查的 NestJS 代码库；本技能集专为 NestJS 项目设计。
 

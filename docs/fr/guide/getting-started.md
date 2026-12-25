@@ -11,7 +11,7 @@ description: Installer et utiliser NestJS Skills avec Claude Code, Codex et les 
 
 ## Prérequis
 
-- Node.js 20 ou version ultérieure pour valider le dépôt et construire le site de documentation.
+- Node.js 22.12 ou version ultérieure pour valider le dépôt et construire le site de documentation.
 - Claude Code, Codex ou un autre client compatible avec la [spécification Agent Skills](https://agentskills.io/specification).
 - Un dépôt NestJS à examiner : cette collection est conçue pour les projets NestJS.
 

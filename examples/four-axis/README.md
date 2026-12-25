@@ -1,6 +1,6 @@
 # Four-axis boundary examples
 
-Run from the repository root: npm run test:boundaries. The runner compiles these TypeScript sources with the pinned Nest 11.2.7 / TypeScript 5.9.3 dependencies and runs 16 deterministic tests.
+Run from the repository root: npm run test:boundaries. The runner compiles these TypeScript sources with the pinned Nest 12.7.6 / TypeScript 6.0.3 dependencies and runs 16 deterministic tests.
 
 | Focus | Sources | Healthy and negative controls |
 | --- | --- | --- |

@@ -4,6 +4,20 @@ User-visible changes to NestJS Skills are recorded here. The collection uses sem
 
 ## [Unreleased]
 
+## [2.10.0] - 2026-12-25
+
+### Changed
+
+- The runnable examples, their tests and new evaluation workspaces now use NestJS 12.7.6 and TypeScript 6.0.3, up from 11.2.7 and 5.9.3. They stay CommonJS and compile with `"module": "nodenext"` (#53).
+- Working in this repository now needs Node.js 22.12 or later, up from 20. Installing and using the skills is unaffected (#53).
+
+No skill changed, so the skill versions stay the same.
+
+### Verification limits
+
+- The examples and their tests needed no code change. 44 responses from the collection, boolean-query, module-boundary and slow-api applications were compared between 11.2.7 and 12.7.6 and were identical; for `slow-api` this covers failed upstream calls only.
+- The exact Node.js 22.12.0 floor was not run. Evaluation results recorded before this version used NestJS 11.2.7.
+
 ## [2.9.0] - 2026-12-22
 
 ### Added
