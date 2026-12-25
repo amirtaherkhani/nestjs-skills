@@ -1,12 +1,12 @@
 ---
 title: NestJS Skills
-description: NestJS Skills 是面向 Claude Code 和 Codex 的七个开源 Agent Skills 集合，提供 NestJS 工程、架构、代码审查和性能方面的指导。
+description: NestJS Skills 是面向 Claude Code 和 Codex 的八个开源 Agent Skills 集合，提供 NestJS 工程、架构、代码审查和性能方面的指导。
 layout: home
 
 hero:
   name: NestJS Skills
   text: 边界更清晰，决策更可靠。
-  tagline: 七个实用技能，帮助你理解项目、设计 NestJS 架构、改进代码并安全发布；每一步都强调用证据验证结果。
+  tagline: 八个实用技能，帮助你理解项目、设计 NestJS 架构、改进代码并安全发布；每一步都强调用证据验证结果。
   image:
     light: /brand/nestjs-skills-mark-light.svg
     dark: /brand/nestjs-skills-mark-dark.svg
@@ -51,11 +51,15 @@ features:
     details: 根据测量结果改进请求生命周期、错误契约、可观测性和扩展能力。
     link: /reference/features-performance/
     linkText: 阅读英文指南
+  - title: 升级路线图
+    details: 分阶段规划 NestJS 大版本升级，明确阻碍升级的包、检查方法和回滚方式。
+    link: /reference/upgrade-roadmap/
+    linkText: 阅读英文指南
 ---
 
 ## 什么是 NestJS Skills？
 
-NestJS Skills 是一个开源技能集，包含七个面向 Claude Code、Codex 等编程代理的 Agent Skills。它帮助代理理解 NestJS 代码库、进行有针对性的工程与架构修改、审查代码质量，并验证运行时行为。
+NestJS Skills 是一个开源技能集，包含八个面向 Claude Code、Codex 等编程代理的 Agent Skills。它帮助代理理解 NestJS 代码库、进行有针对性的工程与架构修改、审查代码质量，并验证运行时行为。
 
 ## 从哪里开始？
 

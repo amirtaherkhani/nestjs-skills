@@ -47,6 +47,12 @@ const skills = [
     route: 'features-performance',
     title: 'Features & Performance',
     description: 'NestJS lifecycle features, production readiness, performance diagnosis, and safe scaling.'
+  },
+  {
+    directory: 'nestjs-upgrade-roadmap',
+    route: 'upgrade-roadmap',
+    title: 'Upgrade Roadmap',
+    description: 'Read-only upgrade inventory, package version matrix, and staged NestJS major upgrade plans with rollback.'
   }
 ];
 

@@ -5,7 +5,7 @@ license: Apache-2.0
 compatibility: 'Requires Git, a NestJS repository, and a clear feature roadmap in docs/ or supplied by the user. Updating from a remote requires network access.'
 metadata:
   author: amirtaherkhani
-  version: '1.1.0'
+  version: '1.1.1'
 ---
 
 # NestJS Feature Audit
@@ -30,6 +30,7 @@ This skill owns safe target-branch preparation, roadmap traceability, status cla
 - `nestjs-professional-software-engineering`: implementation and verification.
 - `nestjs-code-audit`: read-only quality evidence and deduplicated reporting.
 - `nestjs-git-commit-pr-message`: authorized Git publication and CI follow-up.
+- `nestjs-upgrade-roadmap`: staged upgrade plans, package version matrix, and stage rollback.
 
 These are decision boundaries, not required dependencies. Retain domain ownership when handing work to another workflow.
 

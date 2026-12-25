@@ -4,7 +4,7 @@ layout: home
 hero:
   name: NestJS Skills
   text: Better boundaries. Better decisions.
-  tagline: Seven focused skills that implement, audit, and publish software with project-aware syntax, deliberate NestJS boundaries, safe runtime behavior, and evidence-backed verification.
+  tagline: Eight focused skills that implement, audit, and publish software with project-aware syntax, deliberate NestJS boundaries, safe runtime behavior, and evidence-backed verification.
   image:
     light: /brand/nestjs-skills-mark-light.svg
     dark: /brand/nestjs-skills-mark-dark.svg
@@ -63,13 +63,19 @@ features:
     details: Put behavior in the right lifecycle, design safe error contracts, ship immutable releases, operate from live evidence, and scale safely.
     link: /reference/features-performance/
     linkText: Read the skill
+  - icon: |
+      <svg class="fa-icon fa-stairs" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path fill="currentColor" d="M384 64c0-17.7 14.3-32 32-32l128 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-96 0 0 96c0 17.7-14.3 32-32 32l-96 0 0 96c0 17.7-14.3 32-32 32l-96 0 0 96c0 17.7-14.3 32-32 32L32 480c-17.7 0-32-14.3-32-32s14.3-32 32-32l96 0 0-96c0-17.7 14.3-32 32-32l96 0 0-96c0-17.7 14.3-32 32-32l96 0 0-96z"/></svg>
+    title: Upgrade Roadmap
+    details: Plan a NestJS major upgrade from installed versions and package blockers, in stages that each have a check and a way back.
+    link: /reference/upgrade-roadmap/
+    linkText: Read the skill
 ---
 
 <div class="home-content">
 
 ## What is NestJS Skills?
 
-NestJS Skills is an open-source collection of seven Agent Skills for coding agents such as Claude Code and Codex. The skills help agents understand NestJS projects, make focused engineering and architecture changes, audit code, and verify runtime behavior.
+NestJS Skills is an open-source collection of eight Agent Skills for coding agents such as Claude Code and Codex. The skills help agents understand NestJS projects, make focused engineering and architecture changes, audit code, and verify runtime behavior.
 
 ## Route work to the right skill
 
@@ -99,6 +105,10 @@ Use Professional Engineering to coordinate implementation and Git Publication af
   <a class="route-card" href="./guide/choose-a-skill#features--performance">
     <strong>Runtime behavior</strong>
     <span>Request lifecycle, error contracts, APIs, queues, caching, observability, bottlenecks, reliability, and scale.</span>
+  </a>
+  <a class="route-card" href="./guide/choose-a-skill#upgrade-roadmap">
+    <strong>Major upgrades</strong>
+    <span>Installed versions, package blockers, Node.js floors, stage order, done-criteria, and rollback.</span>
   </a>
 </div>
 

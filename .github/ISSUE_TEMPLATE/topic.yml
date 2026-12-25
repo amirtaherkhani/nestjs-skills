@@ -53,6 +53,7 @@ body:
         - nestjs-git-commit-pr-message
         - nestjs-oop-design-patterns
         - nestjs-professional-software-engineering
+        - nestjs-upgrade-roadmap
         - New skill
         - Not sure
     validations:

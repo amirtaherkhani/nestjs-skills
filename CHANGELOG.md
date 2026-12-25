@@ -4,6 +4,22 @@ User-visible changes to NestJS Skills are recorded here. The collection uses sem
 
 ## [Unreleased]
 
+## [2.12.0] - 2026-12-25
+
+### Added
+
+- `nestjs-upgrade-roadmap` `1.0.0`, the eighth skill. It plans a NestJS major upgrade: a read-only inventory, a package version matrix with peer ranges and Node.js floors, and stages with done-criteria, risks, rollback and a check command. It changes nothing in a project unless the user asks for a stage (#54).
+- Seven written evaluation scenarios for the new skill: plan only, incompatible package, one major at a time, implementation handoff, no lockfile, missing sibling skill, and a Node.js floor set by tools (#54).
+
+### Changed
+
+- Every existing skill names the new skill in its handoffs. Features and Performance keeps the NestJS 12 facts and running `nest upgrade`, and sends staged plans to the new skill (#54).
+- Updated Features and Performance to `1.9.0`, Architecture Principles and OOP Design Patterns to `1.3.1`, Code Audit and Feature Audit to `1.1.1`, Git Commit and Pull Request to `2.0.3`, and Professional Software Engineering to `2.2.1`.
+
+### Verification limits
+
+- The new scenarios have not been run through the evaluation runner, and no real application was upgraded with a roadmap from this skill.
+
 ## [2.11.0] - 2026-12-25
 
 ### Added

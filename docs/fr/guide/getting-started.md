@@ -7,7 +7,7 @@ description: Installer et utiliser NestJS Skills avec Claude Code, Codex et les 
 
 # Premiers pas
 
-<p class="doc-lede">Installez sept compétences Agent Skills pour l’ingénierie logicielle, la publication Git, l’architecture NestJS et les audits de code ou de fonctionnalités.</p>
+<p class="doc-lede">Installez huit compétences Agent Skills pour l’ingénierie logicielle, la publication Git, l’architecture NestJS et les audits de code ou de fonctionnalités.</p>
 
 ## Prérequis
 
@@ -51,6 +51,7 @@ Chaque skill couvre une partie du travail :
 - `nestjs-architecture-principles` : responsabilité des modules et frontières d’architecture.
 - `nestjs-oop-design-patterns` : responsabilités des objets, SOLID et modèles de conception.
 - `nestjs-features-performance` : cycle des requêtes, erreurs, performances et montée en charge.
+- `nestjs-upgrade-roadmap` : plan par étapes pour passer à une version majeure de NestJS, avec retour arrière.
 
 Les guides techniques complets, les concepts NestJS et les références de règles sont actuellement en anglais. Consultez le [guide de sélection](../../guide/choose-a-skill) et les [règles](../../rules/) pour trouver le bon parcours.
 

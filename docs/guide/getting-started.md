@@ -7,7 +7,7 @@ description: Install and use the NestJS Skills with Claude Code and Codex.
 
 # Getting started
 
-<p class="doc-lede">Install seven focused Agent Skills for project-aware implementation, safe Git publication, NestJS architecture and runtime decisions, and evidence-backed feature or codebase audits.</p>
+<p class="doc-lede">Install eight focused Agent Skills for project-aware implementation, safe Git publication, NestJS architecture and runtime decisions, and evidence-backed feature or codebase audits.</p>
 
 ## Requirements
 
@@ -90,7 +90,7 @@ Skillstore listings provide **Ask an Agent**, **CLI**, and **Manual** install ch
 See [public listings and posts](/guide/publications) for publication links and their current verification status.
 
 ::: tip Current release
-[`v2.11.0`](https://github.com/amirtaherkhani/nestjs-skills/releases/tag/v2.11.0) adds a guide and tested examples for choosing between bounded async calls, worker threads, child processes, streams and queues. The collection also includes NestJS 12 migration guidance in six skills, the 19 executable pattern examples, focused four-axis boundary checks, and documentation entry pages in five languages. See [examples and evaluation](/guide/examples-and-evaluation) for scope and verification limits.
+[`v2.12.0`](https://github.com/amirtaherkhani/nestjs-skills/releases/tag/v2.12.0) adds the `nestjs-upgrade-roadmap` skill, which plans a NestJS major upgrade in stages with a package version matrix and rollback. The collection also includes processing and concurrency examples, NestJS 12 migration guidance in six skills, the 19 executable pattern examples, focused four-axis boundary checks, and documentation entry pages in five languages. See [examples and evaluation](/guide/examples-and-evaluation) for scope and verification limits.
 :::
 
 ::: warning Version 2 migration
@@ -123,6 +123,7 @@ The other skill names are:
 - `nestjs-feature-audit`
 - `nestjs-oop-design-patterns`
 - `nestjs-features-performance`
+- `nestjs-upgrade-roadmap`
 
 ## Add client engineering rules
 

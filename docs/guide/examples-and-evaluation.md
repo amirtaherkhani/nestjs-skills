@@ -43,7 +43,7 @@ Run `npm run test:processing` for [11 processing checks](https://github.com/amir
 
 Both suites run as part of `npm test` with the repository's pinned dependencies.
 
-## Seven skill workflows
+## Eight skill workflows
 
 The runnable apps cover endpoint behavior, module boundaries, and measured performance. The catalog examples cover object collaboration and application contracts. Audit workflows use an evidence path and stop condition because their conclusions depend on the target repository.
 
@@ -55,9 +55,10 @@ The runnable apps cover endpoint behavior, module boundaries, and measured perfo
 | Features and Performance | Reduce repeated catalog calls for a quote endpoint. | Keep response order and failure behavior; compare call counts and record local elapsed time using the [slow API fixture](https://github.com/amirtaherkhani/nestjs-skills/blob/main/examples/README.md#slow-local-api). |
 | Code Audit | Audit only `src/payments`, without changing it. | Establish root and scope, run only safe evidence collection, and report verified findings with limitations. The walkthrough includes the repository-local collector invocation. |
 | Feature Audit | Compare refunds on `main` with its roadmap. | Require a concrete roadmap first, pin one revision, and trace every target item to evidence; stop without implementing gaps. |
+| Upgrade Roadmap | Plan the move of a payments API from NestJS 11 to 12. | Read installed versions and every Node.js runtime, settle blocked packages, and give each stage done-criteria, risks, rollback and a check; stop without changing the project. |
 | Git Commit and PR | Commit a verified documentation change locally. | Stage only named paths, inspect the staged patch and sensitive content, run relevant checks, and confirm the resulting local commit without pushing. |
 
-See the [seven workflow examples](https://github.com/amirtaherkhani/nestjs-skills/blob/main/examples/README.md#seven-skill-workflows) for the full evidence checklists and links to the corresponding skill instructions. Nest module semantics are documented in the official [Modules](https://docs.nestjs.com/modules) and [Providers](https://docs.nestjs.com/providers) guides; staging is described by the official [Git add reference](https://git-scm.com/docs/git-add).
+See the [eight workflow examples](https://github.com/amirtaherkhani/nestjs-skills/blob/main/examples/README.md#eight-skill-workflows) for the full evidence checklists and links to the corresponding skill instructions. Nest module semantics are documented in the official [Modules](https://docs.nestjs.com/modules) and [Providers](https://docs.nestjs.com/providers) guides; staging is described by the official [Git add reference](https://git-scm.com/docs/git-add).
 
 ## Fixture tests and agent tests answer different questions
 

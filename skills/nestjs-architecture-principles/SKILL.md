@@ -4,7 +4,7 @@ description: 'Designs and reviews NestJS application architecture using cohesive
 license: Apache-2.0
 metadata:
   author: amirtaherkhani
-  version: '1.3.0'
+  version: '1.3.1'
 ---
 
 # NestJS Architecture and Principles
@@ -29,6 +29,7 @@ This skill owns architecture level, capability/module APIs, dependency direction
 - `nestjs-code-audit`: read-only quality evidence and deduplicated reporting.
 - `nestjs-feature-audit`: branch-specific roadmap gate and feature reporting.
 - `nestjs-git-commit-pr-message`: authorized Git publication and CI follow-up.
+- `nestjs-upgrade-roadmap`: staged upgrade plans, package version matrix, and stage rollback.
 
 These are decision boundaries, not required dependencies. Retain domain ownership when handing work to another workflow.
 

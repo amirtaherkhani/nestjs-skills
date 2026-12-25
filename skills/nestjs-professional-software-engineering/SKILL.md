@@ -4,7 +4,7 @@ description: 'Designs, implements, refactors, debugs, reviews changes to, and ve
 license: Apache-2.0
 metadata:
   author: amirtaherkhani
-  version: '2.2.0'
+  version: '2.2.1'
 ---
 
 # Professional Software Engineering
@@ -29,6 +29,7 @@ This skill owns project inspection, minimal implementation, version-compatible s
 - `nestjs-code-audit`: read-only quality evidence and deduplicated reporting.
 - `nestjs-feature-audit`: branch-specific roadmap gate and feature reporting.
 - `nestjs-git-commit-pr-message`: authorized Git publication and CI follow-up.
+- `nestjs-upgrade-roadmap`: staged upgrade plans, package version matrix, and stage rollback.
 
 These are decision boundaries, not required dependencies. Retain domain ownership when handing work to another workflow.
 

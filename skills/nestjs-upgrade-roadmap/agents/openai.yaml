@@ -1,0 +1,7 @@
+interface:
+  display_name: "NestJS Upgrade Roadmap"
+  short_description: "Plan a NestJS major upgrade in safe stages"
+  default_prompt: "Plan the upgrade of this NestJS project to the requested major version. Read the project, build a package version matrix, and return a staged roadmap with done-criteria, risks, rollback and checks. Do not change any files."
+
+policy:
+  allow_implicit_invocation: true

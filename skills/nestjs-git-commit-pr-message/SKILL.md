@@ -5,7 +5,7 @@ license: Apache-2.0
 compatibility: 'Requires Git. GitHub operations require an authenticated GitHub connector or gh CLI; Jira linking requires a user-provided ticket key.'
 metadata:
   author: amirtaherkhani
-  version: '2.0.2'
+  version: '2.0.3'
   source: 'https://github.com/psenger/ai-agent-skills/tree/main/skills/git-commit-pr-message'
 ---
 
@@ -31,6 +31,7 @@ This skill owns intentional staging, sensitive-content checks, commit/PR wording
 - `nestjs-professional-software-engineering`: implementation and verification.
 - `nestjs-code-audit`: read-only quality evidence and deduplicated reporting.
 - `nestjs-feature-audit`: branch-specific roadmap gate and feature reporting.
+- `nestjs-upgrade-roadmap`: staged upgrade plans, package version matrix, and stage rollback.
 
 These are decision boundaries, not required dependencies. Retain domain ownership when handing work to another workflow.
 

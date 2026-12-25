@@ -7,7 +7,7 @@ description: 在 Claude Code、Codex 及兼容 Agent Skills 的工具中安装�
 
 # 快速开始
 
-<p class="doc-lede">安装七个 Agent Skills，用于理解项目、实现功能、安全发布 Git 更改，以及评估 NestJS 架构、代码和功能。</p>
+<p class="doc-lede">安装八个 Agent Skills，用于理解项目、实现功能、安全发布 Git 更改，以及评估 NestJS 架构、代码和功能。</p>
 
 ## 前提条件
 
@@ -51,6 +51,7 @@ npx skills add amirtaherkhani/nestjs-skills --list
 - `nestjs-architecture-principles`：模块所有权和架构边界。
 - `nestjs-oop-design-patterns`：对象职责、SOLID 和设计模式。
 - `nestjs-features-performance`：请求生命周期、错误契约、性能与扩展。
+- `nestjs-upgrade-roadmap`：NestJS 大版本升级的分阶段计划与回滚。
 
 完整技术指南、NestJS 概念和规则参考目前以英文提供。可查看[技能选择指南](../../guide/choose-a-skill)和[规则列表](../../rules/)来确定合适的方向。
 
