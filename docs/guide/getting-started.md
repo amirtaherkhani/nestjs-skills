@@ -90,7 +90,7 @@ Skillstore listings provide **Ask an Agent**, **CLI**, and **Manual** install ch
 See [public listings and posts](/guide/publications) for publication links and their current verification status.
 
 ::: tip Current release
-[`v2.12.1`](https://github.com/amirtaherkhani/nestjs-skills/releases/tag/v2.12.1) adds the missing card icons to the translated home pages and six missing guide links to the docs sidebar. The collection also includes the `nestjs-upgrade-roadmap` skill, processing and concurrency examples, NestJS 12 migration guidance in six skills, the 19 executable pattern examples, focused four-axis boundary checks, and documentation entry pages in five languages. See [examples and evaluation](/guide/examples-and-evaluation) for scope and verification limits.
+[`v2.12.2`](https://github.com/amirtaherkhani/nestjs-skills/releases/tag/v2.12.2) stops the home page text from running into the logo in mid-size windows. The collection also includes the `nestjs-upgrade-roadmap` skill, processing and concurrency examples, NestJS 12 migration guidance in six skills, the 19 executable pattern examples, focused four-axis boundary checks, and documentation entry pages in five languages. See [examples and evaluation](/guide/examples-and-evaluation) for scope and verification limits.
 :::
 
 ::: warning Version 2 migration
