@@ -43,6 +43,11 @@
     "supertest": "7.3.1",
     "typescript": "6.0.3",
     "vitepress": "1.6.4",
-    "vue": "3.5.40"
+    "vue": "3.5.48"
+  },
+  "overrides": {
+    "vitepress": {
+      "vite": "6.4.6"
+    }
   }
 }
