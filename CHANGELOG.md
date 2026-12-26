@@ -4,6 +4,16 @@ User-visible changes to NestJS Skills are recorded here. The collection uses sem
 
 ## [Unreleased]
 
+## [2.12.2] - 2026-12-26
+
+### Fixed
+
+- The heading and intro text on the docs home page no longer run into the logo in windows between 960 and 1151 px wide, in all five languages (#62).
+
+### Verification limits
+
+- The layout was checked in Chromium only, in a local build. Skill content and skill versions are unchanged.
+
 ## [2.12.1] - 2026-12-26
 
 ### Fixed

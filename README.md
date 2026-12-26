@@ -46,7 +46,7 @@ This repository contains **eight focused Agent Skills** for Claude Code, Codex, 
 Each skill owns a distinct engineering decision. Together they help an agent inspect the actual repository, choose the smallest safe design, resolve conflicting instructions before mutation, and verify outcomes with evidence.
 
 > [!TIP]
-> **Latest release:** [`v2.12.1`](https://github.com/amirtaherkhani/nestjs-skills/releases/tag/v2.12.1) adds the missing card icons to the translated home pages and six missing guide links to the docs sidebar. See the [changelog](CHANGELOG.md) for changes and verification limits.
+> **Latest release:** [`v2.12.2`](https://github.com/amirtaherkhani/nestjs-skills/releases/tag/v2.12.2) stops the home page text from running into the logo in mid-size windows. See the [changelog](CHANGELOG.md) for changes and verification limits.
 
 > [!IMPORTANT]
 > **Version 2 migration:** `professional-software-engineering` is now `nestjs-professional-software-engineering`, and `git-commit-pr-message` is now `nestjs-git-commit-pr-message`. Reinstall the renamed skills and update explicit commands so every skill in this NestJS collection uses the `nestjs-` prefix.

@@ -354,6 +354,14 @@ html[dir='rtl'] .VPNavBarExtra .menu {
   object-fit: contain;
 }
 
+/* The logo sits beside the text from 960px, but its column is too narrow for full-width text until 1152px. */
+@media (min-width: 960px) and (max-width: 1151px) {
+  .VPHomeHero .text,
+  .VPHomeHero .tagline {
+    max-width: 480px;
+  }
+}
+
 .VPButton {
   border-radius: 10px !important;
   font-weight: 700 !important;
