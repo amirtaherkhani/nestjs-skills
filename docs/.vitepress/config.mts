@@ -467,6 +467,7 @@ export default defineConfig({
         collapsed: false,
         items: [
           { text: 'Skill instructions', link: '/reference/professional-engineering/' },
+          { text: 'Project profile', link: '/reference/professional-engineering/references/project-profile-and-scaffolding' },
           { text: 'Syntax and idioms', link: '/reference/professional-engineering/references/syntax-and-idioms' },
           { text: 'Syntactic sugar', link: '/reference/professional-engineering/references/syntactic-sugar' },
           { text: 'Implementation verification', link: '/reference/professional-engineering/references/implementation-verification' }
@@ -511,6 +512,7 @@ export default defineConfig({
           { text: 'Architecture rules', link: '/reference/architecture/references/architecture-rules' },
           { text: 'Architecture ladder', link: '/reference/architecture/references/architecture-ladder' },
           { text: 'Module boundaries', link: '/reference/architecture/references/module-boundaries' },
+          { text: 'Module contracts', link: '/reference/architecture/references/module-contracts' },
           { text: 'Dependency injection', link: '/reference/architecture/references/dependency-injection' },
           { text: 'Database & ORM', link: '/reference/architecture/references/database-orm' },
           { text: 'Microservices', link: '/reference/architecture/references/microservices' },
@@ -537,6 +539,7 @@ export default defineConfig({
           { text: 'Skill instructions', link: '/reference/features-performance/' },
           { text: 'Feature selection', link: '/reference/features-performance/references/feature-selection' },
           { text: 'API & runtime', link: '/reference/features-performance/references/api-runtime' },
+          { text: 'Enhancer composition', link: '/reference/features-performance/references/enhancer-composition' },
           { text: 'Error handling', link: '/reference/features-performance/references/error-handling' },
           { text: 'Error taxonomy & contracts', link: '/reference/features-performance/references/error-taxonomy-contracts' },
           { text: 'Exception filters & transports', link: '/reference/features-performance/references/exception-filters-transports' },
@@ -545,12 +548,15 @@ export default defineConfig({
           { text: 'Testing', link: '/reference/features-performance/references/testing' },
           { text: 'API design', link: '/reference/features-performance/references/api-design' },
           { text: 'Performance diagnosis', link: '/reference/features-performance/references/performance-diagnosis' },
+          { text: 'Processing & concurrency', link: '/reference/features-performance/references/processing-concurrency' },
+          { text: 'Queue workers', link: '/reference/features-performance/references/queue-workers' },
           { text: 'Scaling & reliability', link: '/reference/features-performance/references/scaling-reliability' },
           { text: 'DevOps & deployment', link: '/reference/features-performance/references/devops-deployment' },
           { text: 'CI/CD & containers', link: '/reference/features-performance/references/ci-cd-containers' },
           { text: 'Kubernetes operations', link: '/reference/features-performance/references/kubernetes-operations' },
           { text: 'Observability & SRE', link: '/reference/features-performance/references/observability-sre' },
-          { text: 'Production readiness', link: '/reference/features-performance/references/production-readiness' }
+          { text: 'Production readiness', link: '/reference/features-performance/references/production-readiness' },
+          { text: 'NestJS 12 migration', link: '/reference/features-performance/references/nestjs-12-migration' }
         ]
       },
       {

@@ -4,6 +4,17 @@ User-visible changes to NestJS Skills are recorded here. The collection uses sem
 
 ## [Unreleased]
 
+## [2.12.1] - 2026-12-26
+
+### Fixed
+
+- The Persian, French, Japanese and Simplified Chinese home pages show the same eight card icons as the English home page (#60).
+- The docs sidebar links six guides it left out: Queue workers, NestJS 12 migration, Enhancer composition, Processing & concurrency, Module contracts and Project profile (#60).
+
+### Verification limits
+
+- The pages and links were checked in a local build, not on the live site. Skill content and skill versions are unchanged.
+
 ## [2.12.0] - 2026-12-25
 
 ### Added
