@@ -4,6 +4,19 @@ User-visible changes to NestJS Skills are recorded here. The collection uses sem
 
 ## [Unreleased]
 
+## [2.13.1] - 2026-12-30
+
+### Fixed
+
+- The install command on the docs home page is no longer cut off in windows between 960 and 1279 px wide, in all five languages (#66).
+- Persian pages: the sidebar, logo, page outline and footer of the guides stand on the correct side, the search word no longer touches its shortcut badge, and the line through the modules on the home page draws from right to left (#66).
+- Japanese titles break between phrases, not inside words. Browsers that do not know phrases keep each word whole where it fits (#66).
+- The Persian, Simplified Chinese and Japanese footers name the Apache 2.0 license, not MIT (#66).
+
+### Verification limits
+
+- The fixes were not checked in a real browser when this section was written. Skill content and skill versions are unchanged.
+
 ## [2.13.0] - 2026-12-30
 
 ### Added
