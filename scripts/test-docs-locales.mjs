@@ -203,6 +203,18 @@ assert.match(customCss, /html\[dir='rtl'\] \.VPNavBarExtra \.menu\s*\{\s*inset-i
 assert.match(customCss, /html\.motion\[dir='rtl'\] \.module-row:not\(\.is-seen\) \.signal-line[^{]*\{\s*clip-path:\s*inset\(-20% 0 -20% 100%\)/, 'the line through the modules should draw from the right in Persian');
 assert.match(customCss, /html\[lang='ja-JP'\] :is\([^{]*\.vp-doc :is\(h1, h2, h3\)[^{]*\{[^}]*word-break:\s*keep-all;\s*word-break:\s*auto-phrase;/, 'Japanese titles should break between phrases and keep words whole elsewhere');
 
+// A card title on a 360 px phone has room for nine full-width characters. A longer word needs a <wbr> at a word boundary.
+const japaneseHome = await readFile(join(repositoryRoot, 'docs', 'ja', 'index.md'), 'utf8');
+const japaneseCardTitles = [...japaneseHome.matchAll(/^    title: (.+)$/gm)].map((match) => match[1]);
+assert.equal(japaneseCardTitles.length, 8, 'the Japanese home page should have eight card titles');
+for (const title of japaneseCardTitles) {
+  for (const [word] of title.replaceAll('<wbr>', ' ').matchAll(/[\u30A0-\u30FF]+/g)) {
+    assert.ok(word.length <= 9, `the Japanese card title word ${word} is too wide for its card`);
+  }
+}
+assert.match(builtPages.get('/ja/'), /ソフトウェア<wbr>エンジニアリング/, 'the word boundary should reach the built page');
+assert.match(customCss, /html\[lang='ja-JP'\] \.vp-doc \.part h2 \{ font-size: clamp\(34px, 3\.6vw, 44px\); \}/, 'Japanese section headings should leave room for their longest word');
+
 // The default theme has no right-to-left layout of its own, so every rule that places a part must be mirrored.
 for (const [selector, declaration] of [
   ['.VPSidebar', 'right: 0; left: auto;'],

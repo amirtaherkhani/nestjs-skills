@@ -4,6 +4,16 @@ User-visible changes to NestJS Skills are recorded here. The collection uses sem
 
 ## [Unreleased]
 
+## [2.13.2] - 2026-12-30
+
+### Fixed
+
+- Two long titles on the Japanese home page break between words in narrow windows, not inside a word (#68).
+
+### Verification limits
+
+- The fix was not checked in a real browser when this section was written. Skill content and skill versions are unchanged.
+
 ## [2.13.1] - 2026-12-30
 
 ### Fixed

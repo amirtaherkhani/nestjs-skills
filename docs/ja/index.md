@@ -37,7 +37,7 @@ features:
       width: 800
       height: 520
       wrap: true
-    title: ソフトウェアエンジニアリング
+    title: ソフトウェア<wbr>エンジニアリング
     details: プロジェクトを理解し、適切な構文を選び、必要最小限の一貫した変更を検証します。
     link: /reference/professional-engineering/
   - icon:
