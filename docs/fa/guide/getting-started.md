@@ -3,7 +3,7 @@ title: شروع به کار | NestJS Skills
 description: روش نصب و استفاده از NestJS Skills در Claude Code و Codex.
 ---
 
-<p class="doc-kicker">راهنما · ۵ دقیقه</p>
+<p class="doc-kicker is-guide">راهنما · ۵ دقیقه</p>
 
 # شروع به کار
 

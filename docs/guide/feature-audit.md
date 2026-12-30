@@ -3,7 +3,7 @@ title: Feature Audit Workflow
 description: Validate one NestJS feature against its documented roadmap on a stable Git branch.
 ---
 
-<p class="doc-kicker">Guide · Feature roadmap validation</p>
+<p class="doc-kicker is-guide">Guide · Feature roadmap validation</p>
 
 # Audit a feature against its roadmap
 

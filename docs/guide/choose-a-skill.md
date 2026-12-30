@@ -3,7 +3,7 @@ title: Choose a Skill
 description: Route implementation, Git publication, three NestJS domain skills, upgrade planning, and feature or code audits without conflicting ownership.
 ---
 
-<p class="doc-kicker">Guide · Skill routing</p>
+<p class="doc-kicker is-guide">Guide · Skill routing</p>
 
 # Choose a skill
 

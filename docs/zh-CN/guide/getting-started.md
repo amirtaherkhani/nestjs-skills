@@ -3,7 +3,7 @@ title: 快速开始 | NestJS Skills
 description: 在 Claude Code、Codex 及兼容 Agent Skills 的工具中安装和使用 NestJS 技能。
 ---
 
-<p class="doc-kicker">指南 · 5 分钟</p>
+<p class="doc-kicker is-guide">指南 · 5 分钟</p>
 
 # 快速开始
 

@@ -3,7 +3,7 @@ title: Premiers pas | NestJS Skills
 description: Installer et utiliser NestJS Skills avec Claude Code, Codex et les outils compatibles avec Agent Skills.
 ---
 
-<p class="doc-kicker">Guide · 5 minutes</p>
+<p class="doc-kicker is-guide">Guide · 5 minutes</p>
 
 # Premiers pas
 

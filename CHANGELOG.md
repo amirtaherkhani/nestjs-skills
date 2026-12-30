@@ -4,6 +4,24 @@ User-visible changes to NestJS Skills are recorded here. The collection uses sem
 
 ## [Unreleased]
 
+## [2.13.0] - 2026-12-30
+
+### Added
+
+- A drawing for each of the eight skills: on its home page card, as a banner on its reference page and in its own share image (#64).
+- Quiet motion on the home page, with a button that stops it and remembers the choice. Nothing moves for readers who ask for less motion, and every page is complete without scripts (#64).
+
+### Changed
+
+- The documentation site has a new design in all five languages, light and dark: paper colors, new typefaces served by the site itself, and a new home page layout (#64).
+- The logo is a painted NS mark on a pale circle. The logo files keep their names, so existing links to them show the new mark (#64).
+- The site-wide share image no longer names a number of skills (#64).
+- Home page cards are one link as a whole, without a separate link line (#64).
+
+### Verification limits
+
+- The layout and the motion were not checked in a real browser when this section was written. Skill content and skill versions are unchanged.
+
 ## [2.12.2] - 2026-12-26
 
 ### Fixed
