@@ -1,6 +1,6 @@
 {
   "name": "nestjs-skills",
-  "version": "2.13.2",
+  "version": "2.13.3",
   "private": true,
   "description": "Eight Agent Skills for NestJS implementation, architecture, OOP, code and feature audits, runtime performance, upgrade planning, and safe Git publication.",
   "license": "Apache-2.0",
@@ -9,7 +9,6 @@
     "docs:dev": "npm run docs:sync && vitepress dev docs",
     "docs:build": "npm run docs:sync && vitepress build docs",
     "docs:preview": "vitepress preview docs",
-    "preview:gif": "node scripts/generate-readme-preview.mjs",
     "validate": "node scripts/validate-skills.mjs",
     "test:audit": "node scripts/test-code-audit.mjs",
     "test:issue-sync": "node scripts/test-issue-sync.mjs",

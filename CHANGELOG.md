@@ -4,6 +4,21 @@ User-visible changes to NestJS Skills are recorded here. The collection uses sem
 
 ## [Unreleased]
 
+## [2.13.3] - 2026-12-30
+
+### Changed
+
+- The README has the look of the documentation site: a new cover for light and dark mode, a card with its own drawing for each skill, one picture of the order the skills work in, and headings without emoji. Install commands and marketplace links are unchanged (#70).
+- The runnable examples in the README are a table, and the version 2 rename note is folded under "Quick start" (#70).
+
+### Removed
+
+- The animated terminal preview in the README, with the script and the `npm run preview:gif` command that made it (#70).
+
+### Verification limits
+
+- The README was not checked on a real phone. Skill content and skill versions are unchanged.
+
 ## [2.13.2] - 2026-12-30
 
 ### Fixed
