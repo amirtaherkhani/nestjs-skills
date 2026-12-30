@@ -118,6 +118,9 @@ html[dir='rtl'] { --ns-title-weight: 600; }
 /* No Japanese or Chinese web font is loaded: titles use the reader's own sans. */
 html[lang='ja-JP'], html[lang='zh-CN'] { --ns-title: var(--vp-font-family-base); --ns-title-weight: 600; }
 
+/* Japanese titles break between phrases. Browsers without auto-phrase keep words whole, and split one only when it is wider than the line. */
+html[lang='ja-JP'] :is(.VPHomeHero .text, .VPFeature .title, .vp-doc :is(h1, h2, h3), .custom-block-title, .route-card strong) { overflow-wrap: anywhere; word-break: keep-all; word-break: auto-phrase; }
+
 html { scroll-behavior: smooth; }
 ::selection { color: var(--vp-c-text-1); background: var(--ns-lead-soft); }
 :focus-visible { outline: 2px solid var(--ns-focus); outline-offset: 2px; border-radius: 4px; }
@@ -300,7 +303,11 @@ html[dir='rtl'] .vp-doc .route-card::before { transform-origin: 94% 72%; }
   .part-route .part-head { position: sticky; top: 104px; align-self: start; }
   .sequence { grid-column: 1 / -1; }
   .vp-doc .sequence .custom-block.tip { width: 620px; margin: -44px 40px 0; padding: 26px 30px 28px; }
-  .install-strip { grid-template-columns: minmax(0, 1fr) minmax(300px, 1fr); margin-top: 120px; gap: 24px 56px; padding: 56px 48px; }
+  .install-strip { margin-top: 120px; gap: 24px 56px; padding: 56px 48px; }
+}
+/* Two columns only where half the panel holds the whole command. */
+@media (min-width: 1280px) {
+  .install-strip { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 }
 html[dir='rtl'] .vp-doc .part h2, html[dir='rtl'] .vp-doc .install-strip h2 { font-size: 32px; line-height: 1.5; }
 html[dir='rtl'] .vp-doc .sequence .custom-block.tip p { line-height: 1.9; }
@@ -352,6 +359,54 @@ html[dir='rtl'] .vp-doc :is(th, td) { padding: 12px 0 12px 16px; }
 html[dir='rtl'] .vp-doc :not(pre) > code { direction: ltr; white-space: normal; overflow-wrap: anywhere; unicode-bidi: isolate; }
 html[dir='rtl'] .vp-doc div[class*='language-'] { direction: ltr; text-align: left; unicode-bidi: isolate; }
 
+/* The default theme places its layout by left and right only, so right-to-left pages mirror it here, rule by rule. */
+html[dir='rtl'] .VPSidebar { right: 0; left: auto; }
+html[dir='rtl'] .VPSidebarItem .indicator { right: -17px; left: auto; }
+html[dir='rtl'] .VPSidebarItem .caret { margin-right: 0; margin-left: -7px; }
+html[dir='rtl'] .VPSidebarItem.collapsed .caret-icon { transform: rotate(180deg); }
+html[dir='rtl'] .VPSidebarItem:not(.level-0) .items { border-right: 1px solid var(--vp-c-divider); border-left: 0; padding-right: 16px; padding-left: 0; }
+html[dir='rtl'] .VPNavBar .content-body > .social-links { margin-right: 0; margin-left: -8px; }
+html[dir='rtl'] .VPNavBar .content-body > .appearance::before { margin-right: 8px; margin-left: 16px; }
+html[dir='rtl'] .VPNavBar .content-body > .social-links::before { margin-right: 16px; margin-left: 8px; }
+html[dir='rtl'] .VPNavBarExtra { margin-right: 0; margin-left: -12px; }
+html[dir='rtl'] .VPLocalNav .menu-icon { margin-right: 0; margin-left: 8px; }
+html[dir='rtl'] .VPLocalNavOutlineDropdown button > .icon { margin-right: 2px; margin-left: 0; }
+html[dir='rtl'] .VPLocalNavOutlineDropdown button:not(.open) > .icon { transform: rotate(180deg); }
+html[dir='rtl'] .VPDoc .aside { padding-right: 32px; padding-left: 0; }
+html[dir='rtl'] .VPDocAsideOutline .content { border-right: 1px solid var(--vp-c-divider); border-left: 0; padding-right: 16px; padding-left: 0; }
+html[dir='rtl'] .VPDocAsideOutline .outline-marker { right: -1px; left: auto; }
+html[dir='rtl'] .outline-link.nested { padding-right: 13px; padding-left: 16px; }
+html[dir='rtl'] .VPDocFooter .edit-link-icon { margin-right: 0; margin-left: 8px; }
+html[dir='rtl'] .VPDocFooter .pager-link.next { margin-right: auto; margin-left: 0; text-align: left; }
+html[dir='rtl'] .vp-doc :is(ul, ol) { padding-right: 1.25rem; padding-left: 0; }
+html[dir='rtl'] .vp-doc blockquote { border-right: 2px solid var(--vp-c-divider); border-left: 0; padding-right: 16px; padding-left: 0; }
+html[dir='rtl'] .vp-doc a:not(.no-icon)::after { margin-right: 4px; margin-left: 0; }
+html[dir='rtl'] .vp-doc .header-anchor { right: 0; left: auto; margin-right: -0.87em; margin-left: 0; }
+@media (max-width: 767px) { html[dir='rtl'] .VPNavBar .wrapper { padding: 0 24px 0 8px; } }
+@media (max-width: 959px) { html[dir='rtl'] .VPSidebar:not(.open) { transform: translateX(100%); } }
+@media (min-width: 768px) {
+  html[dir='rtl'] .VPNavBarSearch { padding-right: 24px; padding-left: 0; }
+  html[dir='rtl'] .DocSearch-Button { padding: 0 12px 0 10px; }
+  html[dir='rtl'] .DocSearch-Button .DocSearch-Search-Icon { margin-right: 0; margin-left: 8px; }
+  html[dir='rtl'] .DocSearch-Button .DocSearch-Button-Placeholder { padding: 0 0 0 16px; }
+}
+@media (min-width: 960px) {
+  html[dir='rtl'] .VPNavBarSearch { padding-right: 32px; }
+  html[dir='rtl'] .VPNavBar.has-sidebar .container > .title { right: 0; left: auto; }
+  html[dir='rtl'] .VPNavBar.has-sidebar .container > .content { padding-right: var(--vp-sidebar-width); padding-left: 32px; }
+  html[dir='rtl'] .VPNavBar.has-sidebar .divider { padding-right: var(--vp-sidebar-width); padding-left: 0; }
+  html[dir='rtl'] .VPContent.has-sidebar { padding-right: var(--vp-sidebar-width); padding-left: 0; }
+  html[dir='rtl'] .VPLocalNav.has-sidebar { padding-right: var(--vp-sidebar-width); padding-left: 0; }
+  html[dir='rtl'] .VPLocalNavOutlineDropdown .items { right: calc(var(--vp-sidebar-width) + 32px); left: auto; }
+}
+@media (min-width: 1440px) {
+  html[dir='rtl'] { --ns-side: calc((100vw - var(--vp-layout-max-width)) / 2); }
+  html[dir='rtl'] .VPSidebar, html[dir='rtl'] .VPNavBar.has-sidebar .container > .title { padding-right: max(32px, calc((100% - (var(--vp-layout-max-width) - 64px)) / 2)); padding-left: 32px; }
+  html[dir='rtl'] .VPNavBar.has-sidebar .container > .content { padding-right: calc(var(--ns-side) + var(--vp-sidebar-width)); padding-left: calc(var(--ns-side) + 32px); }
+  html[dir='rtl'] .VPNavBar.has-sidebar .divider { padding-right: calc(var(--ns-side) + var(--vp-sidebar-width)); }
+  html[dir='rtl'] .VPContent.has-sidebar { padding-right: calc(var(--ns-side) + var(--vp-sidebar-width)); padding-left: var(--ns-side); }
+}
+
 /* Rules list: a tile per rule, coloured and patterned like the skill that owns it */
 .rules-reference { display: grid; margin: 32px 0 56px; }
 .vp-doc .rule-row { --tile: #b9b9b3 url('/art/wall-links-paper.svg'); display: grid; padding: 10px 0; color: var(--vp-c-text-1); font-weight: 400; text-decoration: none; grid-template-columns: 88px minmax(0, 1fr) auto; gap: 24px; align-items: center; transition: opacity 0.2s; }
@@ -378,9 +433,10 @@ html[dir='rtl'] .vp-doc div[class*='language-'] { direction: ltr; text-align: le
 .motion .module-row .signal-line, .motion .part-model::before, .motion .sequence-picture::after { clip-path: inset(-20% 0 -20% 0); transition: clip-path 1.6s var(--ns-draw); }
 .motion .sequence-picture::after { transition-duration: 2.4s; }
 .motion .module-row:not(.is-seen) .signal-line, .motion .part-model:not(.is-seen)::before, .motion .sequence-picture:not(.is-seen)::after { clip-path: inset(-20% 100% -20% 0); }
-html.motion[dir='rtl'] .part-model:not(.is-seen)::before { clip-path: inset(-20% 0 -20% 100%); }
+html.motion[dir='rtl'] .module-row:not(.is-seen) .signal-line, html.motion[dir='rtl'] .part-model:not(.is-seen)::before { clip-path: inset(-20% 0 -20% 100%); }
 .module { transform-box: fill-box; transform-origin: 50% 100%; }
 .motion .module-row.is-seen .module { animation: ns-pass 0.9s ease-in-out calc(0.25s + var(--i) * 0.13s) both; }
+html.motion[dir='rtl'] .module-row.is-seen .is-wide .module { animation-delay: calc(0.25s + (8 - var(--i)) * 0.13s); }
 .motion .module-row.is-seen .module { transition: translate 0.4s var(--ns-draw); }
 .motion .module-row.is-seen .module:hover { translate: 0 -5px; }
 .motion .install-strip .wall { animation: ns-drift 24s ease-in-out infinite alternate paused; }

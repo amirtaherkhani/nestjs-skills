@@ -108,17 +108,17 @@ const socialLinks = [
   height: 20px;
 }
 
-/* Follow VitePress's sidebar position, including in RTL document layouts. */
+/* Follow the sidebar, which stands at the start of the line: left, or right on right-to-left pages. */
 @media (min-width: 960px) {
   .site-footer.has-sidebar {
-    margin-left: var(--vp-sidebar-width);
+    margin-inline-start: var(--vp-sidebar-width);
   }
 }
 
 @media (min-width: 1440px) {
   .site-footer.has-sidebar {
-    margin-left: calc((100vw - var(--vp-layout-max-width)) / 2 + var(--vp-sidebar-width));
-    padding-right: calc((100vw - var(--vp-layout-max-width)) / 2 + 24px);
+    margin-inline-start: calc((100vw - var(--vp-layout-max-width)) / 2 + var(--vp-sidebar-width));
+    padding-inline-end: calc((100vw - var(--vp-layout-max-width)) / 2 + 24px);
   }
 }
 </style>

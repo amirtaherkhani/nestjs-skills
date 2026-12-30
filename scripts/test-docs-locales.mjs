@@ -200,6 +200,36 @@ assert.match(customCss, /html\[dir='rtl'\] \.vp-doc :not\(pre\) > code\s*\{\s*di
 assert.match(customCss, /html\[dir='rtl'\] \.VPContent\s*\{\s*overflow-x:\s*clip;/, 'Persian document content should not create page-level horizontal scrolling');
 assert.match(customCss, /html\[dir='rtl'\] \.vp-doc div\[class\*='language-'\]\s*\{\s*direction:\s*ltr;\s*text-align:\s*left;\s*unicode-bidi:\s*isolate;/, 'Persian guide code blocks should remain left-to-right');
 assert.match(customCss, /html\[dir='rtl'\] \.VPNavBarExtra \.menu\s*\{\s*inset-inline-start:\s*auto;\s*inset-inline-end:\s*0;/, 'RTL extra-navigation menus should anchor to their left edge to stay within the viewport');
+assert.match(customCss, /html\.motion\[dir='rtl'\] \.module-row:not\(\.is-seen\) \.signal-line[^{]*\{\s*clip-path:\s*inset\(-20% 0 -20% 100%\)/, 'the line through the modules should draw from the right in Persian');
+assert.match(customCss, /html\[lang='ja-JP'\] :is\([^{]*\.vp-doc :is\(h1, h2, h3\)[^{]*\{[^}]*word-break:\s*keep-all;\s*word-break:\s*auto-phrase;/, 'Japanese titles should break between phrases and keep words whole elsewhere');
+
+// The default theme has no right-to-left layout of its own, so every rule that places a part must be mirrored.
+for (const [selector, declaration] of [
+  ['.VPSidebar', 'right: 0; left: auto;'],
+  ['.VPNavBar.has-sidebar .container > .title', 'right: 0; left: auto;'],
+  ['.VPNavBar.has-sidebar .container > .content', 'padding-right: var(--vp-sidebar-width);'],
+  ['.VPContent.has-sidebar', 'padding-right: var(--vp-sidebar-width);'],
+  ['.VPLocalNav.has-sidebar', 'padding-right: var(--vp-sidebar-width);'],
+  ['.VPDocAsideOutline .content', 'border-right: 1px solid var(--vp-c-divider);'],
+  ['.DocSearch-Button .DocSearch-Button-Placeholder', 'padding: 0 0 0 16px;']
+]) {
+  assert.ok(customCss.includes(`html[dir='rtl'] ${selector} { ${declaration}`), `Persian pages should mirror ${selector}`);
+}
+const siteFooter = await readFile(join(repositoryRoot, 'docs', '.vitepress', 'theme', 'SiteFooter.vue'), 'utf8');
+assert.match(siteFooter, /\.has-sidebar\s*\{\s*margin-inline-start:/, 'the footer should follow the sidebar in both directions');
+assert.doesNotMatch(siteFooter, /(?:margin|padding)-(?:left|right):/, 'the footer should not be placed by left and right');
+
+const installColumns = customCss.match(/@media \(min-width: (\d+)px\) \{\s*\.install-strip \{ grid-template-columns: minmax\(0, 1fr\) minmax\(0, 1fr\)/);
+assert.ok(Number(installColumns?.[1]) >= 1280, 'the install panel should keep one column until half of it holds the whole command');
+assert.equal((customCss.match(/\.install-strip \{[^}]*grid-template-columns: (?!minmax\(0, 1fr\);)/g) ?? []).length, 1, 'no narrower window should split the install panel');
+
+const license = JSON.parse(await readFile(join(repositoryRoot, 'package.json'), 'utf8')).license;
+assert.equal(license, 'Apache-2.0');
+for (const [route, html] of builtPages) {
+  const footer = html.match(/<footer class="site-footer[\s\S]*?<\/footer>/)?.[0] ?? '';
+  assert.match(footer, /Apache (?:License )?2\.0/, `${route} footer should name the license of the project`);
+  assert.doesNotMatch(footer, /\bMIT\b/, `${route} footer should not name another license`);
+}
 assert.match(layoutComponent, /watchEffect\(\(\) =>\s*\{\s*syncDocumentLocale\(document\.documentElement,\s*\{\s*lang:\s*lang\.value,\s*dir:\s*dir\.value\s*\}\);/, 'document language and direction should follow SPA locale changes reactively');
 assert.match(localeSwitcherComponent, /watch\(links,\s*\(\) =>\s*\{\s*if \(root\.value\?\.open\) root\.value\.open = false;/, 'language route changes should close the locale selector');
 

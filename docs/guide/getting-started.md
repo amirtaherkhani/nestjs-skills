@@ -90,7 +90,7 @@ Skillstore listings provide **Ask an Agent**, **CLI**, and **Manual** install ch
 See [public listings and posts](/guide/publications) for publication links and their current verification status.
 
 ::: tip Current release
-[`v2.13.0`](https://github.com/amirtaherkhani/nestjs-skills/releases/tag/v2.13.0) gives the documentation site, the logo and the share images one new design. The collection also includes the `nestjs-upgrade-roadmap` skill, processing and concurrency examples, NestJS 12 migration guidance in six skills, the 19 executable pattern examples, focused four-axis boundary checks, and documentation entry pages in five languages. See [examples and evaluation](/guide/examples-and-evaluation) for scope and verification limits.
+[`v2.13.1`](https://github.com/amirtaherkhani/nestjs-skills/releases/tag/v2.13.1) fixes five display flaws of the new documentation site, most of them on its Persian and Japanese pages. The collection also includes the `nestjs-upgrade-roadmap` skill, processing and concurrency examples, NestJS 12 migration guidance in six skills, the 19 executable pattern examples, focused four-axis boundary checks, and documentation entry pages in five languages. See [examples and evaluation](/guide/examples-and-evaluation) for scope and verification limits.
 :::
 
 ::: warning Version 2 migration

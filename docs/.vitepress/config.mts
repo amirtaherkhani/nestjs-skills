@@ -206,7 +206,7 @@ export default defineConfig({
         },
         footer: {
           message: 'راهنمای متن‌باز برای مهندسی سنجیدهٔ NestJS.',
-          copyright: 'منتشرشده تحت مجوز MIT.'
+          copyright: 'منتشرشده تحت مجوز Apache 2.0.'
         },
         editLink: {
           pattern: `${github}/edit/main/docs/:path`,
@@ -288,7 +288,7 @@ export default defineConfig({
         outline: { level: [2, 3], label: '本页内容' },
         lastUpdated: { text: '最后更新', formatOptions: { dateStyle: 'medium' } },
         docFooter: { prev: '上一页', next: '下一页' },
-        footer: { message: '为严谨的 NestJS 工程实践提供开源指南。', copyright: '采用 MIT 许可证发布。' },
+        footer: { message: '为严谨的 NestJS 工程实践提供开源指南。', copyright: '采用 Apache 2.0 许可证发布。' },
         editLink: { pattern: `${github}/edit/main/docs/:path`, text: '在 GitHub 上编辑此页' }
       }
     },
@@ -327,7 +327,7 @@ export default defineConfig({
         outline: { level: [2, 3], label: 'このページの内容' },
         lastUpdated: { text: '更新日', formatOptions: { dateStyle: 'medium' } },
         docFooter: { prev: '前へ', next: '次へ' },
-        footer: { message: '丁寧な NestJS 開発のためのオープンソースガイド。', copyright: 'MIT ライセンスで公開しています。' },
+        footer: { message: '丁寧な NestJS 開発のためのオープンソースガイド。', copyright: 'Apache 2.0 ライセンスで公開しています。' },
         editLink: { pattern: `${github}/edit/main/docs/:path`, text: 'GitHub でこのページを編集' }
       }
     }
