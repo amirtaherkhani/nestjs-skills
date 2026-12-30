@@ -157,9 +157,9 @@ Each link opens a published collection or skill listing. The marketplaces have d
 
 | Marketplace | Listing and install path |
 | --- | --- |
-| <a href="https://www.skills.sh/amirtaherkhani/nestjs-skills"><img src="docs/assets/marketplaces/skills-sh.png" width="28" alt=""> <strong>Skills.sh</strong></a> | Browse the NestJS Skills collection. Install with the Skills CLI command above, or choose one skill with `--skill`. |
-| <a href="https://www.agensi.io/skills/nestjs-skills-professional-software-engineering"><img src="docs/assets/marketplaces/agensi.png" width="28" alt=""> <strong>Agensi.io</strong></a> | Browse individual skill listings. Select **Download Free** on a listing, then follow its agent-specific folder instructions. |
-| <a href="https://skillstore.io/skills/amirtaherkhani-nestjs-professional-software-engineering"><img src="docs/assets/marketplaces/skillstore.svg" width="28" alt=""> <strong>Skillstore</strong></a> | Browse individual skill listings. Use the listing’s **Ask an Agent**, **CLI**, or **Manual** install choice and follow its instructions. |
+| <a href="https://www.skills.sh/amirtaherkhani/nestjs-skills"><img src="docs/assets/marketplaces/skills-sh.png" width="28" alt=""><br><strong>Skills.sh</strong></a> | Browse the NestJS Skills collection. Install with the Skills CLI command above, or choose one skill with `--skill`. |
+| <a href="https://www.agensi.io/skills/nestjs-skills-professional-software-engineering"><img src="docs/assets/marketplaces/agensi.png" width="28" alt=""><br><strong>Agensi.io</strong></a> | Browse individual skill listings. Select **Download Free** on a listing, then follow its agent-specific folder instructions. |
+| <a href="https://skillstore.io/skills/amirtaherkhani-nestjs-professional-software-engineering"><img src="docs/assets/marketplaces/skillstore.svg" width="28" alt=""><br><strong>Skillstore</strong></a> | Browse individual skill listings. Use the listing’s **Ask an Agent**, **CLI**, or **Manual** install choice and follow its instructions. |
 
 See [public listings and posts](docs/guide/publications.md) for publication links and their verification status.
 
