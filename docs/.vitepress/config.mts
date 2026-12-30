@@ -8,11 +8,11 @@ const frenchDescription = 'Documentation en français pour installer et utiliser
 const chineseDescription = 'NestJS Skills 中文指南：了解如何安装并使用 Claude Code 和 Codex 的 NestJS 技能。';
 const japaneseDescription = 'Claude Code と Codex で NestJS Skills をインストールして使うための日本語ガイドです。';
 const localeSeo = {
-  root: { hreflang: 'en', lang: 'en-US', ogLocale: 'en_US', description: englishDescription, imageAlt: 'NestJS Skills red N and charcoal S logo.' },
-  fa: { hreflang: 'fa', lang: 'fa-IR', ogLocale: 'fa_IR', description: persianDescription, imageAlt: 'نشان NestJS Skills برای توسعه و معماری نرم‌افزار.' },
-  fr: { hreflang: 'fr', lang: 'fr-FR', ogLocale: 'fr_FR', description: frenchDescription, imageAlt: 'Logo NestJS Skills avec un N rouge et un S anthracite.' },
-  'zh-CN': { hreflang: 'zh-CN', lang: 'zh-CN', ogLocale: 'zh_CN', description: chineseDescription, imageAlt: 'NestJS Skills 标志：红色 N 和深灰色 S。' },
-  ja: { hreflang: 'ja', lang: 'ja-JP', ogLocale: 'ja_JP', description: japaneseDescription, imageAlt: '赤い N とチャコール色の S を使った NestJS Skills ロゴ。' }
+  root: { hreflang: 'en', lang: 'en-US', ogLocale: 'en_US', description: englishDescription, imageAlt: 'NestJS Skills logo and the words “Better boundaries, better decisions” beside a drawing of three connected modules.' },
+  fa: { hreflang: 'fa', lang: 'fa-IR', ogLocale: 'fa_IR', description: persianDescription, imageAlt: 'نشان NestJS Skills و جملهٔ «Better boundaries, better decisions» کنار نقاشی سه ماژول متصل.' },
+  fr: { hreflang: 'fr', lang: 'fr-FR', ogLocale: 'fr_FR', description: frenchDescription, imageAlt: 'Logo NestJS Skills et la phrase « Better boundaries, better decisions » à côté d’un dessin de trois modules reliés.' },
+  'zh-CN': { hreflang: 'zh-CN', lang: 'zh-CN', ogLocale: 'zh_CN', description: chineseDescription, imageAlt: 'NestJS Skills 标志和文字“Better boundaries, better decisions”，旁边是三个相连模块的图画。' },
+  ja: { hreflang: 'ja', lang: 'ja-JP', ogLocale: 'ja_JP', description: japaneseDescription, imageAlt: 'NestJS Skills のロゴと「Better boundaries, better decisions」の文字。横につながった 3 つのモジュールの絵があります。' }
 } as const;
 const pairedRoutes = [
   {
@@ -124,14 +124,14 @@ export default defineConfig({
     }
   },
   head: [
-    ['link', { rel: 'icon', type: 'image/svg+xml', media: '(prefers-color-scheme: light)', href: '/nestjs-skills/brand/nestjs-skills-icon-light.svg' }],
-    ['link', { rel: 'icon', type: 'image/svg+xml', media: '(prefers-color-scheme: dark)', href: '/nestjs-skills/brand/nestjs-skills-icon-dark.svg' }],
+    ['link', { rel: 'icon', type: 'image/svg+xml', media: '(prefers-color-scheme: light)', href: '/nestjs-skills/brand/nestjs-skills-icon-small-light.svg' }],
+    ['link', { rel: 'icon', type: 'image/svg+xml', media: '(prefers-color-scheme: dark)', href: '/nestjs-skills/brand/nestjs-skills-icon-small-dark.svg' }],
     ['link', { rel: 'icon', type: 'image/png', sizes: '32x32', media: '(prefers-color-scheme: light)', href: '/nestjs-skills/brand/nestjs-skills-icon-light-32.png' }],
     ['link', { rel: 'icon', type: 'image/png', sizes: '32x32', media: '(prefers-color-scheme: dark)', href: '/nestjs-skills/brand/nestjs-skills-icon-dark-32.png' }],
     ['link', { rel: 'apple-touch-icon', sizes: '180x180', media: '(prefers-color-scheme: light)', href: '/nestjs-skills/brand/nestjs-skills-icon-light-180.png' }],
     ['link', { rel: 'apple-touch-icon', sizes: '180x180', media: '(prefers-color-scheme: dark)', href: '/nestjs-skills/brand/nestjs-skills-icon-dark-180.png' }],
-    ['meta', { name: 'theme-color', media: '(prefers-color-scheme: light)', content: '#FCFBF9' }],
-    ['meta', { name: 'theme-color', media: '(prefers-color-scheme: dark)', content: '#111013' }],
+    ['meta', { name: 'theme-color', media: '(prefers-color-scheme: light)', content: '#FAF9F5' }],
+    ['meta', { name: 'theme-color', media: '(prefers-color-scheme: dark)', content: '#141413' }],
     ['meta', { property: 'og:type', content: 'website' }],
     ['meta', { property: 'og:image', content: 'https://amirtaherkhani.github.io/nestjs-skills/brand/social-cover.png' }],
     ['meta', { property: 'og:image:width', content: '1200' }],
@@ -349,6 +349,9 @@ export default defineConfig({
     const locale = localeSeo[localeKey];
     const title = pageData.frontmatter.title || pageData.title || 'NestJS Skills';
     const description = pageData.frontmatter.description ?? locale.description;
+    // Skill pages bring their own share image. VitePress lets these tags replace the site-wide ones.
+    const cover = pageData.frontmatter.cover as { image: string; alt: string } | undefined;
+    const imageAlt = cover?.alt ?? locale.imageAlt;
     const alternates = pairedRoutes.find(({ routes }) => Object.values(routes).includes(route));
     const head = [
       ['link', { rel: 'canonical', href: canonicalUrl }],
@@ -356,11 +359,21 @@ export default defineConfig({
       ['meta', { property: 'og:description', content: description }],
       ['meta', { property: 'og:url', content: canonicalUrl }],
       ['meta', { property: 'og:locale', content: locale.ogLocale }],
-      ['meta', { property: 'og:image:alt', content: locale.imageAlt }],
+      ['meta', { property: 'og:image:alt', content: imageAlt }],
       ['meta', { name: 'twitter:title', content: title }],
       ['meta', { name: 'twitter:description', content: description }],
-      ['meta', { name: 'twitter:image:alt', content: locale.imageAlt }]
+      ['meta', { name: 'twitter:image:alt', content: imageAlt }]
     ];
+
+    if (cover) {
+      const image = `${siteUrl}${cover.image}`;
+      head.push(
+        ['meta', { property: 'og:image', content: image }],
+        ['meta', { property: 'og:image:width', content: '1200' }],
+        ['meta', { property: 'og:image:height', content: '630' }],
+        ['meta', { name: 'twitter:image', content: image }]
+      );
+    }
 
     if (alternates) {
       for (const [alternateLocale, alternateRoute] of Object.entries(alternates.routes)) {

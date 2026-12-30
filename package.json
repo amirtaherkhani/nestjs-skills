@@ -1,6 +1,6 @@
 {
   "name": "nestjs-skills",
-  "version": "2.12.2",
+  "version": "2.13.0",
   "private": true,
   "description": "Eight Agent Skills for NestJS implementation, architecture, OOP, code and feature audits, runtime performance, upgrade planning, and safe Git publication.",
   "license": "Apache-2.0",
@@ -14,8 +14,9 @@
     "test:audit": "node scripts/test-code-audit.mjs",
     "test:issue-sync": "node scripts/test-issue-sync.mjs",
     "test:release": "node scripts/test-release.mjs",
-    "test": "npm run validate && npm run test:audit && npm run test:fixtures && npm run test:patterns && npm run test:boundaries && npm run test:runtime && npm run test:processing && npm run test:eval && npm run docs:build && npm run test:home-icons && npm run test:docs-locales && npm run test:readme-marketplaces && npm run test:issue-sync && npm run test:release",
+    "test": "npm run validate && npm run test:audit && npm run test:fixtures && npm run test:patterns && npm run test:boundaries && npm run test:runtime && npm run test:processing && npm run test:eval && npm run docs:build && npm run test:home-icons && npm run test:motion && npm run test:docs-locales && npm run test:readme-marketplaces && npm run test:issue-sync && npm run test:release",
     "test:home-icons": "node scripts/test-home-icons.mjs",
+    "test:motion": "node scripts/test-motion.mjs",
     "test:docs-locales": "node scripts/test-docs-locales.mjs",
     "test:readme-marketplaces": "node scripts/test-readme-marketplaces.mjs",
     "test:fixtures": "node scripts/test-fixtures.mjs",

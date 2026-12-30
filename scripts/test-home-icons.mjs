@@ -1,64 +1,80 @@
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { access, readdir, readFile } from 'node:fs/promises';
 
 const homePages = ['', 'fa/', 'fr/', 'ja/', 'zh-CN/'];
-const themeCss = await readFile(new URL('../docs/.vitepress/theme/custom.css', import.meta.url), 'utf8');
-// Cards are matched by link and order, because titles are translated.
-const expectedIcons = [
-  { name: 'fa-code-branch', slug: 'git-publication', viewBox: '0 0 448 512' },
-  { name: 'fa-code', slug: 'professional-engineering', viewBox: '0 0 576 512' },
-  { name: 'fa-magnifying-glass', slug: 'code-audit', viewBox: '0 0 512 512' },
-  { name: 'fa-route', slug: 'feature-audit', viewBox: '0 0 512 512' },
-  { name: 'fa-cubes', slug: 'architecture', viewBox: '0 0 512 512' },
-  { name: 'fa-puzzle-piece', slug: 'oop-patterns', viewBox: '0 0 512 512' },
-  { name: 'fa-gauge-high', slug: 'features-performance', viewBox: '0 0 512 512' },
-  { name: 'fa-stairs', slug: 'upgrade-roadmap', viewBox: '0 0 576 512' }
-];
+const root = new URL('../', import.meta.url);
+const read = (path) => readFile(new URL(path, root), 'utf8');
+const exists = (path) => access(new URL(path, root)).then(() => true, () => false);
+
+// Cards are matched by link and order, because titles are translated. The first card is wider than the others.
+const skills = ['git-publication', 'professional-engineering', 'code-audit', 'feature-audit', 'architecture', 'oop-patterns', 'features-performance', 'upgrade-roadmap'];
+const picture = (slug) => (slug === 'git-publication' ? `/skills/wide-${slug}.svg` : `/skills/scene-${slug}.svg`);
 
 async function readBuiltPage(path) {
   try {
-    return await readFile(new URL(`../docs/.vitepress/dist/${path}index.html`, import.meta.url), 'utf8');
+    return await read(`docs/.vitepress/dist/${path}index.html`);
   } catch (error) {
     if (error.code !== 'ENOENT') throw error;
   }
 }
 
-let englishSvgs;
+const countOf = (text, part) => text.split(part).length - 1;
+const heroAlts = new Set();
 let builtPages = 0;
 for (const path of homePages) {
   const page = `docs/${path}index.md`;
-  const homePage = await readFile(new URL(`../${page}`, import.meta.url), 'utf8');
+  const homePage = await read(page);
+  const hero = homePage.match(/^  image:\n    src: (.+)\n    alt: (.+)$/m);
+  assert.equal(hero?.[1], '/skills/scene-home.svg', `${page} should open with the home drawing`);
+  heroAlts.add(hero[2]);
+
   const features = homePage.match(/^features:\n([\s\S]*?)^---$/m)?.[1] ?? '';
   const cards = features.split(/^  - /m).slice(1);
-  assert.equal(cards.length, expectedIcons.length, `${page} should define one card per skill`);
-
-  const svgs = cards.map((card, index) => {
-    const { name, slug, viewBox } = expectedIcons[index];
+  assert.equal(cards.length, skills.length, `${page} should define one card per skill`);
+  for (const [index, card] of cards.entries()) {
+    const slug = skills[index];
     const label = `${page} card ${index + 1} (${slug})`;
     assert.equal(card.match(/^    link: (.+)$/m)?.[1].split('/').filter(Boolean).at(-1), slug, `${label} should link to its skill`);
-    const found = card.match(/<svg\b[^>]*>[\s\S]*?<\/svg>/g) ?? [];
-    assert.equal(found.length, 1, `${label} should define one inline SVG icon`);
-    const [svg] = found;
-    assert.ok(svg.includes(`class="fa-icon ${name}"`), `${label} should use ${name}`);
-    assert.ok(svg.includes(`viewBox="${viewBox}"`), `${label} should retain its source viewBox`);
-    assert.match(svg, /aria-hidden="true"/, `${label} icon should be hidden from screen readers`);
-    assert.match(svg, /focusable="false"/, `${label} icon should not receive keyboard focus`);
-    assert.match(svg, /fill="currentColor"/, `${label} icon should inherit a theme-aware color`);
-    assert.match(svg, /Font Awesome Free 7\.3\.1/, `${label} icon should preserve Font Awesome attribution`);
-    return svg;
-  });
-  englishSvgs ??= svgs;
-  assert.deepEqual(svgs, englishSvgs, `${page} should use the same icons as docs/index.md`);
+    assert.equal(card.match(/^      src: (.+)$/m)?.[1], picture(slug), `${label} should show its own drawing`);
+    assert.match(card, /^      alt: ''$/m, `${label} drawing should be hidden from screen readers, because the title says the same`);
+    assert.match(card, /^      wrap: true$/m, `${label} drawing needs the box that gives it its height`);
+    assert.doesNotMatch(card, /linkText/, `${label} is one link as a whole`);
+    const svg = await read(`docs/public${picture(slug)}`);
+    const [, width, height] = svg.match(/viewBox="0 0 (\d+) (\d+)"/);
+    assert.equal(card.match(/^      width: (.+)$/m)?.[1], width, `${label} should reserve the drawing's width`);
+    assert.equal(card.match(/^      height: (.+)$/m)?.[1], height, `${label} should reserve the drawing's height`);
+  }
 
   const builtPage = await readBuiltPage(path);
   if (!builtPage) continue;
   builtPages += 1;
-  for (const { name } of expectedIcons) {
-    assert.match(builtPage, new RegExp(`class="fa-icon ${name}"[^>]*aria-hidden="true"`), `${name} should render in the built ${page}`);
+  for (const source of ['/skills/scene-home.svg', ...skills.map(picture)]) {
+    assert.equal(countOf(builtPage, `src="/nestjs-skills${source}"`), 1, `built ${page} should show ${source} once`);
   }
-  assert.equal([...builtPage.matchAll(/Font Awesome Free 7\.3\.1/g)].length, expectedIcons.length, `built ${page} should retain the Font Awesome attribution comments`);
 }
+assert.equal(heroAlts.size, homePages.length, 'every language should describe the home drawing in its own words');
 assert.ok(builtPages === 0 || builtPages === homePages.length, 'a site build should include every home page');
-assert.match(themeCss, /\.VPFeature \.icon \.fa-icon[\s\S]*?width:\s*20px;[\s\S]*?height:\s*20px;[\s\S]*?color:\s*var\(--vp-c-brand-1\);/);
 
-console.log(`Verified ${expectedIcons.length} accessible inline Font Awesome icons on ${homePages.length} home pages in source${builtPages ? ' and built HTML' : ''}.`);
+for (const slug of skills) {
+  for (const file of [`banner-${slug}.svg`, `cover-${slug}.png`]) {
+    assert.ok(await exists(`docs/public/skills/${file}`), `docs/public/skills/${file} should exist`);
+  }
+  const page = await readBuiltPage(`reference/${slug}/`);
+  if (!page) continue;
+  assert.match(page, new RegExp(`<img class="skill-cover" src="/nestjs-skills/skills/banner-${slug}\\.svg" alt="[^"]+"`), `${slug} should open with its banner`);
+  for (const name of ['property="og:image"', 'name="twitter:image"']) {
+    assert.equal(countOf(page, `<meta ${name} `), 1, `${slug} should have one ${name} tag`);
+    assert.ok(page.includes(`<meta ${name} content="https://amirtaherkhani.github.io/nestjs-skills/skills/cover-${slug}.png">`), `${slug} should share its own cover`);
+  }
+}
+
+// A wrong address in the theme fails silently in the browser, so check every file the CSS asks for.
+const themeCss = await read('docs/.vitepress/theme/custom.css');
+const assets = new Set([...themeCss.matchAll(/url\('(\/[^']+)'\)/g)].map(([, asset]) => asset));
+for (const asset of assets) assert.ok(await exists(`docs/public${asset}`), `custom.css asks for ${asset}`);
+for (const folder of ['art', 'fonts']) {
+  const files = (await readdir(new URL(`docs/public/${folder}/`, root))).filter((file) => !file.endsWith('.txt'));
+  for (const file of files) assert.ok(assets.has(`/${folder}/${file}`), `docs/public/${folder}/${file} is not used by custom.css`);
+}
+
+console.log(`Verified ${skills.length} skill drawings on ${homePages.length} home pages, their banners and share images, and ${assets.size} theme files${builtPages ? ', in source and built HTML' : ''}.`);
