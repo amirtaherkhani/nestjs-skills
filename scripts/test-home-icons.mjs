@@ -18,6 +18,8 @@ async function readBuiltPage(path) {
   }
 }
 
+// The page asks for the line drawing, and only when the reader has not asked for less motion.
+const drawsOnce = (html, source) => html.includes(`<source media="(prefers-reduced-motion: no-preference)" srcset="/nestjs-skills${source}#draw"`);
 const countOf = (text, part) => text.split(part).length - 1;
 const heroAlts = new Set();
 let builtPages = 0;
@@ -51,6 +53,7 @@ for (const path of homePages) {
   for (const source of ['/skills/scene-home.svg', ...skills.map(picture)]) {
     assert.equal(countOf(builtPage, `src="/nestjs-skills${source}"`), 1, `built ${page} should show ${source} once`);
   }
+  assert.ok(drawsOnce(builtPage, '/skills/scene-home.svg'), `built ${page} should draw the home drawing`);
 }
 assert.equal(heroAlts.size, homePages.length, 'every language should describe the home drawing in its own words');
 assert.ok(builtPages === 0 || builtPages === homePages.length, 'a site build should include every home page');
@@ -62,6 +65,7 @@ for (const slug of skills) {
   const page = await readBuiltPage(`reference/${slug}/`);
   if (!page) continue;
   assert.match(page, new RegExp(`<img class="skill-cover" src="/nestjs-skills/skills/banner-${slug}\\.svg" alt="[^"]+"`), `${slug} should open with its banner`);
+  assert.ok(drawsOnce(page, `/skills/banner-${slug}.svg`), `${slug} should draw its banner`);
   for (const name of ['property="og:image"', 'name="twitter:image"']) {
     assert.equal(countOf(page, `<meta ${name} `), 1, `${slug} should have one ${name} tag`);
     assert.ok(page.includes(`<meta ${name} content="https://amirtaherkhani.github.io/nestjs-skills/skills/cover-${slug}.png">`), `${slug} should share its own cover`);

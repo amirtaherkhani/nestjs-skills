@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import { nextTick, onBeforeUnmount, onMounted, watch, watchEffect } from 'vue';
-import { useData, useRoute } from 'vitepress';
+import { useData, useRoute, withBase } from 'vitepress';
 import DefaultTheme from 'vitepress/theme';
 import LocaleSwitcher from './LocaleSwitcher.vue';
 import SiteFooter from './SiteFooter.vue';
 import { startMotion } from './motion.mjs';
 import { syncDocumentLocale } from './sync-document-locale.mjs';
 
-const { lang, dir } = useData();
+const { lang, dir, frontmatter } = useData();
 
 if (typeof document !== 'undefined') {
   watchEffect(() => {
@@ -34,6 +34,12 @@ onBeforeUnmount(() => stopMotion());
     </template>
     <template #nav-screen-content-before>
       <LocaleSwitcher class="locale-switcher-mobile" />
+    </template>
+    <template #home-hero-image>
+      <picture v-if="frontmatter.hero?.image">
+        <source media="(prefers-reduced-motion: no-preference)" :srcset="withBase(frontmatter.hero.image.src) + '#draw'">
+        <img class="VPImage image-src" :src="withBase(frontmatter.hero.image.src)" :alt="frontmatter.hero.image.alt">
+      </picture>
     </template>
     <template #layout-bottom>
       <SiteFooter />
