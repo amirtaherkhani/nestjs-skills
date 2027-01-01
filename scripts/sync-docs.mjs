@@ -94,7 +94,8 @@ function skillCover(skill) {
 }
 
 function skillBanner(skill) {
-  return `\n<img class="skill-cover" src="/skills/banner-${skill.route}.svg" alt="${skill.picture}" width="1200" height="420">\n\n`;
+  const banner = `/skills/banner-${skill.route}.svg`;
+  return `\n<picture>\n<source media="(prefers-reduced-motion: no-preference)" srcset="${banner}#draw">\n<img class="skill-cover" src="${banner}" alt="${skill.picture}" width="1200" height="420">\n</picture>\n\n`;
 }
 
 function sourceFooter(sourcePath) {

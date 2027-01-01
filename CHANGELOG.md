@@ -4,6 +4,19 @@ User-visible changes to NestJS Skills are recorded here. The collection uses sem
 
 ## [Unreleased]
 
+## [2.14.0] - 2027-01-01
+
+### Added
+
+- The drawings on the docs site draw their lines once, then stay still: the home page picture, the eight skill cards when they come on screen, and the banner of each skill page. With reduced motion, or without JavaScript, every drawing is complete at once (#72).
+- `npm run docs:lines` adds the line drawing to a new or changed cover, and `npm test` fails when a cover lacks it or its reduced-motion fallback (#72).
+- `scripts/build-cover.mjs` builds share, social, article and release covers from the project's own drawings, logo, colors and fonts (#72).
+- The wide logo for light and dark surfaces, four more wallpapers, and samples of a release image, an article cover and a GitHub social preview (#72).
+
+### Verification limits
+
+- The drawings were checked in Chrome only, with emulated phone sizes and emulated reduced motion, not in Safari, Firefox or on a real phone. Printing the home page before scrolling shows the unseen cards without their lines. Skill content and skill versions are unchanged.
+
 ## [2.13.3] - 2026-12-30
 
 ### Changed

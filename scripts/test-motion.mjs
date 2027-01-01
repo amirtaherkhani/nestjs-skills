@@ -31,7 +31,8 @@ function page({ calm = false, stored = {}, storageFails = false } = {}) {
   const line = new Element();
   const wall = new Element();
   const button = Object.assign(new Element(), { hidden: true, dataset: { pause: 'Pause', play: 'Play' } });
-  const found = { '[data-seen]': [line], '[data-drift]': [wall], '.motion-switch': [button] };
+  const card = Object.assign(new Element(), { src: '/skills/scene-a.svg' });
+  const found = { '.VPFeature .VPImage': [card], '[data-seen]': [line], '[data-drift]': [wall], '.motion-switch': [button] };
   globalThis.window = { matchMedia: () => ({ matches: calm }), IntersectionObserver: Observer };
   globalThis.IntersectionObserver = Observer;
   Object.defineProperty(globalThis, 'localStorage', {
@@ -42,9 +43,10 @@ function page({ calm = false, stored = {}, storageFails = false } = {}) {
     }
   });
   const root = new Element();
-  const stop = startMotion({ querySelectorAll: (selector) => found[selector] }, root);
+  const scope = { querySelectorAll: (selector) => found[selector] };
+  const stop = startMotion(scope, root);
   const [seen, near] = Observer.all;
-  return { line, wall, button, root, stop, seen, near, stored };
+  return { line, card, wall, button, root, scope, stop, seen, near, stored };
 }
 
 {
@@ -53,7 +55,15 @@ function page({ calm = false, stored = {}, storageFails = false } = {}) {
   assert.ok(!line.classList.has('is-seen'), 'a sliver on screen should not draw the line yet');
   seen.show(line, { ratio: 0.2, height: 260 });
   assert.ok(line.classList.has('is-seen'), 'a good strip of a tall part should draw its line');
-  assert.equal(seen.targets.size, 0, 'a line is drawn once, then left alone');
+  assert.ok(!seen.targets.has(line), 'a line is drawn once, then left alone');
+}
+{
+  const { card, seen, scope, root } = page();
+  assert.equal(card.src, '/skills/scene-a.svg#wait', 'a card keeps its lines back until it is on screen');
+  seen.show(card);
+  assert.equal(card.src, '/skills/scene-a.svg?draw#draw', 'a card on screen should draw its lines');
+  startMotion(scope, root);
+  assert.equal(card.src, '/skills/scene-a.svg?draw#draw', 'a card is drawn once, then left alone');
 }
 {
   const { wall, near } = page();
@@ -74,7 +84,8 @@ function page({ calm = false, stored = {}, storageFails = false } = {}) {
   assert.ok(!page({ stored }).root.classList.has('motion-off'), 'the choice can be taken back');
 }
 {
-  const { button, root, line } = page({ calm: true });
+  const { button, root, line, card } = page({ calm: true });
+  assert.equal(card.src, '/skills/scene-a.svg', 'a card should stay complete when the reader asks for less motion');
   assert.equal(Observer.all.length + root.classList.size + line.classList.size, 0, 'nothing should happen when the reader asks for less motion');
   assert.equal(button.hidden, true, 'there is nothing to stop, so no button');
 }

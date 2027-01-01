@@ -29,7 +29,7 @@ Each skill owns a distinct engineering decision. Together they help an agent ins
 > [!NOTE]
 > These skills do not force Clean Architecture, CQRS, repositories, microservices, Kubernetes, or design patterns into every project. The repository and its real constraints come first.
 
-**Latest release:** [`v2.13.3`](https://github.com/amirtaherkhani/nestjs-skills/releases/tag/v2.13.3) gives this README the look of the documentation site. See the [changelog](CHANGELOG.md) for changes and verification limits.
+**Latest release:** [`v2.14.0`](https://github.com/amirtaherkhani/nestjs-skills/releases/tag/v2.14.0) lets the drawings on the documentation site draw their lines once, and keeps them complete for readers who asked for less motion. See the [changelog](CHANGELOG.md) for changes and verification limits.
 
 ## Pick the right skill
 
