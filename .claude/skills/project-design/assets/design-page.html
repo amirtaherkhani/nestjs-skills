@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>NestJS Skills · Design · Reference</title>
+<meta name="claude:search" content="Design and docs reference for the NestJS Skills open-source project. Shows how to add or update each part, with the NS logo, colors, fonts, eight hand-drawn skill pictures, ten wallpapers, cover line drawing, page pictures and share image sizes. Warm paper background with clay, olive, sky and violet color fields.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400&family=Newsreader:wght@400&display=swap">
+<style>
+/* Each --vp-* and --ns-* value is a copy of the same variable in docs/.vitepress/theme/custom.css, light then dark. */
+:root{color-scheme:light dark;
+--vp-c-bg:light-dark(#faf9f5,#141413);
+--vp-c-bg-alt:light-dark(#f0eee6,#1f1e1d);
+--vp-c-text-1:light-dark(#141413,#faf9f5);
+--vp-c-text-2:light-dark(#3d3d3a,#c2c0b6);
+--vp-c-divider:light-dark(#dedcd1,#3d3d3a);
+--ns-focus:light-dark(#2c84db,#90c3f6);
+--ns-line-strong:#87867f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--vp-c-bg);color:var(--vp-c-text-1);font:17px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:clamp(20px,4vw,48px)}section{padding-block:72px}.band{background:var(--vp-c-bg-alt)}
+h1,h2{font-family:Newsreader,Georgia,serif;font-weight:400;line-height:1.15;margin:0;text-wrap:balance}h1{font-size:clamp(36px,5vw,60px)}h2{font-size:clamp(28px,3vw,38px);margin-bottom:10px}h3{font-size:22px;font-weight:700;margin:0 0 4px}
+p{margin:0}.lead{font-size:19px;color:var(--vp-c-text-2);max-width:44rem;margin-block:16px 12px}section .sub{color:var(--vp-c-text-2);max-width:44rem;margin-bottom:32px}.lead,section .sub{text-wrap:pretty}.meta{color:var(--vp-c-text-2);font-size:15px}
+a{color:var(--vp-c-text-1);text-underline-offset:4px}:focus-visible{outline:2px solid var(--ns-focus);outline-offset:2px}
+code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}
+nav{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:20px}nav a{padding-block:8px}
+.shot{display:block;width:100%;height:auto;margin-top:36px}
+.two,.four{display:grid;gap:32px 24px}.two{grid-template-columns:repeat(2,minmax(0,1fr))}.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+figure{margin:0}figure img{display:block;width:100%;height:auto;border:1px solid var(--vp-c-divider);border-radius:16px}figcaption{padding-top:10px;color:var(--vp-c-text-2);font-size:15px;line-height:1.7}figcaption b{display:block;color:var(--vp-c-text-1);font-weight:600}
+.plate{border-radius:24px;padding:40px;display:flex;flex-wrap:wrap;gap:28px 36px;align-items:center;border:1px solid var(--vp-c-divider)}.plate.light{background:#faf9f5}.plate.dark{background:#141413}.mark{width:150px;height:auto}.lock{width:230px;height:auto}.sizes{width:100%;display:flex;align-items:center;gap:24px}
+.parts{margin:0;padding:0;list-style:none}.parts li{display:grid;grid-template-columns:180px minmax(0,1fr) minmax(0,1.5fr);gap:8px 32px;padding:16px 0;border-top:1px solid var(--vp-c-divider)}.parts b{font-size:18px;font-weight:600}.parts div{color:var(--vp-c-text-2)}.parts div code{color:var(--vp-c-text-1)}
+.sw{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 20px;margin-bottom:40px}.sw i{display:block;height:84px;border-radius:16px;border:1px solid var(--vp-c-divider)}
+.type p{margin-block:4px 20px}.t1{font:400 clamp(40px,5vw,64px)/1.1 Newsreader,Georgia,serif}.t2{font:400 17px/1.6 "Hanken Grotesk",sans-serif}.t3{font:400 16px/1.6 "JetBrains Mono",monospace;overflow-wrap:anywhere}
+.walls{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px 20px}.wallpaper{height:150px;border-radius:16px}.signal{height:56px;margin-block:8px 32px;background:url(docs/public/art/signal-ink.svg) center/1200px 56px no-repeat}
+.again{font:inherit;font-size:15px;font-weight:600;line-height:1.4;min-height:44px;padding:8px 16px;margin-bottom:20px;border:1px solid var(--ns-line-strong);border-radius:8px;background:transparent;color:var(--vp-c-text-1);cursor:pointer}.again:hover{background:var(--vp-c-bg)}
+.draw{display:block;width:100%;max-width:640px;height:auto;border-radius:24px}[hidden]{display:none!important}.gap{margin-top:48px}.path img{border:0;border-radius:0}
+.only-dark{display:none}:root[data-theme=dark] .only-dark{display:block}:root[data-theme=dark] .only-light{display:none}:root[data-theme=dark] .signal{background-image:url(docs/public/art/signal-paper.svg)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .only-dark{display:block}:root:not([data-theme=light]) .only-light{display:none}:root:not([data-theme=light]) .signal{background-image:url(docs/public/art/signal-paper.svg)}}
+@media(max-width:900px){section{padding-block:52px}.two,.parts li{grid-template-columns:minmax(0,1fr)}.four,.sw,.walls{grid-template-columns:repeat(2,minmax(0,1fr))}.wallpaper{height:120px}}
+@media(max-width:600px){.plate{padding:24px;gap:20px}.mark{width:100px}.four{gap:24px 14px}figcaption{font-size:14px}}
+</style></head><body>
+<section class="wrap"><h1>NestJS Skills design reference</h1><p class="lead">How the project looks, where each piece lives, and how to add or update it.</p>
+<p class="meta"><b>Matches v2.14.0</b> · This page is a copy. The repository is the source.</p>
+<nav aria-label="Sections"><a href="#parts">Add or update</a><a href="#logo">Logo</a><a href="#color">Color</a><a href="#type">Type</a><a href="#pictures">Skill pictures</a><a href="#wallpapers">Wallpapers</a><a href="#motion">Motion</a><a href="#pages">Pages</a><a href="#share">Share images</a></nav>
+<img src="docs/assets/readme/readme-cover-light.svg" width="1280" height="560" alt="The README cover: the NS logo above three modules, and a hand connecting the last one" class="shot only-light">
+<img src="docs/assets/readme/readme-cover-dark.svg" width="1280" height="560" alt="The README cover: the NS logo above three modules, and a hand connecting the last one" class="shot only-dark"></section>
+
+<section class="band" id="parts"><div class="wrap"><h2>Add or update each part</h2><p class="sub">Find the part you are changing, edit the files it names, then follow the steps. The full guides are in <code>.claude/skills/project-design/</code>.</p><ul class="parts">
+<li><b>Docs site page</b><div><code>docs/guide/</code>, <code>docs/concepts/</code>, <code>docs/rules/</code>, <code>docs/index.md</code></div><span>Write the page in Markdown and add it to the site navigation. If the page also exists in Persian, French, Japanese and Chinese, change all four. Check with <code>npm test</code>.</span></li>
+<li><b>Skill page</b><div><code>skills/&lt;name&gt;/SKILL.md</code>, <code>scripts/sync-docs.mjs</code></div><span>Edit the skill, never <code>docs/reference/</code>, which is generated. A new skill also needs an entry in the script, a banner, a card drawing and a share image.</span></li>
+<li><b>README</b><div><code>README.md</code>, <code>docs/assets/readme/</code></div><span>Change the text in <code>README.md</code>. Each picture has a light and a dark SVG, so update both. The cover is <span data-size="docs/assets/readme/readme-cover-light.svg">1280 × 560</span>.</span></li>
+<li><b>Article</b><div><code>articles/&lt;date&gt;-&lt;slug&gt;.md</code></div><span>Write the draft, build a <span data-size="docs/assets/samples/article-sample.webp">1000 × 420</span> cover with <code>scripts/build-cover.mjs</code>, and list the article in <code>docs/guide/publications.md</code> once it is published.</span></li>
+<li><b>Skill cover</b><div><code>docs/public/skills/</code></div><span>Keep one idea and one ground color per skill. Make a <span data-size="docs/public/skills/banner-code-audit.svg">1200 × 420</span> banner, an <span data-size="docs/public/skills/scene-code-audit.svg">800 × 520</span> card drawing and a <span data-size="docs/public/skills/cover-code-audit.png">1200 × 630</span> share image, all from the same drawing. Then run <code>npm run docs:lines</code>.</span></li>
+<li><b>Logo</b><div><code>docs/public/brand/</code></div><span>Use the light or dark file that fits the background. Never redraw, recolor or stretch the mark. For browser tabs, use the <code>icon-small</code> files.</span></li>
+<li><b>Wallpaper</b><div><code>docs/public/art/</code>, <code>docs/assets/walls/</code></div><span>Draw one repeating <span data-size="docs/public/art/wall-hexes-paper.svg">480 × 480</span> pattern from the subject of the skill, in white lines on the skill’s ground color. Keep it quiet behind text.</span></li>
+</ul></div></section>
+
+<section class="wrap" id="logo"><h2>Logo</h2><p class="sub">The NS mark has a light and a dark version. The wide version adds the project name. The square icon is shown here at 64 and 32 pixels.</p><div class="two">
+<div class="plate light"><img src="docs/public/brand/nestjs-skills-mark-light.svg" width="350" height="290" alt="NS logo" class="mark"><img src="docs/public/brand/nestjs-skills-lockup-light.svg" width="266" height="60" alt="NS logo with the project name" class="lock"><div class="sizes"><img src="docs/public/brand/nestjs-skills-icon-light-64.png" width="64" height="64" alt=""><img src="docs/public/brand/nestjs-skills-icon-light-32.png" width="32" height="32" alt=""></div></div>
+<div class="plate dark"><img src="docs/public/brand/nestjs-skills-mark-dark.svg" width="350" height="290" alt="NS logo" class="mark"><img src="docs/public/brand/nestjs-skills-lockup-dark.svg" width="266" height="60" alt="NS logo with the project name" class="lock"><div class="sizes"><img src="docs/public/brand/nestjs-skills-icon-dark-64.png" width="64" height="64" alt=""><img src="docs/public/brand/nestjs-skills-icon-dark-32.png" width="32" height="32" alt=""></div></div>
+</div></section>
+
+<section class="band" id="color"><div class="wrap"><h2>Color</h2><p class="sub">Each skill owns one ground color. Lines are always ink, and cards are paper.</p>
+<div class="sw">
+<figure data-color="git-publication"><i style="background:#eadbbc"></i><figcaption><b>Git Publication</b><code>#eadbbc</code></figcaption></figure>
+<figure data-color="professional-engineering"><i style="background:#788c5d"></i><figcaption><b>Professional Engineering</b><code>#788c5d</code></figcaption></figure>
+<figure data-color="code-audit"><i style="background:#8b87dd"></i><figcaption><b>Code Audit</b><code>#8b87dd</code></figcaption></figure>
+<figure data-color="feature-audit"><i style="background:#d97757"></i><figcaption><b>Feature Audit</b><code>#d97757</code></figcaption></figure>
+<figure data-color="architecture"><i style="background:#bcd1ca"></i><figcaption><b>Architecture &amp; Principles</b><code>#bcd1ca</code></figcaption></figure>
+<figure data-color="oop-patterns"><i style="background:#b9b9b3"></i><figcaption><b>OOP &amp; Design Patterns</b><code>#b9b9b3</code></figcaption></figure>
+<figure data-color="features-performance"><i style="background:#6a9bcc"></i><figcaption><b>Features &amp; Performance</b><code>#6a9bcc</code></figcaption></figure>
+<figure data-color="upgrade-roadmap"><i style="background:#d4a27f"></i><figcaption><b>Upgrade Roadmap</b><code>#d4a27f</code></figcaption></figure>
+</div>
+<h3>Page colors</h3><p class="sub">Light theme first, then dark.</p>
+<div class="sw">
+<figure data-color="--vp-c-bg"><i style="background:#faf9f5"></i><figcaption><b>Background</b><code>#faf9f5</code></figcaption></figure>
+<figure data-color="--vp-c-bg-alt"><i style="background:#f0eee6"></i><figcaption><b>Soft background</b><code>#f0eee6</code></figcaption></figure>
+<figure data-color="--vp-c-text-1"><i style="background:#141413"></i><figcaption><b>Text and ink</b><code>#141413</code></figcaption></figure>
+<figure data-color="--vp-c-brand-1"><i style="background:#8f4f39"></i><figcaption><b>Link</b><code>#8f4f39</code></figcaption></figure>
+<figure data-color="--vp-c-bg dark"><i style="background:#141413"></i><figcaption><b>Background, dark</b><code>#141413</code></figcaption></figure>
+<figure data-color="--vp-c-bg-alt dark"><i style="background:#1f1e1d"></i><figcaption><b>Soft background, dark</b><code>#1f1e1d</code></figcaption></figure>
+<figure data-color="--vp-c-text-1 dark"><i style="background:#faf9f5"></i><figcaption><b>Text, dark</b><code>#faf9f5</code></figcaption></figure>
+<figure data-color="--vp-c-brand-1 dark"><i style="background:#e08f75"></i><figcaption><b>Link, dark</b><code>#e08f75</code></figcaption></figure>
+</div></div></section>
+
+<section class="wrap type" id="type"><h2>Type</h2><p class="sub">Three families cover every English page. Persian titles use Noto Naskh Arabic 600, and Persian text uses Vazirmatn 400 to 700.</p>
+<p class="t1">Better boundaries</p><p class="meta">Newsreader 400, for titles</p>
+<p class="t2">The skills help agents make focused changes and verify them.</p><p class="meta">Hanken Grotesk 400 to 700, for text and buttons</p>
+<p class="t3">npx skills add amirtaherkhani/nestjs-skills</p><p class="meta">JetBrains Mono 400 to 700, for code and commands</p></section>
+
+<section class="band" id="pictures"><div class="wrap"><h2>Skill pictures</h2><p class="sub">Draw things a backend developer sees every day: code, branches, checklists, classes and servers. Use one thick ink line, a few flat shapes and one idea per picture.</p><div class="four">
+<figure><img src="docs/public/skills/scene-git-publication.svg" width="800" height="520" alt="A hand places a checked commit on a branch" loading="lazy"><figcaption><b>Git Publication</b>A reviewed commit joins the branch</figcaption></figure>
+<figure><img src="docs/public/skills/scene-professional-engineering.svg" width="800" height="520" alt="A hand changes one line in a code window" loading="lazy"><figcaption><b>Professional Engineering</b>One line changes, not the whole file</figcaption></figure>
+<figure><img src="docs/public/skills/scene-code-audit.svg" width="800" height="520" alt="A magnifying glass over lines of code" loading="lazy"><figcaption><b>Code Audit</b>A magnifying glass on every line, with nothing touched</figcaption></figure>
+<figure><img src="docs/public/skills/scene-feature-audit.svg" width="800" height="520" alt="A finger points at the empty box in a checklist" loading="lazy"><figcaption><b>Feature Audit</b>A finger on the empty box of the roadmap</figcaption></figure>
+<figure><img src="docs/public/skills/scene-architecture.svg" width="800" height="520" alt="A hexagon with a clay core and four ports" loading="lazy"><figcaption><b>Architecture &amp; Principles</b>A core that knows nothing about the outside, with four ports</figcaption></figure>
+<figure><img src="docs/public/skills/scene-oop-patterns.svg" width="800" height="520" alt="A class diagram with one contract and two classes" loading="lazy"><figcaption><b>OOP &amp; Design Patterns</b>Two classes behind one contract</figcaption></figure>
+<figure><img src="docs/public/skills/scene-features-performance.svg" width="800" height="520" alt="A speed gauge above two servers" loading="lazy"><figcaption><b>Features &amp; Performance</b>The servers work and the gauge shows it</figcaption></figure>
+<figure><img src="docs/public/skills/scene-upgrade-roadmap.svg" width="800" height="520" alt="A hand brings the next block to the checked steps" loading="lazy"><figcaption><b>Upgrade Roadmap</b>Each version stands on a tested one</figcaption></figure>
+</div></div></section>
+
+<section class="wrap" id="wallpapers"><h2>Wallpapers</h2><p class="sub">Each pattern comes from the subject of its skill. The zigzag line stands for a request that gets busy and then settles.</p><div class="signal" role="img" aria-label="A straight line that zigzags in the middle and settles again"></div><div class="walls">
+<figure><div class="wallpaper" style="background:#cbcadb url(docs/public/art/wall-traces-paper.svg) center/300px"></div><figcaption><b>Circuit and connections</b>Concepts and the install card</figcaption></figure>
+<figure data-color="git-publication"><div class="wallpaper" style="background:#eadbbc url(docs/assets/walls/wall-branches-paper.svg) center/300px"></div><figcaption><b>Git branches</b>Git Publication</figcaption></figure>
+<figure data-color="professional-engineering"><div class="wallpaper" style="background:#788c5d url(docs/assets/walls/wall-braces-paper.svg) center/300px"></div><figcaption><b>Code braces</b>Professional Engineering</figcaption></figure>
+<figure data-color="code-audit"><div class="wallpaper" style="background:#8b87dd url(docs/assets/walls/wall-code-paper.svg) center/300px"></div><figcaption><b>Lines of code</b>Code Audit</figcaption></figure>
+<figure data-color="feature-audit"><div class="wallpaper" style="background:#d97757 url(docs/assets/walls/wall-checks-paper.svg) center/300px"></div><figcaption><b>Checklist</b>Feature Audit</figcaption></figure>
+<figure data-color="architecture"><div class="wallpaper" style="background:#bcd1ca url(docs/public/art/wall-hexes-paper.svg) center/300px"></div><figcaption><b>Hexagons and ports</b>Architecture</figcaption></figure>
+<figure data-color="oop-patterns"><div class="wallpaper" style="background:#b9b9b3 url(docs/public/art/wall-links-paper.svg) center/300px"></div><figcaption><b>Class diagram</b>OOP &amp; Design Patterns</figcaption></figure>
+<figure data-color="features-performance"><div class="wallpaper" style="background:#6a9bcc url(docs/public/art/wall-load-paper.svg) center/300px"></div><figcaption><b>Load chart</b>Features &amp; Performance</figcaption></figure>
+<figure data-color="upgrade-roadmap"><div class="wallpaper" style="background:#d4a27f url(docs/public/art/wall-steps-paper.svg) center/300px"></div><figcaption><b>Version steps</b>Upgrade Roadmap and guides</figcaption></figure>
+<figure><div class="wallpaper" style="background:#ebcece url(docs/public/art/wall-signal-paper.svg) center/300px"></div><figcaption><b>Request line</b>Rules</figcaption></figure>
+</div></section>
+
+<section class="band" id="motion"><div class="wrap"><h2>Motion</h2><p class="sub">A line is drawn once, when it is first seen, and then stays still. The home picture, the skill cards and the skill page banners draw their lines this way. Only the install card background drifts, and it has a pause button. Text never waits for motion, and nothing moves when the device asks for reduced motion.</p>
+<button class="again" type="button" id="again" hidden>Draw it again</button>
+<img src="docs/public/skills/scene-home.svg" width="960" height="800" alt="The home page picture: the NS logo above three modules, and a hand connecting the last one" class="draw" id="draw"></div></section>
+
+<section class="wrap" id="pages"><h2>Pages</h2><p class="sub">The pictures the pages are built from. To see the finished pages, open the <a href="https://amirtaherkhani.github.io/nestjs-skills/">docs site</a>, a <a href="https://amirtaherkhani.github.io/nestjs-skills/reference/code-audit/">skill page</a> or the <a href="https://amirtaherkhani.github.io/nestjs-skills/rules/">rules page</a>.</p><div class="two">
+<figure><img src="docs/public/skills/wide-git-publication.svg" width="1200" height="526" alt="A hand places a checked commit on a branch, in a wide picture" loading="lazy"><figcaption><b>Home page, first card</b>1200 × 526</figcaption></figure>
+<figure><img src="docs/public/skills/banner-code-audit.svg" width="1200" height="420" alt="A magnifying glass over lines of code, on the skill’s wallpaper" loading="lazy"><figcaption><b>Skill page banner</b>1200 × 420, above the title and the skill text</figcaption></figure>
+</div>
+<figure class="gap path"><img src="docs/assets/readme/readme-path-light.svg" width="1280" height="250" alt="Five skill pictures joined by a line, in the order the skills work in" class="only-light"><img src="docs/assets/readme/readme-path-dark.svg" width="1280" height="250" alt="Five skill pictures joined by a line, in the order the skills work in" class="only-dark"><figcaption><b>README path</b>1280 × 250, with a light and a dark file</figcaption></figure></section>
+
+<section class="band" id="share"><div class="wrap"><h2>Share images</h2><p class="sub">Text on the left, drawing on the right. The NS logo stands at the top, or the version on a release image. Keep the title to three short lines, and to two on an article cover.</p><div class="two">
+<figure><img src="docs/public/brand/social-cover.png" width="1200" height="630" alt="Site link image" loading="lazy"><figcaption><b>Site link</b>1200 × 630</figcaption></figure>
+<figure><img src="docs/assets/samples/github-social-preview.webp" width="1200" height="600" alt="GitHub social preview image" loading="lazy"><figcaption><b>GitHub social preview</b>1200 × 600</figcaption></figure>
+<figure><img src="docs/assets/samples/release-sample.webp" width="1200" height="630" alt="Sample release cover" loading="lazy"><figcaption><b>Release</b>1200 × 630</figcaption></figure>
+<figure><img src="docs/assets/samples/article-sample.webp" width="1000" height="420" alt="Sample article cover" loading="lazy"><figcaption><b>Article</b>1000 × 420</figcaption></figure>
+</div></div></section>
+<script>{
+const picture = document.getElementById('draw'), again = document.getElementById('again'), still = picture.src;
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  let run = 0;
+  // A new address starts the drawing again. If the host refuses it, the still picture comes back.
+  picture.onerror = () => { picture.onerror = null; again.hidden = true; picture.src = still; };
+  again.onclick = () => { picture.src = still + '?' + (++run) + '#draw'; };
+  again.hidden = false;
+}
+}</script>
+</body></html>

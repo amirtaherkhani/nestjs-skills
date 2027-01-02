@@ -5,7 +5,7 @@ description: Adds or updates anything people see in NestJS Skills in the project
 
 # Design for NestJS Skills
 
-The look is paper, ink and colored picture tiles. Find the part you are changing, open its one guide, and follow its "Add" or "Update" steps. What may never change is in `.claude/rules/design.md`. When docs must change for a release, use the `update-docs` skill.
+The look is paper, ink and colored picture tiles. Find the part you are changing, open its one guide, and follow its "Add" or "Update" steps. What may never change is in `.claude/rules/design.md`. The design page outside the repository is a copy: `.claude/rules/design-sync.md` says how to keep both the same. When docs must change for a release, use the `update-docs` skill.
 
 ## Pick the guide
 
@@ -70,4 +70,5 @@ All font files are in `docs/public/fonts/`, with their licenses. Load no font fr
 1. Read the value again in the file it comes from. If a guide and the code disagree, the code is right: fix the guide in the same change.
 2. Run `npm test`.
 3. Look at the result in a browser: `npm run docs:dev` for the site. Check light and dark, a phone width (375 px) and a wide one (1280 px), and Persian for right to left.
-4. Say in the pull request what you did not look at.
+4. If the design page shows the changed part, change `assets/design-page.html` too, as `.claude/rules/design-sync.md` says.
+5. Say in the pull request what you did not look at.
