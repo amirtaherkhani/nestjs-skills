@@ -37,6 +37,7 @@ Run this after the merge, once the `Release` workflow has published `v<x.y.z>`.
 1. Wait for the `Deploy documentation` run on the merge commit: `gh run list --workflow deploy-pages.yml --commit <sha>`, then `gh run watch <id> --exit-status`.
 2. Confirm the live site shows the release: `curl -fsSL https://amirtaherkhani.github.io/nestjs-skills/guide/getting-started | grep -F "v<x.y.z>"`.
 3. If the deploy failed or the page is stale, open a `kind:bug` `area:docs` issue with the run link and the failing output, and tell the maintainer. Do not push a fix straight to `main`.
+4. If the release changed the design, update the live design page as `.claude/rules/design-sync.md` says.
 
 ## Mode 3: drift check
 
