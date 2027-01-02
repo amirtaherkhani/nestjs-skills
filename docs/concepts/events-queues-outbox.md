@@ -1,7 +1,15 @@
 ---
 title: Events, Queues, and Outbox
 description: Choose synchronous calls, events, queues, and transactional outbox delivery by consistency and failure semantics.
+cover:
+  image: /skills/cover-events-queues-outbox.png
+  alt: "NestJS Skills: Events, Queues, and Outbox. Envelopes wait in a tray and one leaves."
 ---
+
+<picture>
+<source media="(prefers-reduced-motion: no-preference)" srcset="/skills/banner-events-queues-outbox.svg#draw">
+<img class="skill-cover" src="/skills/banner-events-queues-outbox.svg" alt="Envelopes wait in a tray and one leaves." width="1200" height="420">
+</picture>
 
 <p class="doc-kicker">Core concept · Reliability</p>
 

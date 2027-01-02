@@ -1,7 +1,15 @@
 ---
 title: Modules and Boundaries
 description: Design cohesive NestJS feature modules with clear ownership and small public APIs.
+cover:
+  image: /skills/cover-modules-and-boundaries.png
+  alt: "NestJS Skills: Modules and Boundaries. Four rooms with one door each, and a path from one room to another."
 ---
+
+<picture>
+<source media="(prefers-reduced-motion: no-preference)" srcset="/skills/banner-modules-and-boundaries.svg#draw">
+<img class="skill-cover" src="/skills/banner-modules-and-boundaries.svg" alt="Four rooms with one door each, and a path from one room to another." width="1200" height="420">
+</picture>
 
 <p class="doc-kicker">Core concept · Architecture</p>
 

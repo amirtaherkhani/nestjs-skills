@@ -1,7 +1,15 @@
 ---
 title: Testing Boundaries
 description: Test NestJS behavior at the smallest level that can prove each architectural and runtime contract.
+cover:
+  image: /skills/cover-testing-boundaries.png
+  alt: "NestJS Skills: Testing Boundaries. A switch lights one of three lamps."
 ---
+
+<picture>
+<source media="(prefers-reduced-motion: no-preference)" srcset="/skills/banner-testing-boundaries.svg#draw">
+<img class="skill-cover" src="/skills/banner-testing-boundaries.svg" alt="A switch lights one of three lamps." width="1200" height="420">
+</picture>
 
 <p class="doc-kicker">Core concept · Verification</p>
 

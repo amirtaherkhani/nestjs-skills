@@ -1,7 +1,15 @@
 ---
 title: Request Lifecycle
 description: Place cross-cutting behavior in the correct NestJS request lifecycle primitive.
+cover:
+  image: /skills/cover-request-lifecycle.png
+  alt: "NestJS Skills: Request Lifecycle. A request passes a row of four gates."
 ---
+
+<picture>
+<source media="(prefers-reduced-motion: no-preference)" srcset="/skills/banner-request-lifecycle.svg#draw">
+<img class="skill-cover" src="/skills/banner-request-lifecycle.svg" alt="A request passes a row of four gates." width="1200" height="420">
+</picture>
 
 <p class="doc-kicker">Core concept · Runtime</p>
 

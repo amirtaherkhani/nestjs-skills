@@ -349,7 +349,7 @@ export default defineConfig({
     const locale = localeSeo[localeKey];
     const title = pageData.frontmatter.title || pageData.title || 'NestJS Skills';
     const description = pageData.frontmatter.description ?? locale.description;
-    // Skill pages bring their own share image. VitePress lets these tags replace the site-wide ones.
+    // Skill and concept pages bring their own share image. VitePress lets these tags replace the site-wide ones.
     const cover = pageData.frontmatter.cover as { image: string; alt: string } | undefined;
     const imageAlt = cover?.alt ?? locale.imageAlt;
     const alternates = pairedRoutes.find(({ routes }) => Object.values(routes).includes(route));

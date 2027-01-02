@@ -4,6 +4,22 @@ User-visible changes to NestJS Skills are recorded here. The collection uses sem
 
 ## [Unreleased]
 
+## [2.15.0] - 2027-01-02
+
+### Added
+
+- Each of the six concept pages on the docs site opens with its own drawing, in the color of the skill that owns the topic. The lines draw once, and the drawing is complete at once with reduced motion or without JavaScript (#75).
+- Each concept page has its own share image, made from the same drawing (#75).
+- `npm test` fails when a concept page lacks its banner, alt text, line drawing or share image (#75).
+
+### Fixed
+
+- `scripts/build-cover.mjs` makes wide titles a little smaller, so a word such as "Dependency" no longer runs into the picture (#75).
+
+### Verification limits
+
+- The pages were checked in Chrome only, with emulated phone sizes and emulated reduced motion, not in Safari, Firefox or on a real phone. Existing share images were not built again. Skill content and skill versions are unchanged.
+
 ## [2.14.0] - 2027-01-01
 
 ### Added

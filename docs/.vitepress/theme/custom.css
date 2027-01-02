@@ -332,10 +332,11 @@ html[lang='fa-IR'] .vp-doc .part:not(.part-route, .part-model) p, html[lang='ja-
 .vp-doc h2::before { display: block; width: 48px; height: 10px; margin-bottom: 14px; background: var(--ns-mark) left center / 48px 10px no-repeat; content: ''; opacity: 0.6; }
 .vp-doc .home-content h2::before { display: none; }
 html[dir='rtl'] .vp-doc h2::before { transform: scaleX(-1); }
-/* A strip of wallpaper opens every written page; skill pages open with their own picture instead */
+/* A strip of wallpaper opens every written page; skill and concept pages open with their own picture instead */
 .vp-doc .doc-kicker::before { display: block; height: 88px; margin-bottom: 28px; border-radius: 16px; background: #e3dacc url('/art/wall-traces-paper.svg') center / 300px; content: ''; }
 .vp-doc .doc-kicker.is-guide::before { background-color: #bcd1ca; background-image: url('/art/wall-steps-paper.svg'); }
 .vp-doc .doc-kicker.is-rules::before { background-color: #ebcece; background-image: url('/art/wall-signal-paper.svg'); }
+.vp-doc picture + .doc-kicker::before { display: none; }
 .vp-doc .doc-kicker { margin: 0 0 12px; color: var(--vp-c-text-3); font-size: 15px; font-weight: 500; line-height: 1.4; }
 .vp-doc .doc-lede { color: var(--vp-c-text-2); font-size: 20px; line-height: 1.5; }
 .vp-doc .skill-cover { display: block; width: 100%; height: auto; margin: 0 0 40px; border-radius: 24px; }
