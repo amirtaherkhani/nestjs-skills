@@ -30,7 +30,7 @@ export async function buildCover({ layout = 'share', scene, title, lede = '', ki
   const ledeLines = lede ? lede.split('|') : [];
   // shortcut: widths are estimated from the letter count; look at the result, and use real font metrics if titles get clipped
   const widest = Math.max(...titleLines.map((line) => line.length));
-  const size = Math.round(Math.min(plan.title, plan.text / (widest * 0.46)));
+  const size = Math.round(Math.min(plan.title, plan.text / (widest * 0.54)));
   if (ledeLines.some((line) => line.length * plan.lede * 0.5 > plan.text)) throw new Error('a lede line is too long: break it with |');
 
   const [drawing, lockup, serif, sans] = await Promise.all([read(`skills/${scene}.svg`), read('brand/nestjs-skills-lockup-light.svg'),

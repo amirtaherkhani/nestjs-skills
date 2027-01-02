@@ -1,7 +1,15 @@
 ---
 title: Dependency Injection
 description: Use NestJS dependency injection to compose explicit, application-owned boundaries.
+cover:
+  image: /skills/cover-dependency-injection.png
+  alt: "NestJS Skills: Dependency Injection. A hand plugs a part into a socket."
 ---
+
+<picture>
+<source media="(prefers-reduced-motion: no-preference)" srcset="/skills/banner-dependency-injection.svg#draw">
+<img class="skill-cover" src="/skills/banner-dependency-injection.svg" alt="A hand plugs a part into a socket." width="1200" height="420">
+</picture>
 
 <p class="doc-kicker">Core concept · Architecture</p>
 

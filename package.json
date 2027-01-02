@@ -1,6 +1,6 @@
 {
   "name": "nestjs-skills",
-  "version": "2.14.0",
+  "version": "2.15.0",
   "private": true,
   "description": "Eight Agent Skills for NestJS implementation, architecture, OOP, code and feature audits, runtime performance, upgrade planning, and safe Git publication.",
   "license": "Apache-2.0",

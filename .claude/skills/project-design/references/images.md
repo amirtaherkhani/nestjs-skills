@@ -20,6 +20,7 @@ Use this for share images, release images, the GitHub social preview and article
 | Image | Place |
 | --- | --- |
 | Skill share image | `docs/public/skills/cover-<route>.png` |
+| Concept page share image | `docs/public/skills/cover-<concept>.png` |
 | Site share image | `docs/public/brand/social-cover.png` |
 | Design samples | `docs/assets/samples/` |
 | Article cover | `articles/` |
@@ -41,6 +42,7 @@ Use this for share images, release images, the GitHub social preview and article
    ```
 
 4. Open the PNG. The script estimates the title's width, so check that no word touches the tile.
+5. Name the image in the page's `cover:` frontmatter, with `image` and `alt`. `docs/concepts/interceptors.md` is an example. Skill pages get theirs from `scripts/sync-docs.mjs`.
 
 The cover fonts hold Latin letters only, and the script refuses other text.
 
@@ -78,5 +80,5 @@ Reject a sketch that has more than one idea, needs words to make sense, or shows
 
 ## Checks
 
-- `npm run test:covers` covers the script.
+- `npm run test:covers` covers the script, and the share image of every concept page.
 - The image is readable at 400 px wide, and the title matches the page it stands for.

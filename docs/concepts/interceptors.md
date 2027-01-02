@@ -1,7 +1,15 @@
 ---
 title: Interceptors
 description: Use NestJS interceptors for deliberate behavior around handler execution.
+cover:
+  image: /skills/cover-interceptors.png
+  alt: "NestJS Skills: Interceptors. A line wraps once around a block on its way in and out."
 ---
+
+<picture>
+<source media="(prefers-reduced-motion: no-preference)" srcset="/skills/banner-interceptors.svg#draw">
+<img class="skill-cover" src="/skills/banner-interceptors.svg" alt="A line wraps once around a block on its way in and out." width="1200" height="420">
+</picture>
 
 <p class="doc-kicker">Core concept · Runtime</p>
 
